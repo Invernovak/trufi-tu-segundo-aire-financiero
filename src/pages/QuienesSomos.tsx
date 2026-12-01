@@ -21,7 +21,7 @@ const QuienesSomos = () => {
       <Header />
       <main>
         {/* --- Hero Section: El Impacto --- */}
-        <section className="relative h-[55vh] md:h-[65vh] overflow-hidden">
+        <section className="relative h-[80vh] md:h-screen overflow-hidden">
           {/* Background Image with Overlay */}
           <div className="absolute inset-0 z-0">
             <video

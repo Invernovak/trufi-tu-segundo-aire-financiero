@@ -338,7 +338,7 @@ const PQR = () => {
             </div>
 
             <main className="pt-28 pb-16 md:pt-36">
-                <div className="container px-4 md:px-6 max-w-4xl mx-auto">
+                <div className="container px-4 md:px-6 max-w-6xl mx-auto">
 
                     <div className="text-center mb-5 relative z-10">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full mb-4 border border-white/20">
@@ -381,7 +381,7 @@ const PQR = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                                             {PQR_GROUPS.map((group) => (
                                                 <button
                                                     key={group.id}
@@ -412,7 +412,7 @@ const PQR = () => {
                                                     ¿Cuál de estas áreas describe mejor tu caso?
                                                 </h3>
                                             </div>
-                                            <div className="grid sm:grid-cols-2 gap-3">
+                                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                                                 {PQR_GROUPS.find(g => g.id === formData.grupo)?.subcategories.map((sub) => (
                                                     <button
                                                         key={sub.id}
@@ -444,7 +444,7 @@ const PQR = () => {
                                                     Selecciona el tema específico
                                                 </h3>
                                             </div>
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
                                                 {PQR_GROUPS.find(g => g.id === formData.grupo)
                                                     ?.subcategories.find(s => s.label === formData.subgrupo)
                                                     ?.topics.map((topic) => (
@@ -476,7 +476,7 @@ const PQR = () => {
                                             <h3 className="text-lg font-bold text-slate-800">Casi terminamos... tu información</h3>
                                         </div>
 
-                                        <div className="grid md:grid-cols-2 gap-4">
+                                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                                             <div className="space-y-1.5">
                                                 <Label htmlFor="nombre" className="text-slate-500 font-medium ml-1 italic">¿Cómo te llamas?</Label>
                                                 <Input
@@ -508,9 +508,7 @@ const PQR = () => {
                                                     />
                                                 </div>
                                             </div>
-                                        </div>
 
-                                        <div className="grid md:grid-cols-2 gap-4">
                                             <div className="space-y-1.5">
                                                 <Label htmlFor="telefono" className="text-slate-500 font-medium ml-1 italic">¿Un número de teléfono?</Label>
                                                 <Input
@@ -554,7 +552,7 @@ const PQR = () => {
                                         </div>
                                     </div>
 
-                                    <div className="space-y-2">
+                                    <div className="grid gap-2 lg:grid-cols-2 lg:gap-6">
                                         <div className="flex items-start gap-3">
                                             <Checkbox
                                                 id="aceptaTerminos"

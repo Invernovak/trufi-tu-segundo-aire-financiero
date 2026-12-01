@@ -38,7 +38,7 @@ const Flag = ({ country }: { country: CountryCode }) => (
     src={flagUrl(country)}
     alt=""
     loading="lazy"
-    className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover"
+    className="h-4 w-6 shrink-0 rounded-[2px] object-cover"
   />
 );
 
@@ -57,7 +57,7 @@ const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
     return (
       <div
         className={cn(
-          "flex h-8 w-full items-center rounded-md border bg-white/10 text-xs text-white transition-colors focus-within:border-white/40 focus-within:bg-white/20",
+          "flex h-10 w-full items-center rounded-md border bg-white/10 text-sm text-white transition-colors focus-within:border-white/40 focus-within:bg-white/20",
           hasError ? "border-red-400 focus-within:border-red-400" : "border-white/20",
           className,
         )}
@@ -67,11 +67,11 @@ const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
             <button
               type="button"
               aria-label="Seleccionar país"
-              className="flex h-full shrink-0 items-center gap-1.5 border-r border-white/20 pl-2.5 pr-2 hover:bg-white/10 rounded-l-md"
+              className="flex h-full shrink-0 items-center gap-1.5 border-r border-white/20 pl-3 pr-2.5 hover:bg-white/10 rounded-l-md"
             >
               <Flag country={country} />
               <span>+{dialCode}</span>
-              <ChevronDown className="h-3 w-3 opacity-60" />
+              <ChevronDown className="h-3.5 w-3.5 opacity-60" />
             </button>
           </PopoverTrigger>
           <PopoverContent className="w-64 p-0" align="start">
@@ -107,7 +107,7 @@ const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-xs text-white placeholder:text-white/50 outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-white placeholder:text-white/50 outline-none"
           {...inputProps}
         />
       </div>

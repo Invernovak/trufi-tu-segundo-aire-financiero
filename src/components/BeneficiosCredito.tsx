@@ -45,7 +45,7 @@ const BeneficiosCredito = () => {
             Tu crédito TRUFI
           </Badge>
           <h2 className="text-3xl md:text-4xl font-extrabold text-foreground leading-tight">
-            Beneficios de tu crédito
+            Características de tu crédito
           </h2>
         </div>
 

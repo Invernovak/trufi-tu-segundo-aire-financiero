@@ -5,7 +5,7 @@ import CreditSimulator from "@/components/CreditSimulator";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[80vh] flex items-center pt-32 pb-20 overflow-hidden bg-gradient-hero">
+    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-gradient-hero">
       {/* Abstract Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-secondary/10 rounded-full blur-3xl animate-pulse-soft" />
@@ -61,7 +61,6 @@ const HeroSection = () => {
                 "Sin codeudor",
                 "Descuento de nómina",
                 "Desembolso rápido",
-                "Asistencias hogar",
                 "100% digital"
               ].map((item, index) => (
                 <div key={index} className="flex items-center justify-center lg:justify-start gap-2 text-white/90">

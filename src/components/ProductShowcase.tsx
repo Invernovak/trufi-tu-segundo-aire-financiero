@@ -214,9 +214,15 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                                                         className="rounded-xl px-8 h-12 text-base border-gray-200 hover:bg-gray-50 transition-colors"
                                                         onClick={() => {
                                                             const simulator = document.getElementById('credit-simulator');
-                                                            if (simulator) {
-                                                                simulator.scrollIntoView({ behavior: 'smooth' });
-                                                            }
+                                                            if (!simulator) return;
+                                                            // Dejar el simulador visible debajo del menú fijo (centrado si cabe)
+                                                            const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 80;
+                                                            const rect = simulator.getBoundingClientRect();
+                                                            const available = window.innerHeight - headerHeight;
+                                                            const offset = rect.height + 32 < available
+                                                                ? headerHeight + (available - rect.height) / 2
+                                                                : headerHeight + 16;
+                                                            window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: 'smooth' });
                                                         }}
                                                     >
                                                         Simular cuotas

@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, Briefcase, User, CreditCard } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +13,24 @@ import {
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  // Página actual: resalta el enlace del menú correspondiente
+  const productPaths = ["/pensionado", "/docente", "/fuerza-publica"];
+  const isActive = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
+  const isProductActive = productPaths.some(isActive);
+
+  // Escritorio: franja verde debajo del enlace activo
+  const desktopLink = (active: boolean) =>
+    cn(
+      "relative transition-colors font-medium lg:text-[13px] xl:text-[14px] text-shadow-sm whitespace-nowrap",
+      "after:absolute after:left-0 after:right-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-emerald-400 after:transition-transform after:duration-300 after:origin-center",
+      active ? "text-white after:scale-x-100" : "text-white/90 hover:text-emerald-400 after:scale-x-0",
+    );
+
+  // Celular: enlace activo en verde
+  const mobileLink = (active: boolean, extra = "") =>
+    cn(extra, active ? "text-emerald-400 font-semibold" : "text-white");
 
   // Handle scroll effect for transparency
   useEffect(() => {
@@ -48,21 +67,21 @@ const Header = () => {
         <nav className="hidden xl:flex items-center lg:gap-3 xl:gap-5">
           <Link
             to="/"
-            className="text-white/90 hover:text-emerald-400 transition-colors font-medium lg:text-[13px] xl:text-[14px] shadow-black/20 text-shadow-sm whitespace-nowrap"
+            className={desktopLink(isActive("/"))}
           >
             Inicio
           </Link>
 
           <Link
             to="/quienes-somos"
-            className="text-white/90 hover:text-emerald-400 transition-colors font-medium lg:text-[13px] xl:text-[14px] text-shadow-sm whitespace-nowrap"
+            className={desktopLink(isActive("/quienes-somos"))}
           >
             Quiénes Somos
           </Link>
 
           {/* Productos Dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 text-white/90 hover:text-emerald-400 transition-colors font-medium lg:text-[13px] xl:text-[14px] outline-none text-shadow-sm whitespace-nowrap">
+            <DropdownMenuTrigger className={cn(desktopLink(isProductActive), "flex items-center gap-1 outline-none")}>
               Productos
               <ChevronDown className="w-4 h-4" />
             </DropdownMenuTrigger>
@@ -87,14 +106,14 @@ const Header = () => {
 
           <Link
             to="/beneficios"
-            className="text-white/90 hover:text-emerald-400 transition-colors font-medium lg:text-[13px] xl:text-[14px] text-shadow-sm whitespace-nowrap"
+            className={desktopLink(isActive("/beneficios"))}
           >
             Beneficios
           </Link>
 
           <Link
             to="/pqr"
-            className="text-white/90 hover:text-emerald-400 transition-colors font-medium lg:text-[13px] xl:text-[14px] flex items-center gap-1 text-shadow-sm whitespace-nowrap"
+            className={cn(desktopLink(isActive("/pqr")), "flex items-center gap-1")}
           >
             PQRS
           </Link>
@@ -146,7 +165,7 @@ const Header = () => {
           <nav className="container py-6 flex flex-col gap-3">
             <Link
               to="/"
-              className="text-white text-sm font-medium py-3 border-b border-white/10"
+              className={mobileLink(isActive("/"), "text-sm font-medium py-3 border-b border-white/10")}
               onClick={() => setIsMenuOpen(false)}
             >
               Inicio
@@ -154,7 +173,7 @@ const Header = () => {
 
             <Link
               to="/quienes-somos"
-              className="text-white text-sm font-medium py-3 border-b border-white/10"
+              className={mobileLink(isActive("/quienes-somos"), "text-sm font-medium py-3 border-b border-white/10")}
               onClick={() => setIsMenuOpen(false)}
             >
               Quiénes Somos
@@ -166,21 +185,21 @@ const Header = () => {
               <div className="pl-3 flex flex-col gap-2">
                 <Link
                   to="/pensionado"
-                  className="text-white hover:text-white/80 py-2 text-sm"
+                  className={mobileLink(isActive("/pensionado"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   🧓 Libranza Pensionados
                 </Link>
                 <Link
                   to="/docente"
-                  className="text-white hover:text-white/80 py-2 text-sm"
+                  className={mobileLink(isActive("/docente"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   📚 Libranza Docentes
                 </Link>
                 <Link
                   to="/fuerza-publica"
-                  className="text-white hover:text-white/80 py-2 text-sm"
+                  className={mobileLink(isActive("/fuerza-publica"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   🛡️ Fuerza Pública
@@ -189,8 +208,16 @@ const Header = () => {
             </div>
 
             <Link
+              to="/beneficios"
+              className={mobileLink(isActive("/beneficios"), "text-sm font-medium py-3 border-b border-white/10")}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Beneficios
+            </Link>
+
+            <Link
               to="/pqr"
-              className="text-white text-sm font-medium py-3 border-b border-white/10"
+              className={mobileLink(isActive("/pqr"), "text-sm font-medium py-3 border-b border-white/10")}
               onClick={() => setIsMenuOpen(false)}
             >
               PQRS

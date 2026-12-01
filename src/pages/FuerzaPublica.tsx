@@ -51,13 +51,6 @@ const requirements = [
   "Desprendible de pago de los últimos 3 meses (Asignación de retiro)",
 ];
 
-const institutions = [
-  "CREMIL (Ejército/Fuerza Aérea/Armada)",
-  "CASUR (Policía Nacional)",
-  "Caja de Retiro de las FF.MM.",
-  "TEGEN (Teso. General)",
-];
-
 const FuerzaPublica = () => {
   const {
     formData,
@@ -95,7 +88,7 @@ const FuerzaPublica = () => {
       <main className="pt-0">
 
         {/* Hero Section - Fuerza Pública */}
-        <section className="relative min-h-[70vh] pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
           {/* Background con imagen del segmento */}
           <div className="absolute inset-0 z-0">
             <img
@@ -176,25 +169,6 @@ const FuerzaPublica = () => {
               <div id="credit-simulator" className="lg:justify-self-end w-full max-w-md mx-auto lg:mx-0 scale-90 md:scale-100 origin-top">
                 <CreditSimulator />
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Institutions Section - Unificada con color verde militar */}
-        <section className="py-6 bg-[#5D6532]">
-          <div className="container">
-            <p className="text-center text-white/80 mb-3 text-xs md:text-sm">
-              Convenios directos con las principales cajas de retiro:
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 md:gap-5">
-              {institutions.map((inst, index) => (
-                <div
-                  key={index}
-                  className="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-xs md:text-sm font-medium text-white"
-                >
-                  {inst}
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -332,19 +306,26 @@ const FuerzaPublica = () => {
         </div>
 
         {/* Formulario de Asistencia */}
-        <section className="py-10 md:py-14 bg-muted/40">
+        <section className="py-10 md:py-14 bg-gradient-to-b from-[#5D6532]/10 via-[#5D6532]/5 to-background">
           <div className="container">
             <div className="max-w-xl mx-auto">
-              <div className="text-center mb-4">
-                <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2 text-center">
+              <div className="text-center mb-6">
+                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#5D6532] text-white flex items-center justify-center shadow-lg">
+                  <MessageCircle className="w-7 h-7" />
+                </div>
+                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5D6532]/15 text-[#4A5128]">
+                  Atención personalizada
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
-                <p className="text-muted-foreground text-sm text-center">
+                <p className="text-muted-foreground text-base text-center">
                   Déjanos tus datos y un asesor especializado te contactará
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-6 md:p-8 space-y-4 shadow-lg">
+              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-[#5D6532]/25 shadow-[#5D6532]/10 rounded-2xl p-6 md:p-8 pt-9 md:pt-10 space-y-4 shadow-2xl">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-[#5D6532]" />
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
@@ -433,9 +414,9 @@ const FuerzaPublica = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="terminos"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto los <TermsDialog><span className="text-primary hover:underline cursor-pointer">Términos y Condiciones</span></TermsDialog>
+                        Acepto los <TermsDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Términos y Condiciones</span></TermsDialog>
                       </label>
                       {errors.aceptaTerminos && <p className="text-xs text-destructive">{errors.aceptaTerminos}</p>}
                     </div>
@@ -451,9 +432,9 @@ const FuerzaPublica = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="tratamiento"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary hover:underline cursor-pointer">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>
@@ -462,9 +443,8 @@ const FuerzaPublica = () => {
 
                 <Button
                   type="submit"
-                  variant="outline"
                   size="lg"
-                  className="w-full gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="w-full h-12 gap-2 text-base font-bold text-white shadow-lg bg-[#5D6532] hover:bg-[#4A5128] shadow-[#5D6532]/30 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-all"
                   disabled={isSubmitting || !formData.aceptaTerminos || !formData.aceptaTratamientoDatos}
                 >
                   {isSubmitting ? (

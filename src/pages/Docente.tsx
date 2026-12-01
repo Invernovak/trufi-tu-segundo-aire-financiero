@@ -87,7 +87,7 @@ const Docente = () => {
       <main className="pt-0">
 
         {/* Hero Section - Docentes */}
-        <section className="relative min-h-[70vh] pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
           {/* Background con imagen del segmento */}
           <div className="absolute inset-0 z-0">
             <img
@@ -132,9 +132,8 @@ const Docente = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight tracking-tight">
-                    Progreso y <br />
-                    Bienestar para ti
+                  <h1 className="text-[clamp(1.25rem,6.4vw,1.65rem)] sm:text-3xl md:text-4xl font-bold text-white leading-tight tracking-tight whitespace-nowrap">
+                    Progreso y Bienestar para ti
                   </h1>
                   <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
                     Transformas vidas en el aula, nosotros transformamos tus finanzas. Accede a crédito ágil sin descuidar ni un minuto de tu clase.
@@ -302,19 +301,26 @@ const Docente = () => {
         </div>
 
         {/* Formulario de Asistencia */}
-        <section className="py-10 md:py-14 bg-muted/40">
+        <section className="py-10 md:py-14 bg-gradient-to-b from-blue-50 via-blue-50/40 to-background">
           <div className="container">
             <div className="max-w-xl mx-auto">
-              <div className="text-center mb-4">
-                <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2 text-center">
+              <div className="text-center mb-6">
+                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-lg">
+                  <MessageCircle className="w-7 h-7" />
+                </div>
+                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
+                  Atención personalizada
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
-                <p className="text-muted-foreground text-sm text-center">
+                <p className="text-muted-foreground text-base text-center">
                   Déjanos tus datos y un asesor especializado te contactará
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-6 md:p-8 space-y-4 shadow-lg">
+              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-blue-200 shadow-blue-600/10 rounded-2xl p-6 md:p-8 pt-9 md:pt-10 space-y-4 shadow-2xl">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-blue-600" />
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
@@ -403,9 +409,9 @@ const Docente = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="terminos"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto los <TermsDialog><span className="text-primary hover:underline cursor-pointer">Términos y Condiciones</span></TermsDialog>
+                        Acepto los <TermsDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Términos y Condiciones</span></TermsDialog>
                       </label>
                       {errors.aceptaTerminos && <p className="text-xs text-destructive">{errors.aceptaTerminos}</p>}
                     </div>
@@ -421,9 +427,9 @@ const Docente = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="tratamiento"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary hover:underline cursor-pointer">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>
@@ -432,9 +438,8 @@ const Docente = () => {
 
                 <Button
                   type="submit"
-                  variant="outline"
                   size="lg"
-                  className="w-full gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="w-full h-12 gap-2 text-base font-bold text-white shadow-lg bg-blue-600 hover:bg-blue-700 shadow-blue-600/30 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-all"
                   disabled={isSubmitting || !formData.aceptaTerminos || !formData.aceptaTratamientoDatos}
                 >
                   {isSubmitting ? (

@@ -87,7 +87,7 @@ const Pensionado = () => {
       <main className="pt-0"> {/* Removed pt-20 to allow hero to touch top */}
 
         {/* Hero Section - Pensionados */}
-        <section className="relative min-h-[70vh] pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
           {/* Background con imagen del segmento covering everything */}
           <div className="absolute inset-0 z-0">
             <img
@@ -292,19 +292,26 @@ const Pensionado = () => {
         </div>
 
         {/* Formulario de Asistencia */}
-        <section className="py-10 md:py-14 bg-muted/40">
+        <section className="py-10 md:py-14 bg-gradient-to-b from-orange-50 via-orange-50/40 to-background">
           <div className="container">
             <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2 text-center">
+              <div className="text-center mb-6">
+                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-lg">
+                  <MessageCircle className="w-7 h-7" />
+                </div>
+                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700">
+                  Atención personalizada
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
-                <p className="text-muted-foreground text-sm text-center">
+                <p className="text-muted-foreground text-base text-center">
                   Déjanos tus datos y un asesor especializado te contactará
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="bg-card border border-border rounded-2xl p-7 md:p-9 space-y-5 shadow-lg">
+              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-orange-200 shadow-orange-500/10 rounded-2xl p-7 md:p-9 pt-9 md:pt-10 space-y-5 shadow-2xl">
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-orange-500" />
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground">Nombre completo</label>
@@ -381,9 +388,9 @@ const Pensionado = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="terminos"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto los <TermsDialog><span className="text-primary hover:underline cursor-pointer">Términos y Condiciones</span></TermsDialog>
+                        Acepto los <TermsDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Términos y Condiciones</span></TermsDialog>
                       </label>
                       {errors.aceptaTerminos && <p className="text-xs text-destructive">{errors.aceptaTerminos}</p>}
                     </div>
@@ -399,9 +406,9 @@ const Pensionado = () => {
                     <div className="grid gap-1.5 leading-none">
                       <label
                         htmlFor="tratamiento"
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
+                        className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary hover:underline cursor-pointer">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>
@@ -410,9 +417,8 @@ const Pensionado = () => {
 
                 <Button
                   type="submit"
-                  variant="outline"
                   size="lg"
-                  className="w-full gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="w-full h-12 gap-2 text-base font-bold text-white shadow-lg bg-orange-500 hover:bg-orange-600 shadow-orange-500/30 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed transition-all"
                   disabled={isSubmitting || !formData.aceptaTerminos || !formData.aceptaTratamientoDatos}
                 >
                   {isSubmitting ? (

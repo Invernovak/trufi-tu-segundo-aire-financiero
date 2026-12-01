@@ -1,9 +1,24 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { TermsDialog } from "@/components/LegalDialogs";
 
 // El formulario (con el selector de país) se carga aparte para no pesar en la carga inicial
 const FooterContactForm = lazy(() => import("./FooterContactForm"));
+
+// Dato de contacto: ícono en círculo, etiqueta pequeña y valor
+const InfoItem = ({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) => (
+  <div className="flex items-start gap-4">
+    <div className="w-10 h-10 shrink-0 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+      <Icon className="w-5 h-5 text-trufi-cyan" />
+    </div>
+    <div className="min-w-0 pt-0.5">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-primary-foreground/50 mb-0.5">{label}</p>
+      <div className="text-sm md:text-base text-white leading-snug break-words">{children}</div>
+    </div>
+  </div>
+);
 
 const Footer = () => {
   return (
@@ -12,84 +27,83 @@ const Footer = () => {
       <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-trufi-cyan via-white to-trufi-cyan opacity-20" />
       <div className="absolute -top-24 -right-24 w-64 h-64 bg-trufi-cyan/5 rounded-full blur-3xl opacity-20 pointer-events-none" />
 
-      <div className="container py-6 md:py-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="container py-8 md:py-10 relative z-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-          {/* Left Column: Brand & Description (Compact) */}
-          <div className="lg:col-span-4 space-y-3">
+          {/* Columna 1: Marca, descripción y redes */}
+          <div className="lg:col-span-4 space-y-4">
             <img
               alt="TRUFI - Confianza Inmediata"
               className="h-12 md:h-14 w-auto"
               src="/logos/trufi-marca-negativo.svg"
             />
-            <p className="text-primary-foreground/70 leading-relaxed text-xs md:text-sm max-w-sm">
+            <p className="text-primary-foreground/75 leading-relaxed text-sm md:text-base max-w-sm text-left">
               Reincorporamos personas al sistema financiero con créditos de libranza seguros y transparentes.
               Tu segundo aire financiero comienza aquí.
             </p>
 
-            {/* Contact Info - Compact Vertical List */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2.5 text-xs text-primary-foreground/80">
-                <MapPin className="w-3.5 h-3.5 text-trufi-cyan flex-shrink-0" />
-                <span>Cra 100 # 16 - 321, Oficina 608 Edificio Jardin Central, Cali - Colombia</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-primary-foreground/80">
-                <Phone className="w-3.5 h-3.5 text-trufi-cyan flex-shrink-0" />
-                <span>+57 313 813 0907</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-primary-foreground/80">
-                <Mail className="w-3.5 h-3.5 text-trufi-cyan flex-shrink-0" />
-                <span>Servicioalcliente@trufi.com.co</span>
-              </div>
-            </div>
-
-            {/* Social Icons - Horizontal */}
-            <div className="flex gap-3">
-              <a href="#" className="bg-white/5 p-2 rounded-full hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="bg-white/5 p-2 rounded-full hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" className="bg-white/5 p-2 rounded-full hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Middle Column: Unified Links Grid */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-start">
             <div>
-              <h4 className="font-semibold text-white mb-2">Legal</h4>
-              <ul className="space-y-1.5 text-primary-foreground/60 text-xs md:text-sm">
-                <li><a href="#" className="hover:text-trufi-cyan transition-colors">Términos y Condiciones</a></li>
-                <li><Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Política de Privacidad</Link></li>
-                <li><Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Tratamiento de Datos</Link></li>
-              </ul>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary-foreground/50 mb-2">Síguenos</p>
+              <div className="flex gap-3">
+                <a href="#" aria-label="Instagram" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="#" aria-label="Facebook" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a href="#" aria-label="LinkedIn" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
+                  <Linkedin className="w-5 h-5" />
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Form (Compact Wrapper) */}
-          <div className="lg:col-span-4">
-            <div className="transform scale-95 origin-top-right">
-              <Suspense fallback={<div className="h-[300px] rounded-xl border border-white/10 bg-white/5" />}>
-                <FooterContactForm />
-              </Suspense>
+          {/* Columna 2: Ubicación y contacto */}
+          <div className="lg:col-span-4 space-y-5">
+            <div>
+              <h4 className="font-semibold text-white text-base md:text-lg mb-3">Ubicación</h4>
+              <InfoItem icon={MapPin} label="Cali">
+                Cra 100 # 16 - 321, Oficina 608
+                <span className="block text-primary-foreground/70 text-sm">Edificio Jardín Central</span>
+              </InfoItem>
             </div>
+
+            <div>
+              <h4 className="font-semibold text-white text-base md:text-lg mb-3">Contacto</h4>
+              <div className="space-y-3">
+                <InfoItem icon={Phone} label="Teléfono">
+                  <a href="tel:+573138130907" className="hover:text-trufi-cyan transition-colors">+57 313 813 0907</a>
+                </InfoItem>
+                <InfoItem icon={Mail} label="Correo">
+                  <a href="mailto:servicioalcliente@trufi.com.co" className="hover:text-trufi-cyan transition-colors">servicioalcliente@trufi.com.co</a>
+                </InfoItem>
+              </div>
+            </div>
+          </div>
+
+          {/* Columna 3: Formulario de contacto */}
+          <div className="md:col-span-2 lg:col-span-4">
+            <Suspense fallback={<div className="h-[420px] rounded-2xl border border-white/10 bg-white/5" />}>
+              <FooterContactForm />
+            </Suspense>
           </div>
 
         </div>
 
-        {/* Separator - Removed Content */}
-        <div className="mt-4"></div>
-
-        {/* Copyright & Disclaimer - Mini */}
-        <div className="border-t border-white/5 pt-4 text-[10px] md:text-xs text-primary-foreground/40 text-justify md:text-center leading-relaxed">
-          <p className="mb-2">
-            TRUFI S.A.S. cumple con la Ley 1527 de 2012. Tasas y condiciones sujetas a estudio.
+        {/* Franja inferior: legal y copyright */}
+        <div className="mt-8 border-t border-white/10 pt-5 space-y-2 text-xs md:text-sm text-primary-foreground/55 text-center leading-relaxed">
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-primary-foreground/75">
+            <TermsDialog>
+              <button type="button" className="hover:text-trufi-cyan transition-colors">Términos y Condiciones</button>
+            </TermsDialog>
+            <Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Política de Privacidad</Link>
+            <Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Tratamiento de Datos</Link>
+          </nav>
+          <p className="text-center">
+            TRUFI, una marca de Grupo CTL S.A.S., cumple con la Ley 1527 de 2012. Tasas y condiciones sujetas a estudio.
             Nunca solicitamos dinero por adelantado.
           </p>
-          <p>© 2026 Trufi S.A.S. | Vigilado por La Super sociedades</p>
+          <p className="text-center">© 2026 TRUFI · Grupo CTL S.A.S. | Vigilado por la Supersociedades</p>
         </div>
       </div>
     </footer>
