@@ -14,30 +14,28 @@ const TestimonioCard = ({
   imagePath 
 }: TestimonioCardProps) => {
   return (
-    <div className="max-w-4xl mx-auto bg-card border border-border shadow-md rounded-[2.5rem] p-5 md:p-8 relative group hover:shadow-xl transition-all duration-500 overflow-hidden">
+    <div className="max-w-4xl mx-auto bg-card border border-border shadow-md rounded-[2rem] p-5 md:p-6 relative group hover:shadow-xl transition-all duration-500 overflow-hidden">
       {/* Comilla decorativa */}
       <div className="absolute top-6 left-10 transition-transform group-hover:scale-110 duration-500 opacity-20 pointer-events-none">
          <Quote className="w-16 h-16 text-primary rotate-180" />
       </div>
 
       <div className="flex flex-col md:flex-row gap-5 md:gap-8 items-center relative z-10">
-        {/* Enmascaramiento Quirúrgico (Avatar Pop-out) */}
+        {/* Foto circular del cliente */}
         <div className="shrink-0">
-          <div className="w-32 h-32 md:w-36 md:h-36 rounded-full border-[6px] border-white shadow-lg relative overflow-visible bg-gradient-to-tr from-slate-50 to-white
-                          after:content-[''] after:absolute after:inset-[-6px] after:rounded-full after:border-[6px] 
-                          after:border-white after:z-20 after:[clip-path:polygon(0_50%,100%_50%,100%_100%,0_100%)] 
-                          after:pointer-events-none">
+          <div className="w-24 h-24 md:w-28 md:h-28 rounded-full border-[5px] border-white shadow-lg overflow-hidden ring-1 ring-border bg-slate-100">
             <img
               src={imagePath}
               alt={clientName}
-              className="absolute -top-6 left-1/2 -translate-x-1/2 w-[130%] h-auto max-w-none object-contain origin-bottom z-10 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2"
+              loading="lazy"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
           </div>
         </div>
 
         {/* Texto del Testimonio */}
         <div className="text-center md:text-left flex-1">
-          <p className="text-lg md:text-xl text-foreground font-medium italic mb-4 leading-relaxed relative">
+          <p className="text-base md:text-lg text-foreground font-medium italic mb-3 leading-relaxed relative text-left">
             "{quoteText}"
           </p>
           <div className="space-y-1">

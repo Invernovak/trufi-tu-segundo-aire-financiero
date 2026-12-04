@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
+import { Clock, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TermsDialog } from "@/components/LegalDialogs";
@@ -34,7 +34,7 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-4">
             <img
               alt="TRUFI - Confianza Inmediata"
-              className="h-12 md:h-14 w-auto"
+              className="h-14 md:h-16 w-auto"
               src="/logos/trufi-marca-negativo.svg"
             />
             <p className="text-primary-foreground/75 leading-relaxed text-sm md:text-base max-w-sm text-left">
@@ -54,20 +54,18 @@ const Footer = () => {
                 <a href="#" aria-label="LinkedIn" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
                   <Linkedin className="w-5 h-5" />
                 </a>
+                {/* TODO: enlace de TikTok pendiente */}
+                <a href="#" aria-label="TikTok" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-trufi-cyan hover:text-trufi-purple-dark transition-all duration-300">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.68 5.68 0 0 0-.77-.05A5.69 5.69 0 0 0 4.17 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.69V9.01a7.33 7.33 0 0 0 4.28 1.37V7.29s-1.88.09-3.23-1.47Z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Columna 2: Ubicación y contacto */}
+          {/* Columna 2: Canales de contacto y horario (atención 100 % digital) */}
           <div className="lg:col-span-4 space-y-5">
-            <div>
-              <h4 className="font-semibold text-white text-base md:text-lg mb-3">Ubicación</h4>
-              <InfoItem icon={MapPin} label="Cali">
-                Cra 100 # 16 - 321, Oficina 608
-                <span className="block text-primary-foreground/70 text-sm">Edificio Jardín Central</span>
-              </InfoItem>
-            </div>
-
             <div>
               <h4 className="font-semibold text-white text-base md:text-lg mb-3">Contacto</h4>
               <div className="space-y-3">
@@ -78,6 +76,14 @@ const Footer = () => {
                   <a href="mailto:servicioalcliente@trufi.com.co" className="hover:text-trufi-cyan transition-colors">servicioalcliente@trufi.com.co</a>
                 </InfoItem>
               </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white text-base md:text-lg mb-3">Horario de atención</h4>
+              <InfoItem icon={Clock} label="Lunes a viernes">
+                8:00 a. m. a 1:00 p. m.
+                <span className="block">2:00 p. m. a 5:00 p. m.</span>
+              </InfoItem>
             </div>
           </div>
 

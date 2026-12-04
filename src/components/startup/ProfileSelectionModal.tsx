@@ -13,14 +13,14 @@ const profiles = [
   },
   {
     id: "docente",
-    title: "Soy Docente",
+    title: "Soy Servidor Público",
     icon: GraduationCap,
     color: "bg-sky-500",
     path: "/docente",
   },
   {
     id: "fuerza-publica",
-    title: "Soy Militar",
+    title: "Soy Retirado Fuerza Pública",
     icon: Shield,
     color: "bg-emerald-500",
     path: "/fuerza-publica",
@@ -88,7 +88,7 @@ const ProfileSelectionModal = () => {
           </div>
 
           <p className="mt-5 text-center text-white/30 text-xs font-medium tracking-tight">
-            TRUFI S.A.S. | Tu Segundo Aire Financiero
+            TRUFI, una marca de Grupo CTL S.A.S. | Tu segundo aire financiero
           </p>
         </div>
       </DialogContent>

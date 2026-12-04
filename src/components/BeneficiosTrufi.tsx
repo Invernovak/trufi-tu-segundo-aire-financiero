@@ -33,40 +33,41 @@ const BeneficiosTrufi = () => {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none translate-x-1/2 -translate-y-1/2" />
 
       <div className="container relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <Badge variant="outline" className="mb-4 px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
+        <div className="text-center max-w-3xl mx-auto mb-5">
+          <Badge variant="outline" className="mb-3 px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
             Beneficios Exclusivos
           </Badge>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-4 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-2 leading-tight">
             Más que un crédito, <br />
             <span className="text-primary">una protección completa</span>
           </h2>
-          <p className="text-xl text-muted-foreground leading-relaxed text-center">
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed text-center">
             Al adquirir un crédito con TRUFI, accedes automáticamente a un paquete de asegurabilidad.
           </p>
         </div>
 
         {/* Tres tarjetas del mismo tamaño, una al lado de la otra */}
-        <div className="grid md:grid-cols-3 gap-5 items-stretch max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-4 items-stretch max-w-6xl mx-auto">
           {amparos.map((item) => (
-            <Card key={item.title} className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-[2rem] p-6 md:p-5 lg:p-8 overflow-hidden relative">
+            <Card key={item.title} className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-2xl p-5 lg:p-6 overflow-hidden relative">
               <div className="absolute top-0 right-0 p-4 opacity-50">
-                <item.icon className="w-24 h-24 text-secondary/5 -rotate-12" />
+                <item.icon className="w-20 h-20 text-secondary/5 -rotate-12" />
               </div>
 
               <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5 group-hover:bg-primary/20 transition-colors">
-                  <item.icon className="w-7 h-7 text-primary" />
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <item.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <Badge className="bg-secondary/10 text-secondary-foreground hover:bg-secondary/20 border-0 font-medium">
+                    {item.highlight}
+                  </Badge>
                 </div>
 
-                <Badge className="mb-4 bg-secondary/10 text-secondary-foreground hover:bg-secondary/20 border-0 font-medium">
-                  {item.highlight}
-                </Badge>
-
-                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-3">
+                <h3 className="text-lg lg:text-xl font-bold text-foreground mb-2">
                   {item.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-left">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-left">
                   {item.description}
                 </p>
               </div>
@@ -74,35 +75,39 @@ const BeneficiosTrufi = () => {
           ))}
 
           {/* Tarjeta Valor del Seguro */}
-          <Card className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-[2rem] p-6 md:p-5 lg:p-8 overflow-hidden relative">
+          <Card className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-2xl p-5 lg:p-6 overflow-hidden relative">
             <div className="absolute top-0 right-0 p-4 opacity-50">
-              <Calculator className="w-24 h-24 text-secondary/5 -rotate-12" />
+              <Calculator className="w-20 h-20 text-secondary/5 -rotate-12" />
             </div>
 
             <div className="relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 md:mb-5 group-hover:bg-primary/20 transition-colors">
-                <Calculator className="w-7 h-7 text-primary" />
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Calculator className="w-5 h-5 text-primary" />
+                </div>
+                <Badge className="bg-secondary/10 text-secondary-foreground hover:bg-secondary/20 border-0 font-medium">
+                  Tarifa según tu edad
+                </Badge>
               </div>
 
-              <Badge className="mb-4 bg-secondary/10 text-secondary-foreground hover:bg-secondary/20 border-0 font-medium">
-                Tarifa según tu edad
-              </Badge>
-
-              <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-1">
+              <h3 className="text-lg lg:text-xl font-bold text-foreground mb-1">
                 Valor del Seguro
               </h3>
-              <p className="text-sm text-muted-foreground mb-4 text-left">Por cada millón de tu crédito</p>
+              <p className="text-sm text-muted-foreground mb-3 text-left">Por cada millón de tu crédito</p>
 
               <div className="divide-y divide-border rounded-xl border border-border">
                 {tarifasSeguro.map((tarifa) => (
-                  <div key={tarifa.edad} className="flex items-center justify-between gap-2 px-3 lg:px-4 py-2.5">
+                  <div key={tarifa.edad} className="flex items-center justify-between gap-2 px-3 lg:px-4 py-2">
                     <span className="text-sm text-muted-foreground">{tarifa.edad}</span>
                     <span className="font-bold text-foreground">{tarifa.valor}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-3 text-xs text-muted-foreground text-left">
+              <p className="mt-3 text-xs text-muted-foreground leading-relaxed text-left">
+                Este valor se cobra cada mes junto con tu cuota. Ejemplo: por un crédito de $20.000.000, una persona de 79 a 85 años paga $100.000 de seguro al mes.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground text-left">
                 *Aplican{" "}
                 <TermsDialog>
                   <button type="button" className="underline underline-offset-2 hover:text-foreground transition-colors">

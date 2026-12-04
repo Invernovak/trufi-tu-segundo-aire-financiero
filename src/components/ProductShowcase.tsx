@@ -110,14 +110,14 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
     return (
         <section className="py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
             <div className="container px-4 md:px-6">
-                <div className="text-center max-w-3xl mx-auto mb-4 space-y-3">
+                <div className="text-center max-w-3xl mx-auto mb-4 space-y-2">
                     <Badge variant="secondary" className="px-4 py-1.5 text-primary text-sm font-semibold tracking-wide uppercase bg-primary/10">
                         Tu Crédito de Libranza
                     </Badge>
-                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 text-center">
+                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 text-center">
                         Un crédito, múltiples destinos
                     </h2>
-                    <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto text-center">
+                    <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto text-center">
                         Úsalo para lo que realmente necesitas en este momento de tu vida.
                     </p>
                 </div>
@@ -127,7 +127,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                         <TabsList className="grid w-full max-w-3xl grid-cols-2 md:grid-cols-4 h-auto p-1.5 bg-gray-100/80 backdrop-blur-sm rounded-none md:rounded-full border border-gray-200 shadow-sm">
                             <TabsTrigger
                                 value="tranquilidad"
-                                className="rounded-full py-3 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
+                                className="rounded-full py-2 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
                             >
                                 <div className="p-1.5 rounded-full bg-gray-200/50 group-data-[state=active]:bg-primary/10 transition-colors">
                                     <ShieldCheck className="w-4 h-4 md:w-5 md:h-5" />
@@ -136,7 +136,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                             </TabsTrigger>
                             <TabsTrigger
                                 value="credito"
-                                className="rounded-full py-3 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
+                                className="rounded-full py-2 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
                             >
                                 <div className="p-1.5 rounded-full bg-gray-200/50 group-data-[state=active]:bg-primary/10 transition-colors">
                                     <Wallet className="w-4 h-4 md:w-5 md:h-5" />
@@ -145,7 +145,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                             </TabsTrigger>
                             <TabsTrigger
                                 value="vivienda"
-                                className="rounded-full py-3 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
+                                className="rounded-full py-2 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
                             >
                                 <div className="p-1.5 rounded-full bg-gray-200/50 group-data-[state=active]:bg-primary/10 transition-colors">
                                     <Home className="w-4 h-4 md:w-5 md:h-5" />
@@ -154,7 +154,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                             </TabsTrigger>
                             <TabsTrigger
                                 value="vehiculo"
-                                className="rounded-full py-3 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
+                                className="rounded-full py-2 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md transition-all duration-300 flex items-center justify-center gap-2 group"
                             >
                                 <div className="p-1.5 rounded-full bg-gray-200/50 group-data-[state=active]:bg-primary/10 transition-colors">
                                     <Car className="w-4 h-4 md:w-5 md:h-5" />
@@ -176,19 +176,19 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                                 <TabsContent key={key} value={key} className="focus-visible:outline-none focus-visible:ring-0 mt-0">
                                     <div className="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 overflow-hidden">
                                         <div className="grid md:grid-cols-2 gap-0">
-                                            <div className="p-6 md:p-7 flex flex-col justify-center">
+                                            <div className="p-5 md:p-7 flex flex-col justify-center">
                                                 <div className={cn("inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 w-fit", item.badgeColor)}>
                                                     <span className={cn("w-2 h-2 rounded-full animate-pulse", item.badgeDotColor)} />
                                                     {item.badge}
                                                 </div>
-                                                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+                                                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
                                                     {item.title} <span className={cn(item.titleColor)}>{item.highlight}</span>
                                                 </h3>
-                                                <p className="text-lg text-gray-600 mb-5 leading-relaxed">
+                                                <p className="text-base md:text-lg text-gray-600 mb-4 leading-relaxed">
                                                     {item.description}
                                                 </p>
 
-                                                <ul className="space-y-2.5 mb-4">
+                                                <ul className="space-y-2 mb-4">
                                                     {item.features.map((feature, i) => (
                                                         <li key={i} className="flex items-center gap-3 text-gray-700">
                                                             <CheckCircle2 className={cn("w-5 h-5 flex-shrink-0", item.checkColor)} />
@@ -200,7 +200,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                                                 <div className="flex flex-col sm:flex-row gap-4">
                                                     <Button
                                                         size="lg"
-                                                        className={cn("rounded-xl px-8 h-12 text-base transition-all duration-300", item.buttonColor, item.buttonShadow)}
+                                                        className={cn("rounded-xl px-6 h-11 text-base transition-all duration-300", item.buttonColor, item.buttonShadow)}
                                                         asChild
                                                     >
                                                         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
@@ -211,7 +211,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                                                     <Button
                                                         variant="outline"
                                                         size="lg"
-                                                        className="rounded-xl px-8 h-12 text-base border-gray-200 hover:bg-gray-50 transition-colors"
+                                                        className="rounded-xl px-6 h-11 text-base border-gray-200 hover:bg-gray-50 transition-colors"
                                                         onClick={() => {
                                                             const simulator = document.getElementById('credit-simulator');
                                                             if (!simulator) return;
@@ -229,7 +229,7 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData, acce
                                                     </Button>
                                                 </div>
                                             </div>
-                                            <div className="relative h-56 md:h-auto overflow-hidden bg-gray-100">
+                                            <div className="relative h-40 md:h-auto overflow-hidden bg-gray-100">
                                                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent z-10" />
                                                 <img
                                                     src={item.image}

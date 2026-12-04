@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Check, Heart, Phone, Shield, Sun, Landmark, MessageCircle, Clock, ArrowLeft, Send, Sparkles, Loader2 } from "lucide-react";
+import { Check, Heart, Home, Phone, Shield, Sun, Landmark, MessageCircle, Clock, ArrowLeft, Send, Sparkles, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import { useState } from "react";
@@ -20,16 +20,18 @@ import { SEOHead } from "@/components/SEOHead";
 import TestimonioCard from "@/components/TestimonioCard";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
+import { GhlField } from "@/components/GhlField";
+import { GHL_FORMS, toE164 } from "@/lib/ghl";
 const benefits = [
   {
     icon: MessageCircle,
-    title: "Asistente IA",
-    description: "A través de nuestro chat de WhatsApp. Sin menús robóticos, te atiende una persona.",
+    title: "Atención por WhatsApp",
+    description: "Te acompañamos durante todo el proceso, con un asesor que te explica cada paso.",
   },
   {
     icon: Heart,
     title: "Segundo Aire Financiero",
-    description: "Tu historial pasado no te define. Te ayudamos a sanear reportes.",
+    description: "Tu historial no te define: estudiamos tu crédito con o sin reportes negativos en centrales de riesgo.*",
   },
   {
     icon: Shield,
@@ -46,8 +48,8 @@ const benefits = [
 const requirements = [
   "Ser pensionado activo",
   "Cédula de ciudadanía vigente",
-  "Desprendible de pago de los últimos 3 meses",
-  "Edad máxima: 84 años al finalizar el crédito",
+  "Desprendibles de pago de los últimos 2 meses",
+  "Edad: hasta 85 años al momento de solicitar el crédito",
 ];
 
 const Pensionado = () => {
@@ -140,6 +142,17 @@ const Pensionado = () => {
                     Dedicaste tu vida a trabajar, ahora déjanos trabajar por ti. Te ofrecemos un "Segundo Aire Financiero" con trato preferencial.
                   </p>
 
+                  {/* Recuadro destacado: proceso digital */}
+                  <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 flex items-center gap-4 hover:bg-white/10 transition-colors cursor-default text-left max-w-md mx-auto lg:mx-0">
+                    <div className="bg-orange-500 rounded-full p-2.5 text-white shadow-lg">
+                      <Home className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-white text-sm">Sin salir de casa</h4>
+                      <p className="text-xs text-white/70">Proceso 100 % digital desde tu celular.</p>
+                    </div>
+                  </div>
+
                   <div className="pt-4 animate-in fade-in slide-in-from-bottom-5 duration-700 delay-300">
                     <Button
                       className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-6 px-10 rounded-2xl text-lg shadow-xl shadow-orange-500/20 group"
@@ -165,23 +178,24 @@ const Pensionado = () => {
         {/* Benefits Section - Facilidades para ti */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
               ¿Por Qué Los Pensionados Eligen TRUFI?
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
               {benefits.map((benefit, index) => (
                 <div
                   key={index}
-                  className={`bg-card border ${accentBorder} rounded-2xl p-4 md:p-7 text-center hover:shadow-elevated transition-all duration-300 group`}
+                  className={`bg-card border ${accentBorder} rounded-2xl p-4 md:p-5 text-center hover:shadow-elevated transition-all duration-300 group`}
                 >
-                  <div className={`w-14 h-14 md:w-20 md:h-20 ${accentBg} rounded-full flex items-center justify-center mx-auto mb-3 md:mb-5 group-hover:scale-110 transition-transform`}>
-                    <benefit.icon className={`w-7 h-7 md:w-10 md:h-10 ${accentText}`} />
+                  <div className={`w-12 h-12 md:w-16 md:h-16 ${accentBg} rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
+                    <benefit.icon className={`w-6 h-6 md:w-8 md:h-8 ${accentText}`} />
                   </div>
-                  <h3 className="font-bold text-foreground mb-2 md:mb-3 text-base md:text-lg">{benefit.title}</h3>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-center">{benefit.description}</p>
+                  <h3 className="font-bold text-foreground mb-1.5 text-base md:text-lg">{benefit.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed text-center">{benefit.description}</p>
                 </div>
               ))}
             </div>
+            <p className="mt-3 text-xs text-muted-foreground text-center">*Sujeto a políticas de crédito</p>
           </div>
         </section>
 
@@ -194,7 +208,7 @@ const Pensionado = () => {
               quoteText="Pensé que por estar reportada ya nadie me prestaría atención. En TRUFI no solo me escucharon, me trataron con un respeto y cariño que no encontré en ningún banco. Pude reformar mi casa y ver felices a mis nietos."
               clientName="Cecilia R."
               clientRole="Pensionada Colpensiones - 72 años"
-              imagePath="/assets/segment-pensionado.jpg"
+              imagePath="/images/trufi/testimonio-cecilia.webp"
             />
           </div>
         </section>
@@ -202,14 +216,14 @@ const Pensionado = () => {
         {/* Requirements Section */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
                 Lo que necesitas para iniciar
               </h2>
-              <div className={`bg-card border ${accentBorder} rounded-2xl p-6 md:p-8`}>
-                <ul className="space-y-5">
+              <div className={`bg-card border ${accentBorder} rounded-2xl p-5 md:p-6`}>
+                <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
                   {requirements.map((req, index) => (
-                    <li key={index} className="flex items-start gap-4">
+                    <li key={index} className="flex items-start gap-3">
                       <div className={`w-7 h-7 ${accentBg} rounded-full flex items-center justify-center flex-shrink-0 mt-0.5`}>
                         <Check className={`w-4 h-4 ${accentText}`} />
                       </div>
@@ -294,15 +308,13 @@ const Pensionado = () => {
         {/* Formulario de Asistencia */}
         <section className="py-10 md:py-14 bg-gradient-to-b from-orange-50 via-orange-50/40 to-background">
           <div className="container">
-            <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-6">
-                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-lg">
-                  <MessageCircle className="w-7 h-7" />
-                </div>
-                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-4">
+                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700">
+                  <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -310,26 +322,31 @@ const Pensionado = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-orange-200 shadow-orange-500/10 rounded-2xl p-7 md:p-9 pt-9 md:pt-10 space-y-5 shadow-2xl">
+              <form id="form-ayuda-pensionados" onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-orange-200 shadow-orange-500/10 rounded-2xl p-5 md:p-6 pt-7 md:pt-8 space-y-3 shadow-2xl">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-orange-500" />
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
+                {/* Campos invisibles para el seguimiento de GHL */}
+                <GhlField name="formulario" value={GHL_FORMS.pensionados} />
+                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Nombre completo</label>
                     <Input
                       placeholder="Tu nombre"
                       value={formData.nombre}
+                      name="full_name"
                       onChange={(e) => handleInputChange("nombre", e.target.value)}
                       className={errors.nombre ? "border-destructive" : ""}
                       maxLength={100}
                     />
                     {errors.nombre && <p className="text-xs text-destructive">{errors.nombre}</p>}
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Correo electrónico</label>
                     <Input
                       placeholder="tu@email.com"
                       type="email"
                       value={formData.email}
+                      name="email"
                       onChange={(e) => handleInputChange("email", e.target.value)}
                       className={errors.email ? "border-destructive" : ""}
                       maxLength={255}
@@ -338,8 +355,8 @@ const Pensionado = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Teléfono</label>
                     <Input
                       placeholder="Tu teléfono"
@@ -351,12 +368,13 @@ const Pensionado = () => {
                     />
                     {errors.telefono && <p className="text-xs text-destructive">{errors.telefono}</p>}
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Número de cédula</label>
                     <Input
                       placeholder="Número de cédula"
                       type="text"
                       value={formData.cedula}
+                      name="cedula"
                       onChange={(e) => handleInputChange("cedula", e.target.value)}
                       className={errors.cedula ? "border-destructive" : ""}
                       maxLength={20}
@@ -364,11 +382,12 @@ const Pensionado = () => {
                     {errors.cedula && <p className="text-xs text-destructive">{errors.cedula}</p>}
                   </div>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1">
                   <label className="text-sm font-medium text-foreground">Mensaje (opcional)</label>
                   <Textarea
                     placeholder="Cuéntanos cómo podemos ayudarte..."
                     value={formData.mensaje}
+                    name="mensaje"
                     onChange={(e) => handleInputChange("mensaje", e.target.value)}
                     className={errors.mensaje ? "border-destructive" : ""}
                     rows={3}
@@ -377,7 +396,7 @@ const Pensionado = () => {
                   {errors.mensaje && <p className="text-xs text-destructive">{errors.mensaje}</p>}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-start gap-2">
                     <Checkbox
                       id="terminos"

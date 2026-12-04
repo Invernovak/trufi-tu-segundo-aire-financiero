@@ -26,7 +26,7 @@ const PoliticaPrivacidad = () => {
                         <div className="prose prose-blue max-w-none text-gray-600 space-y-4">
                             <p>
                                 La presente política se aplicará a todos los datos personales, bases de datos y/o archivos que
-                                contengan datos personales que sean objeto de tratamiento por parte de Trufi S.A.S. (en adelante
+                                contengan datos personales que sean objeto de tratamiento por parte de TRUFI, una marca de Grupo CTL S.A.S. (en adelante
                                 simplemente "Trufi") y cualquier otro dato que sea susceptible de ser tratado por Trufi en
                                 desarrollo de su objeto social o con ocasión de cualquier tipo de relación civil, laboral o comercial que
                                 llegue a surgir en virtud de sus actividades conexas o propias de su actividad empresarial.
@@ -36,7 +36,7 @@ const PoliticaPrivacidad = () => {
                                 1. RESPONSABLE DEL TRATAMIENTO DE DATOS PERSONALES
                             </h2>
                             <ul className="list-none space-y-2 bg-gray-50 p-6 rounded-xl border border-gray-100">
-                                <li><span className="font-bold text-gray-900">Nombre:</span> Trufi S.A.S.</li>
+                                <li><span className="font-bold text-gray-900">Nombre:</span> TRUFI, una marca de Grupo CTL S.A.S.</li>
                                 <li><span className="font-bold text-gray-900">NIT:</span>  902.003.299-0</li>
                                 <li><span className="font-bold text-gray-900">Domicilio:</span> Santiago de Cali – Colombia</li>
                                 <li><span className="font-bold text-gray-900">Dirección:</span> cra 100 16 – 321 oficina 608 / Edificio Jardin Central</li>

@@ -8,11 +8,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Send, Loader2 } from "lucide-react";
-import { supabase } from "@/lib/supabase"; // RUTA CORREGIDA
 import { Link } from "react-router-dom";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import PhoneCountryInput from "@/components/PhoneCountryInput";
-import { isValidPhoneNumber, parsePhoneNumber, type CountryCode } from "libphonenumber-js";
+import { GhlField } from "@/components/GhlField";
+import { GHL_FORMS, toE164 } from "@/lib/ghl";
+import { isValidPhoneNumber, type CountryCode } from "libphonenumber-js";
 
 const FooterContactForm = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,7 +30,7 @@ const FooterContactForm = () => {
     } = useForm<FooterContactForm>({
         resolver: zodResolver(footerContactFormSchema),
         defaultValues: {
-            nombre: "",
+            full_name: "",
             telefono: "",
             email: "",
             mensaje: "",
@@ -44,35 +45,23 @@ const FooterContactForm = () => {
             setError("telefono", { message: "Número no válido para el país seleccionado" });
             return;
         }
-        // Se guarda con indicativo, por ejemplo "+57 300 1234567"
-        const telefonoCompleto = parsePhoneNumber(data.telefono, pais).formatInternational();
 
         setIsSubmitting(true);
 
         try {
-            const { error } = await supabase
-                .from('leads_comerciales')
-                .insert([
-                    {
-                        nombre_completo: data.nombre,
-                        email: data.email,
-                        telefono: telefonoCompleto,
-                        mensaje: data.mensaje,
-                        acepta_terminos: data.aceptaTerminos,
-                        acepta_tratamiento_datos: data.aceptaTratamientoDatos,
-                        monto_solicitado: 0,
-                        origen: 'Footer'
-                    }
-                ]);
-
-            if (error) throw error;
+            // Los datos llegan a GHL mediante el script de seguimiento externo (index.html),
+            // que lee los campos del formulario al enviarlo (incluido "phone" con indicativo).
+            await new Promise((resolve) => setTimeout(resolve, 600));
 
             toast.success("¡Gracias! Hemos recibido tus datos con éxito.", {
                 description: "Uno de nuestros asesores comerciales te contactará muy pronto.",
             });
 
-            reset();
-            setPais("CO");
+            // Esperar antes de limpiar para que el seguimiento de GHL alcance a leer los campos
+            setTimeout(() => {
+                reset();
+                setPais("CO");
+            }, 1500);
         } catch (error: any) {
             console.error('Error submitting form:', error);
             toast.error("Hubo un error al enviar tus datos", {
@@ -92,16 +81,19 @@ const FooterContactForm = () => {
                 </p>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-2.5">
+            <form id="form-contacto-footer" onSubmit={handleSubmit(onSubmit)} className="space-y-2.5">
+                {/* Campos invisibles para el seguimiento de GHL */}
+                <GhlField name="formulario" value={GHL_FORMS.footer} />
+                <GhlField name="phone" value={toE164(watch("telefono"), pais)} />
                 <div className="space-y-0.5">
                     <Input
-                        {...register("nombre")}
+                        {...register("full_name")}
                         placeholder="Nombre completo"
-                        className={`h-10 text-sm bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/40 ${errors.nombre ? "border-red-400 focus:border-red-400" : ""
+                        className={`h-10 text-sm bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/40 ${errors.full_name ? "border-red-400 focus:border-red-400" : ""
                             }`}
                     />
-                    {errors.nombre && (
-                        <p className="text-xs text-red-300 ml-1">{errors.nombre.message}</p>
+                    {errors.full_name && (
+                        <p className="text-xs text-red-300 ml-1">{errors.full_name.message}</p>
                     )}
                 </div>
 
@@ -120,7 +112,8 @@ const FooterContactForm = () => {
 
                 <div className="space-y-0.5">
                     <PhoneCountryInput
-                        {...register("telefono")}
+                        value={watch("telefono")}
+                        onChange={(e) => setValue("telefono", e.target.value, { shouldValidate: !!errors.telefono })}
                         country={pais}
                         onCountryChange={setPais}
                         placeholder="WhatsApp"

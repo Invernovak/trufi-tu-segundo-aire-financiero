@@ -8,9 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/lib/supabase";
+import { GhlField } from "@/components/GhlField";
+import { GHL_FORMS, toE164 } from "@/lib/ghl";
 import { 
     FileText, Send, Loader2, AlertCircle, HelpCircle, Frown, ShieldCheck, 
     AlertTriangle, Info, Users, DollarSign, Clock, Lightbulb, RefreshCw, 
@@ -20,6 +21,13 @@ import {
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Link } from "react-router-dom";
+
+// Número de radicado, por ejemplo TRF-2026-A1B2
+const generateRadicado = () => {
+    const year = new Date().getFullYear();
+    const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return `TRF-${year}-${random}`;
+};
 
 const PQR_GROUPS = [
     {
@@ -179,7 +187,7 @@ const PQR_GROUPS = [
 const PQR = () => {
     const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
-        nombre: "",
+        full_name: "",
         email: "",
         telefono: "",
         cedula: "",
@@ -193,20 +201,12 @@ const PQR = () => {
     const [isEmailValid, setIsEmailValid] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [radicadoNumber, setRadicadoNumber] = useState("");
+    // Radicado listo desde antes de enviar, para que llegue a GHL y coincida con el que ve el usuario
+    const [radicado, setRadicado] = useState(() => generateRadicado());
 
-    const supportAgent = useMemo(() => {
-        const agents = [
-            { name: "Ana", avatar: "https://api.dicebear.com/7.x/micah/svg?seed=Aneka&backgroundColor=b6e3f4" },
-            { name: "Carlos", avatar: "https://api.dicebear.com/7.x/micah/svg?seed=Felix&backgroundColor=b6e3f4" }
-        ];
-        return agents[Math.floor(Math.random() * agents.length)];
-    }, []);
+    // Asistente de servicio al cliente (mismo nombre que el agente de IA del CRM)
+    const supportAgent = { name: "Trina", avatar: "/images/trufi/asistente-servicio-cliente.webp" };
 
-    const generateRadicado = () => {
-        const year = new Date().getFullYear();
-        const random = Math.random().toString(36).substring(2, 6).toUpperCase();
-        return `TRF-${year}-${random}`;
-    };
 
     const sendEmailNotifications = async (pqrData: any, radicado: string) => {
         console.log("🚀 Enviando notificaciones de PQR...", {
@@ -232,6 +232,37 @@ const PQR = () => {
         }
     };
 
+    // Referencias de cada paso para llevar al usuario al siguiente campo
+    const step2Ref = useRef<HTMLDivElement>(null);
+    const step3Ref = useRef<HTMLDivElement>(null);
+    const step4Ref = useRef<HTMLDivElement>(null);
+
+    const scrollToStep = (el: HTMLElement | null) => {
+        if (!el) return;
+        // Dejar el paso justo debajo del menú fijo (menú + franja de aviso)
+        const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+        window.scrollTo({ top, behavior: "smooth" });
+    };
+
+    // Esperar a que el paso aparezca en pantalla antes de desplazarse
+    useEffect(() => {
+        if (formData.grupo) requestAnimationFrame(() => scrollToStep(step2Ref.current));
+    }, [formData.grupo]);
+
+    useEffect(() => {
+        if (formData.subgrupo) requestAnimationFrame(() => scrollToStep(step3Ref.current));
+    }, [formData.subgrupo]);
+
+    useEffect(() => {
+        if (!formData.tipo) return;
+        requestAnimationFrame(() => {
+            scrollToStep(step4Ref.current);
+            // Dejar el cursor listo en el nombre sin provocar otro salto
+            (document.getElementById("nombre") as HTMLInputElement | null)?.focus({ preventScroll: true });
+        });
+    }, [formData.tipo]);
+
     const handleGroupSelect = (group: string) => {
         setFormData({ ...formData, grupo: group, subgrupo: "", tipo: "" });
     };
@@ -255,39 +286,9 @@ const PQR = () => {
         setLoading(true);
 
         try {
-            // Generación de Radicado: TRF-2026- + 4 caracteres aleatorios
-            const randomChars = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const radicado = `TRF-2026-${randomChars}`;
-            
-            // Bypass temporal: Simulación de inserción por problemas de RLS en Backend
-            const payload = {
-                nombre: formData.nombre,
-                email: formData.email,
-                telefono: formData.telefono,
-                cedula: formData.cedula,
-                tipo: formData.grupo || "Solicitud",
-                mensaje: `${formData.subgrupo} > ${formData.tipo}\n\nMENSAJE:\n${formData.mensaje}`,
-                estado: 'Pendiente',
-                numero_radicado: radicado,
-                acepta_terminospqr: formData.aceptaTerminos,
-                acepta_tratamiento_datospqr: formData.aceptaTratamientoDatos,
-            };
-
-            console.log('Simulando envío a DB (PQR):', payload);
-            
-            // Simular delay de red de 1 segundo
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            /* COMENTADO TEMPORALMENTE PARA BYPASS DE RLS
-            const { error } = await supabase
-                .from('pqrs')
-                .insert([payload]);
-
-            if (error) {
-                console.error("Error DB detalle:", error);
-                throw error;
-            }
-            */
+            // Los datos llegan a GHL mediante el script de seguimiento externo (index.html),
+            // que lee los campos del formulario al enviarlo, incluido el radicado.
+            await new Promise(resolve => setTimeout(resolve, 600));
 
             // Exito: Notificación con el radicado
             toast.success(`PQR radicado con éxito. Tu número de seguimiento es: ${radicado}`);
@@ -296,9 +297,10 @@ const PQR = () => {
             setRadicadoNumber(radicado);
             setIsSubmitted(true);
 
-            // Limpia el formulario (reset)
+            // Limpia el formulario después de que GHL leyó los campos, y prepara un nuevo radicado
+            setTimeout(() => setRadicado(generateRadicado()), 1500);
             setFormData({
-                nombre: "",
+                full_name: "",
                 email: "",
                 telefono: "",
                 cedula: "",
@@ -337,32 +339,39 @@ const PQR = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-slate-50" />
             </div>
 
-            <main className="pt-28 pb-16 md:pt-36">
+            <main className="pt-24 pb-12 md:pt-28">
                 <div className="container px-4 md:px-6 max-w-6xl mx-auto">
 
-                    <div className="text-center mb-5 relative z-10">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full mb-4 border border-white/20">
+                    <div className="text-center mb-4 relative z-10">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full mb-3 border border-white/20">
                             <FileText className="w-4 h-4 text-emerald-400" />
                             <span className="text-emerald-100 font-semibold text-sm tracking-wide">Centro de Ayuda</span>
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 drop-shadow-sm">
+                        <h1 className="text-2xl md:text-3xl font-bold text-white mb-2 drop-shadow-sm">
                             Estamos aquí para escucharte
                         </h1>
-                        <p className="text-lg text-slate-100 max-w-2xl mx-auto drop-shadow-sm font-medium text-center">
+                        <p className="text-base text-slate-100 max-w-2xl mx-auto drop-shadow-sm font-medium text-center">
                             Tu voz nos ayuda a mejorar. Cuéntanos qué necesitas y nuestro equipo te responderá lo antes posible.
                         </p>
                     </div>
 
-                    <div className="bg-white rounded-[2rem] shadow-2xl shadow-slate-200/60 border border-slate-100 p-5 md:p-8 relative z-10 overflow-hidden">
+                    <div className="bg-white rounded-3xl shadow-2xl shadow-slate-200/60 border border-slate-100 p-4 md:p-6 relative z-10 overflow-hidden">
                         {!isSubmitted ? (
                             <>
-                                <form onSubmit={handleSubmit} className="space-y-4">
+                                <form id="form-pqrs" onSubmit={handleSubmit} className="space-y-4">
+                                    {/* Campos invisibles para el seguimiento de GHL */}
+                                    <GhlField name="formulario" value={GHL_FORMS.pqrs} />
+                                    <GhlField name="phone" value={toE164(formData.telefono)} />
+                                    <GhlField name="tipo_solicitud" value={PQR_GROUPS.find(g => g.id === formData.grupo)?.label ?? ""} />
+                                    <GhlField name="area" value={formData.subgrupo} />
+                                    <GhlField name="tema" value={formData.tipo} />
+                                    <GhlField name="radicado" value={radicado} />
                                     {/* Step 1: Group Selection */}
-                                    <div className="space-y-3">
+                                    <div className="space-y-2.5">
                                         <div className="flex flex-col-reverse items-start gap-3 md:flex-row md:items-center md:justify-between">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-7 h-7 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">1</div>
-                                                <h3 className="text-lg font-bold text-slate-800">¿Qué tipo de solicitud deseas realizar?</h3>
+                                                <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">1</div>
+                                                <h3 className="text-base font-bold text-slate-800">¿Qué tipo de solicitud deseas realizar?</h3>
                                             </div>
 
                                             {/* Support Avatar Decor */}
@@ -370,30 +379,30 @@ const PQR = () => {
                                                 <div className="relative">
                                                     <img
                                                         src={supportAgent.avatar}
-                                                        alt={`${supportAgent.name} de soporte`}
-                                                        className="w-9 h-9 rounded-full bg-emerald-100 border-2 border-white shadow-sm"
+                                                        alt={`${supportAgent.name} de servicio al cliente`}
+                                                        className="w-9 h-9 rounded-full object-cover bg-emerald-100 border-2 border-white shadow-sm"
                                                     />
                                                     <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></div>
                                                 </div>
                                                 <div className="text-left">
                                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">En línea</p>
-                                                    <p className="text-xs font-semibold text-slate-700">{supportAgent.name} de soporte recibirá tu mensaje</p>
+                                                    <p className="text-xs font-semibold text-slate-700">{supportAgent.name} de servicio al cliente recibirá tu mensaje</p>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                                             {PQR_GROUPS.map((group) => (
                                                 <button
                                                     key={group.id}
                                                     type="button"
                                                     onClick={() => handleGroupSelect(group.id)}
-                                                    className={`flex items-center gap-3 p-3 rounded-2xl border-2 transition-all text-left group ${formData.grupo === group.id
+                                                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border-2 transition-all text-left group ${formData.grupo === group.id
                                                         ? "border-emerald-500 bg-emerald-50/50 shadow-md shadow-emerald-100"
                                                         : "border-slate-100 bg-slate-50/30 hover:border-emerald-200 hover:bg-white hover:shadow-lg"
                                                         }`}
                                                 >
-                                                    <div className={`p-2 shrink-0 rounded-xl transition-colors ${formData.grupo === group.id ? "bg-emerald-500 text-white" : "bg-white text-slate-400 group-hover:text-emerald-500 shadow-sm"}`}>
-                                                        <group.icon className="w-5 h-5" />
+                                                    <div className={`p-1.5 shrink-0 rounded-lg transition-colors ${formData.grupo === group.id ? "bg-emerald-500 text-white" : "bg-white text-slate-400 group-hover:text-emerald-500 shadow-sm"}`}>
+                                                        <group.icon className="w-4 h-4" />
                                                     </div>
                                                     <span className={`text-sm font-bold leading-tight ${formData.grupo === group.id ? "text-emerald-900" : "text-slate-600"}`}>
                                                         {group.label}
@@ -405,26 +414,26 @@ const PQR = () => {
 
                                     {/* Step 2: Sub-category Selection (Conditional) */}
                                     {formData.grupo && (
-                                        <div className="space-y-3 animate-in fade-in slide-in-from-top-4 duration-500">
+                                        <div ref={step2Ref} className="space-y-2.5 animate-in fade-in slide-in-from-top-4 duration-500">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-7 h-7 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">2</div>
-                                                <h3 className="text-lg font-bold text-slate-800">
+                                                <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">2</div>
+                                                <h3 className="text-base font-bold text-slate-800">
                                                     ¿Cuál de estas áreas describe mejor tu caso?
                                                 </h3>
                                             </div>
-                                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                                 {PQR_GROUPS.find(g => g.id === formData.grupo)?.subcategories.map((sub) => (
                                                     <button
                                                         key={sub.id}
                                                         type="button"
                                                         onClick={() => handleSubgroupSelect(sub.label)}
-                                                        className={`flex items-center gap-3 p-3 rounded-2xl border-2 transition-all text-left group ${formData.subgrupo === sub.label
+                                                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border-2 transition-all text-left group ${formData.subgrupo === sub.label
                                                             ? "border-emerald-500 bg-emerald-50/50 shadow-md shadow-emerald-100"
                                                             : "border-slate-100 bg-slate-50/30 hover:border-emerald-200 hover:bg-white hover:shadow-lg"
                                                             }`}
                                                     >
-                                                        <div className={`p-2 shrink-0 rounded-xl transition-colors ${formData.subgrupo === sub.label ? "bg-emerald-500 text-white" : "bg-white text-slate-400 group-hover:text-emerald-500 shadow-sm"}`}>
-                                                            <sub.icon className="w-5 h-5" />
+                                                        <div className={`p-1.5 shrink-0 rounded-lg transition-colors ${formData.subgrupo === sub.label ? "bg-emerald-500 text-white" : "bg-white text-slate-400 group-hover:text-emerald-500 shadow-sm"}`}>
+                                                            <sub.icon className="w-4 h-4" />
                                                         </div>
                                                         <span className={`text-sm font-bold leading-tight ${formData.subgrupo === sub.label ? "text-emerald-900" : "text-slate-600"}`}>
                                                             {sub.label}
@@ -437,10 +446,10 @@ const PQR = () => {
 
                                     {/* Step 3: Specific Topic Selection (Conditional) */}
                                     {formData.subgrupo && (
-                                        <div className="space-y-3 animate-in fade-in slide-in-from-top-4 duration-500">
+                                        <div ref={step3Ref} className="space-y-2.5 animate-in fade-in slide-in-from-top-4 duration-500">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-7 h-7 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">3</div>
-                                                <h3 className="text-lg font-bold text-slate-800">
+                                                <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">3</div>
+                                                <h3 className="text-base font-bold text-slate-800">
                                                     Selecciona el tema específico
                                                 </h3>
                                             </div>
@@ -452,7 +461,7 @@ const PQR = () => {
                                                             key={topic}
                                                             type="button"
                                                             onClick={() => handleTypeSelect(topic)}
-                                                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border transition-all text-left text-sm ${formData.tipo === topic
+                                                            className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-all text-left text-sm ${formData.tipo === topic
                                                                 ? "border-emerald-500 bg-emerald-50 text-emerald-700 font-bold shadow-sm"
                                                                 : "border-slate-100 bg-white hover:border-emerald-200 hover:shadow-md text-slate-600"
                                                                 }`}
@@ -470,28 +479,28 @@ const PQR = () => {
                                     )}
 
                                     {/* Step 4: Personal Data */}
-                                    <div className={`space-y-4 transition-opacity duration-300 ${formData.tipo ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
+                                    <div ref={step4Ref} className={`space-y-3 transition-opacity duration-300 ${formData.tipo ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
                                         <div className="flex items-center gap-3">
-                                            <div className="w-7 h-7 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">4</div>
-                                            <h3 className="text-lg font-bold text-slate-800">Casi terminamos... tu información</h3>
+                                            <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">4</div>
+                                            <h3 className="text-base font-bold text-slate-800">Casi terminamos... tu información</h3>
                                         </div>
 
                                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="nombre" className="text-slate-500 font-medium ml-1 italic">¿Cómo te llamas?</Label>
+                                                <Label htmlFor="nombre" className="text-slate-500 text-xs font-medium ml-1 italic">¿Cómo te llamas?</Label>
                                                 <Input
                                                     id="nombre"
-                                                    name="nombre"
+                                                    name="full_name"
                                                     placeholder="Tu nombre completo"
                                                     required
-                                                    value={formData.nombre}
+                                                    value={formData.full_name}
                                                     onChange={handleChange}
-                                                    className="h-12 rounded-xl border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-base font-medium px-4 placeholder:text-slate-300"
+                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
                                                 />
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="email" className="text-slate-500 font-medium ml-1 italic flex justify-between items-center">
+                                                <Label htmlFor="email" className="text-slate-500 text-xs font-medium ml-1 italic flex justify-between items-center">
                                                     ¿A qué email podemos escribirte?
                                                     {isEmailValid && <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-in zoom-in duration-300" />}
                                                 </Label>
@@ -504,27 +513,26 @@ const PQR = () => {
                                                         required
                                                         value={formData.email}
                                                         onChange={handleChange}
-                                                        className={`h-12 rounded-xl border-slate-200 transition-all text-base font-medium px-4 placeholder:text-slate-300 pr-12 ${isEmailValid ? 'bg-emerald-50/30 border-emerald-200 ring-4 ring-emerald-50/50' : 'bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100'}`}
+                                                        className={`h-10 rounded-lg border-slate-200 transition-all text-sm font-medium px-3 placeholder:text-slate-300 pr-12 ${isEmailValid ? 'bg-emerald-50/30 border-emerald-200 ring-4 ring-emerald-50/50' : 'bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100'}`}
                                                     />
                                                 </div>
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="telefono" className="text-slate-500 font-medium ml-1 italic">¿Un número de teléfono?</Label>
+                                                <Label htmlFor="telefono" className="text-slate-500 text-xs font-medium ml-1 italic">¿Un número de teléfono?</Label>
                                                 <Input
                                                     id="telefono"
-                                                    name="telefono"
                                                     type="tel"
                                                     placeholder="300 123 4567"
                                                     required
                                                     value={formData.telefono}
-                                                    onChange={handleChange}
-                                                    className="h-12 rounded-xl border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-base font-medium px-4 placeholder:text-slate-300"
+                                                    onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
+                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
                                                 />
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="cedula" className="text-slate-500 font-medium ml-1 italic">¿Número de cédula?</Label>
+                                                <Label htmlFor="cedula" className="text-slate-500 text-xs font-medium ml-1 italic">¿Número de cédula?</Label>
                                                 <Input
                                                     id="cedula"
                                                     name="cedula"
@@ -533,18 +541,18 @@ const PQR = () => {
                                                     required
                                                     value={formData.cedula}
                                                     onChange={handleChange}
-                                                    className="h-12 rounded-xl border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-base font-medium px-4 placeholder:text-slate-300"
+                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-1.5">
-                                            <Label htmlFor="mensaje" className="text-slate-500 font-medium ml-1 italic">Cuéntanos tu caso con confianza, estamos listos para ayudarte...</Label>
+                                            <Label htmlFor="mensaje" className="text-slate-500 text-xs font-medium ml-1 italic">Cuéntanos tu caso con confianza, estamos listos para ayudarte...</Label>
                                             <Textarea
                                                 id="mensaje"
                                                 name="mensaje"
                                                 placeholder="Describe detalladamente tu situación..."
-                                                className="min-h-[120px] rounded-2xl border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-base font-medium px-4 py-3 placeholder:text-slate-300 resize-none shadow-inner"
+                                                className="min-h-[84px] rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 py-2 placeholder:text-slate-300 resize-none shadow-inner"
                                                 required
                                                 value={formData.mensaje}
                                                 onChange={handleChange}
@@ -600,7 +608,7 @@ const PQR = () => {
 
                                     <Button
                                         type="submit"
-                                        className="w-full h-14 text-lg font-black bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-200/50 rounded-2xl transition-all hover:scale-[1.02] active:scale-95 group/submit disabled:opacity-50 disabled:grayscale disabled:scale-100 disabled:shadow-none disabled:cursor-not-allowed"
+                                        className="w-full h-12 text-base font-black bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-200/50 rounded-2xl transition-all hover:scale-[1.02] active:scale-95 group/submit disabled:opacity-50 disabled:grayscale disabled:scale-100 disabled:shadow-none disabled:cursor-not-allowed"
                                         disabled={loading || !formData.aceptaTerminos || !formData.aceptaTratamientoDatos}
                                     >
                                         {loading ? (

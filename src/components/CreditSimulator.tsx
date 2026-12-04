@@ -102,11 +102,14 @@ const CreditSimulator = () => {
                         </p>
                         <div className="group relative">
                             <Shield className="w-3 h-3 text-muted-foreground cursor-help" />
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-popover text-popover-foreground text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 border border-border">
-                                Tasa referencial, sujeta a estudio de crédito
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-popover text-popover-foreground text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 border border-border">
+                                Esta simulación usa una tasa de 1,80 % M.V. Es un valor aproximado, sujeto a estudio de crédito.
                             </div>
                         </div>
                     </div>
+                    <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground text-center">
+                        La cuota no incluye el seguro de vida, que se calcula según tu edad y se suma a tu cuota mensual.
+                    </p>
                 </div>
 
                 {/* CTA Button */}

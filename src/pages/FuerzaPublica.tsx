@@ -21,11 +21,13 @@ import TestimonioCard from "@/components/TestimonioCard";
 import segmentImage from "@/assets/segment-fuerza-publica.jpg";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
+import { GhlField } from "@/components/GhlField";
+import { GHL_FORMS, toE164 } from "@/lib/ghl";
 const benefits = [
   {
     icon: Award,
-    title: "Honor que Perdura",
-    description: "Tu legado tiene valor. Tasas preferenciales exclusivas para pensionados y asignación de retiro.",
+    title: "Cuota y tasa fija",
+    description: "Tu cuota no cambia durante todo el crédito y se descuenta de tu asignación de retiro.",
   },
   {
     icon: Clock,
@@ -34,21 +36,22 @@ const benefits = [
   },
   {
     icon: Shield,
-    title: "Respaldo Garantizado",
-    description: "Créditos protegidos y seguros, respaldados por tu entidad pagadora (CASUR/CREMIL).",
+    title: "Sin codeudor",
+    description: "Tu asignación de retiro es tu mejor respaldo, sin papeleos innecesarios.",
   },
   {
     icon: Star,
-    title: "Bienestar Familiar",
-    description: "Beneficios diseñados para mejorar tu calidad de vida y la de los tuyos.",
+    title: "Protección para tu familia",
+    description: "Tu crédito incluye seguro de vida: si falleces, el seguro cubre el saldo de tu crédito.",
   },
 ];
 
 const requirements = [
-  "Ser pensionado de las Fuerzas Armadas o Policía Nacional",
+  "Ser pensionado o retirado de la Policía o las Fuerzas Militares (CASUR o CREMIL)",
   "Tener asignación de retiro activa",
   "Cédula de ciudadanía",
-  "Desprendible de pago de los últimos 3 meses (Asignación de retiro)",
+  "Desprendibles de pago de los últimos 2 meses (asignación de retiro)",
+  "Edad: hasta 85 años al momento de solicitar el crédito",
 ];
 
 const FuerzaPublica = () => {
@@ -82,7 +85,7 @@ const FuerzaPublica = () => {
     <div className="min-h-screen bg-background">
       <SEOHead 
         title="Créditos para Fuerza Pública" 
-        description="Serviste a la patria con honor, ahora es nuestro turno de servirte a ti. Créditos de libranza exclusivos para veteranos y pensionados de la Fuerza Pública." 
+        description="Serviste a la patria con honor, ahora es nuestro turno de servirte a ti. Créditos de libranza para pensionados y retirados de la Policía y las Fuerzas Militares." 
       />
       <Header />
       <main className="pt-0">
@@ -92,12 +95,12 @@ const FuerzaPublica = () => {
           {/* Background con imagen del segmento */}
           <div className="absolute inset-0 z-0">
             <img
-              src="/lovable-uploads/policiamujer2.jpg"
-              alt="Miembro de la Fuerza Pública"
-              className="w-full h-full object-cover object-top"
+              src="/images/trufi/hero-fuerza-publica.webp"
+              alt="Pareja de pensionados de la Fuerza Pública"
+              className="w-full h-full object-cover"
             />
             {/* Military Green Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#5D6532]/65 via-[#5D6532]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#2f3418]/90 via-[#4A5128]/70 to-[#5D6532]/10" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">
@@ -138,18 +141,18 @@ const FuerzaPublica = () => {
                     en tu Retiro
                   </h1>
                   <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
-                    Serviste a la patria con honor, ahora es nuestro turno de servirte a ti. Créditos exclusivos para veteranos y pensionados de la Fuerza Pública.
+                    Serviste a la patria con honor, ahora es nuestro turno de servirte a ti. Créditos de libranza para pensionados y retirados de la Policía y las Fuerzas Militares.
                   </p>
                 </div>
 
-                {/* Highlight: Convenio Especial */}
+                {/* Highlight: descuento directo */}
                 <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-4 flex items-center gap-4 hover:bg-white/10 transition-colors cursor-default text-left">
                   <div className="bg-[#5D6532] rounded-full p-2.5 text-white shadow-lg">
                     <Award className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-white text-sm">Convenio Especial CREMIL y CASUR</h4>
-                    <p className="text-xs text-white/70">Descuentos exclusivos directo de tu asignación de retiro.</p>
+                    <h4 className="font-bold text-white text-sm">Descuento directo de tu asignación</h4>
+                    <p className="text-xs text-white/70">Tu cuota se descuenta desde CASUR o CREMIL. Proceso 100 % digital.</p>
                   </div>
                 </div>
 
@@ -176,7 +179,7 @@ const FuerzaPublica = () => {
         {/* Benefits Section - Facilidades para ti */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
               Facilidades para ti
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
@@ -205,7 +208,7 @@ const FuerzaPublica = () => {
               quoteText="Serví 25 años a mi patria y cuando necesité apoyo, la banca tradicional me cerró las puertas. En TRUFI valoraron mi hoja de vida y me apoyaron para iniciar mi negocio de seguridad. ¡Firmeza y cumplimiento!"
               clientName="Sargento Mayor (r) Jorge R."
               clientRole="Pensionado Ejército Nacional"
-              imagePath="/lovable-uploads/testimonio-fuerzap.png"
+              imagePath="/images/trufi/testimonio-jorge.webp"
             />
           </div>
         </section>
@@ -213,12 +216,12 @@ const FuerzaPublica = () => {
         {/* Requirements Section */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
                 Requisitos para Pensionados Fuerza Pública
               </h2>
-              <div className={`bg-card border ${accentBorder} rounded-2xl p-6 md:p-8`}>
-                <ul className="space-y-4">
+              <div className={`bg-card border ${accentBorder} rounded-2xl p-5 md:p-6`}>
+                <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
                   {requirements.map((req, index) => (
                     <li key={index} className="flex items-start gap-3">
                       <div className={`w-6 h-6 ${accentBg} rounded-full flex items-center justify-center flex-shrink-0 mt-0.5`}>
@@ -308,15 +311,13 @@ const FuerzaPublica = () => {
         {/* Formulario de Asistencia */}
         <section className="py-10 md:py-14 bg-gradient-to-b from-[#5D6532]/10 via-[#5D6532]/5 to-background">
           <div className="container">
-            <div className="max-w-xl mx-auto">
-              <div className="text-center mb-6">
-                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#5D6532] text-white flex items-center justify-center shadow-lg">
-                  <MessageCircle className="w-7 h-7" />
-                </div>
-                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5D6532]/15 text-[#4A5128]">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-4">
+                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5D6532]/15 text-[#4A5128]">
+                  <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -324,14 +325,18 @@ const FuerzaPublica = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-[#5D6532]/25 shadow-[#5D6532]/10 rounded-2xl p-6 md:p-8 pt-9 md:pt-10 space-y-4 shadow-2xl">
+              <form id="form-ayuda-fuerza-publica" onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-[#5D6532]/25 shadow-[#5D6532]/10 rounded-2xl p-5 md:p-6 pt-7 md:pt-8 space-y-3 shadow-2xl">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-[#5D6532]" />
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Campos invisibles para el seguimiento de GHL */}
+                <GhlField name="formulario" value={GHL_FORMS.fuerzaPublica} />
+                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
                     <Input
                       placeholder="Tu nombre"
                       value={formData.nombre}
+                      name="full_name"
                       onChange={(e) => handleInputChange("nombre", e.target.value)}
                       className={`h-9 ${errors.nombre ? "border-destructive" : ""}`}
                       maxLength={100}
@@ -344,6 +349,7 @@ const FuerzaPublica = () => {
                       placeholder="tu@email.com"
                       type="email"
                       value={formData.email}
+                      name="email"
                       onChange={(e) => handleInputChange("email", e.target.value)}
                       className={`h-9 ${errors.email ? "border-destructive" : ""}`}
                       maxLength={255}
@@ -352,7 +358,7 @@ const FuerzaPublica = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Teléfono</label>
                     <Input
@@ -371,6 +377,7 @@ const FuerzaPublica = () => {
                       placeholder="Número de cédula"
                       type="text"
                       value={formData.cedula}
+                      name="cedula"
                       onChange={(e) => handleInputChange("cedula", e.target.value)}
                       className={`h-9 ${errors.cedula ? "border-destructive" : ""}`}
                       maxLength={20}
@@ -384,6 +391,7 @@ const FuerzaPublica = () => {
                   <Input
                     placeholder="Ej: Ejército Nacional"
                     value={formData.institucion}
+                    name="institucion"
                     onChange={(e) => handleInputChange("institucion", e.target.value)}
                     className={`h-9 ${errors.institucion ? "border-destructive" : ""}`}
                     maxLength={200}
@@ -395,6 +403,7 @@ const FuerzaPublica = () => {
                   <Textarea
                     placeholder="Cuéntanos cómo podemos ayudarte..."
                     value={formData.mensaje}
+                    name="mensaje"
                     onChange={(e) => handleInputChange("mensaje", e.target.value)}
                     className={errors.mensaje ? "border-destructive" : ""}
                     rows={2}
@@ -403,7 +412,7 @@ const FuerzaPublica = () => {
                   {errors.mensaje && <p className="text-xs text-destructive">{errors.mensaje}</p>}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-start gap-2">
                     <Checkbox
                       id="terminos"
@@ -472,7 +481,7 @@ const FuerzaPublica = () => {
               Tu servicio a Colombia tiene recompensa
             </h2>
             <p className="text-white/90 mb-4 max-w-lg mx-auto text-sm text-center">
-              Miles de miembros de la Fuerza Pública ya confían en TRUFI.
+              Habla con un asesor y conoce cuánto puedes obtener.
             </p>
             <Button
               size="lg"

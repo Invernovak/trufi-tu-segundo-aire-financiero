@@ -60,17 +60,17 @@ const SocialMediaFeed = () => {
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
             <div className="container relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-6">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-4">
+                <div className="text-center max-w-3xl mx-auto mb-5">
+                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-3">
                         Comunidad Digital
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
                         Conectamos contigo en <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">
                             cada plataforma
                         </span>
                     </h2>
-                    <p className="text-muted-foreground text-lg text-center">
+                    <p className="text-muted-foreground text-base md:text-lg text-center">
                         Conocerás tips financieros, noticias y soporte directo para pensionados, docentes y fuerza pública.
                     </p>
                 </div>
@@ -85,12 +85,12 @@ const SocialMediaFeed = () => {
                             rel="noreferrer"
                             className="group block"
                         >
-                            <div className="bg-white rounded-[2rem] p-4 md:p-6 border border-border/40 shadow-card hover:shadow-elevated hover:-translate-y-2 transition-all duration-500 h-full flex flex-col items-center text-center">
-                                <div className={`w-14 h-14 md:w-16 md:h-16 ${platform.color} rounded-2xl flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-transform duration-500 mb-3 md:mb-4`}>
-                                    <platform.icon className="w-7 h-7 md:w-8 md:h-8" />
+                            <div className="bg-white rounded-2xl md:rounded-[2rem] p-4 md:p-5 border border-border/40 shadow-card hover:shadow-elevated hover:-translate-y-2 transition-all duration-500 h-full flex flex-col items-center text-center">
+                                <div className={`w-12 h-12 md:w-14 md:h-14 ${platform.color} rounded-2xl flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-transform duration-500 mb-3 md:mb-4`}>
+                                    <platform.icon className="w-6 h-6 md:w-7 md:h-7" />
                                 </div>
-                                <h3 className="text-lg md:text-xl font-bold text-foreground mb-1">{platform.name}</h3>
-                                <p className="text-xs md:text-sm text-muted-foreground mb-3 md:mb-4 text-center">{platform.description}</p>
+                                <h3 className="text-base md:text-lg font-bold text-foreground mb-0.5">{platform.name}</h3>
+                                <p className="text-xs md:text-sm text-muted-foreground mb-2 md:mb-3 text-center">{platform.description}</p>
                                 
                                 <div className="mt-auto flex items-center gap-2 text-primary font-bold text-sm group-hover:gap-3 transition-all">
                                     Seguir ahora

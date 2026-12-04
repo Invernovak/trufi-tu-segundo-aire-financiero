@@ -24,7 +24,7 @@ const CTASection = () => {
             </div>
 
             {/* Title */}
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
               Es momento de tu{" "}
               <span className="text-secondary">segundo aire financiero</span>
             </h2>

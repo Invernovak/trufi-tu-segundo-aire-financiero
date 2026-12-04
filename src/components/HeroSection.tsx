@@ -61,7 +61,8 @@ const HeroSection = () => {
                 "Sin codeudor",
                 "Descuento de nómina",
                 "Desembolso rápido",
-                "100% digital"
+                "100% digital",
+                "Con o sin reportes negativos*"
               ].map((item, index) => (
                 <div key={index} className="flex items-center justify-center lg:justify-start gap-2 text-white/90">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
@@ -69,6 +70,7 @@ const HeroSection = () => {
                 </div>
               ))}
             </div>
+            <p className="text-xs text-white/60 text-center lg:text-left -mt-2">*Sujeto a políticas de crédito</p>
 
             {/* Secondary CTA */}
             <div className="pt-4">

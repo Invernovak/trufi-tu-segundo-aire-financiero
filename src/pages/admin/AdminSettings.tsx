@@ -137,7 +137,7 @@ const AdminSettings = () => {
           <div className="grid gap-4 text-sm">
             <div className="flex justify-between py-2 border-b border-border">
               <span className="text-muted-foreground">Plataforma</span>
-              <span className="font-medium text-foreground">TRUFI S.A.S.</span>
+              <span className="font-medium text-foreground">TRUFI, una marca de Grupo CTL S.A.S.</span>
             </div>
             <div className="flex justify-between py-2 border-b border-border">
               <span className="text-muted-foreground">Versión</span>

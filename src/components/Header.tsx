@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown, Briefcase, User, CreditCard } from "lucide-react"
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import FraudAlertBar from "@/components/FraudAlertBar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,18 +48,19 @@ const Header = () => {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-primary/95 backdrop-blur-md shadow-md py-2"
-        : "bg-transparent py-4"
-        }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <div
+        className={`transition-all duration-300 ${scrolled
+          ? "bg-primary/95 backdrop-blur-md shadow-md py-2"
+          : "bg-primary py-4"
+          }`}
+      >
       <div className="container mx-auto flex items-center justify-between h-auto flex-nowrap px-4 md:px-8 max-w-[1250px]">
         {/* LOGO */}
         <Link to="/" className="flex items-center">
           <img
             alt="TRUFI - Confianza Inmediata"
-            className="w-auto h-8 md:h-10 object-contain transition-transform hover:scale-105"
+            className="w-auto h-10 md:h-12 object-contain transition-transform hover:scale-105"
             src="/logos/trufi-marca-negativo.svg"
           />
         </Link>
@@ -93,7 +95,7 @@ const Header = () => {
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/docente" className="w-full cursor-pointer text-foreground hover:text-primary text-xs">
-                  Libranza Docentes
+                  Libranza Sector Público
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
@@ -158,6 +160,10 @@ const Header = () => {
           </button>
         </div>
       </div>
+      </div>
+
+      {/* Aviso de prevención de fraude, fijo debajo del menú */}
+      <FraudAlertBar />
 
       {/* CONTENIDO MENÚ MÓVIL */}
       {isMenuOpen && (
@@ -195,7 +201,7 @@ const Header = () => {
                   className={mobileLink(isActive("/docente"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  📚 Libranza Docentes
+                  📚 Libranza Sector Público
                 </Link>
                 <Link
                   to="/fuerza-publica"

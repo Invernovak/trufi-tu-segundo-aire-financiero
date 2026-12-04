@@ -29,18 +29,18 @@ export const TermsDialog = ({ children }: LegalDialogProps) => {
                     <div className="space-y-4 text-slate-600 text-sm md:text-base leading-relaxed text-justify pb-6">
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">1. Generalidades del Servicio</h3>
-                            <p>Al acceder o utilizar los servicios de TRUFI S.A.S., el usuario acepta de manera expresa, voluntaria e inequívoca las políticas, restricciones y condiciones establecidas por la compañía en el presente documento. Entendiendo que toda solicitud de producto está sujeta a etapas de estudio, capacidad de endeudamiento y verificación de viabilidad por parte de nuestro comité crediticio.</p>
+                            <p>Al acceder o utilizar los servicios de TRUFI, una marca de Grupo CTL S.A.S., el usuario acepta de manera expresa, voluntaria e inequívoca las políticas, restricciones y condiciones establecidas por la compañía en el presente documento. Entendiendo que toda solicitud de producto está sujeta a etapas de estudio, capacidad de endeudamiento y verificación de viabilidad por parte de nuestro comité crediticio.</p>
                         </section>
                         
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">2. Condiciones y Políticas de Aprobación</h3>
-                            <p>Toda solicitud de libranza o crédito de libre inversión está condicionada a los resultados arrojados por las centrales de riesgo y los convenios activos con las diferentes pagadurías (Ej: CASUR, CREMIL, Fopep, Fiduprevisora, Colpensiones, etc.). Los montos, tasas de interés, plazos y condiciones finales podrán ser limitados, modificados, ajustados o declinados de manera unilateral por TRUFI S.A.S., de acuerdo a su evaluación interna de riesgo.</p>
+                            <p>Toda solicitud de libranza o crédito de libre inversión está condicionada a los resultados arrojados por las centrales de riesgo y los convenios activos con las diferentes pagadurías (Ej: CASUR, CREMIL, Fopep, Fiduprevisora, Colpensiones, etc.). Los montos, tasas de interés, plazos y condiciones finales podrán ser limitados, modificados, ajustados o declinados de manera unilateral por TRUFI, una marca de Grupo CTL S.A.S., de acuerdo a su evaluación interna de riesgo.</p>
                         </section>
 
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">3. Transparencia de Costos y Tasas</h3>
-                            <p>En TRUFI S.A.S. aseguramos total transparencia. Los costos asociados que pueden incluir intereses corrientes, seguros de vida y costos de administración o plataformas tecnológicas, serán detallados plenamente en el pagaré y la liquidación del crédito previo al desembolso.</p>
-                            <p className="mt-2 text-rose-600 font-medium">IMPORTANTE: TRUFI S.A.S. no exige, ni solicitará bajo ninguna circunstancia cobros anticipados, pagos por "estudio de crédito" ni consignaciones a cuentas de terceros como condición para desembolsar su crédito. Absténgase de realizar transferencias a nombre de personas naturales.</p>
+                            <p>En TRUFI, una marca de Grupo CTL S.A.S., aseguramos total transparencia. Los costos asociados que pueden incluir intereses corrientes, seguros de vida y costos de administración o plataformas tecnológicas, serán detallados plenamente en el pagaré y la liquidación del crédito previo al desembolso.</p>
+                            <p className="mt-2 text-rose-600 font-medium">IMPORTANTE: TRUFI, una marca de Grupo CTL S.A.S., no exige, ni solicitará bajo ninguna circunstancia cobros anticipados, pagos por "estudio de crédito" ni consignaciones a cuentas de terceros como condición para desembolsar su crédito. Absténgase de realizar transferencias a nombre de personas naturales.</p>
                         </section>
 
                         <section>
@@ -50,7 +50,7 @@ export const TermsDialog = ({ children }: LegalDialogProps) => {
 
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">5. Autorización de Verificación</h3>
-                            <p>Al aceptar estos términos, autoriza a TRUFI S.A.S. para consultar, informar, conservar, procesar, solicitar y reportar a las Centrales de Información Financiera (DataCrédito, TransUnion - CIFIN, Procrédito o cualquier otra), la información que se refiere a comportamiento crediticio, comercial y de servicios.</p>
+                            <p>Al aceptar estos términos, autoriza a TRUFI, una marca de Grupo CTL S.A.S., para consultar, informar, conservar, procesar, solicitar y reportar a las Centrales de Información Financiera (DataCrédito, TransUnion - CIFIN, Procrédito o cualquier otra), la información que se refiere a comportamiento crediticio, comercial y de servicios.</p>
                         </section>
 
                         <section>
@@ -91,7 +91,7 @@ export const PrivacyDialog = ({ children }: LegalDialogProps) => {
                     <div className="space-y-4 text-slate-600 text-sm md:text-base leading-relaxed text-justify pb-6">
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">1. Objetivo y Alcance</h3>
-                            <p>TRUFI S.A.S. (en adelante "La Empresa"), con el fin de proteger la privacidad de la información personal de sus clientes, prospectos, proveedores y colaboradores, establece el presente manual de políticas que regula la recolección, almacenamiento, tratamiento, administración, transferencia y transmisión de dichos datos.</p>
+                            <p>TRUFI, una marca de Grupo CTL S.A.S. (en adelante "La Empresa"), con el fin de proteger la privacidad de la información personal de sus clientes, prospectos, proveedores y colaboradores, establece el presente manual de políticas que regula la recolección, almacenamiento, tratamiento, administración, transferencia y transmisión de dichos datos.</p>
                         </section>
 
                         <section>
@@ -129,7 +129,7 @@ export const PrivacyDialog = ({ children }: LegalDialogProps) => {
 
                         <section>
                             <h3 className="text-lg font-semibold text-slate-800 mb-2">6. Vigencia</h3>
-                            <p>La presente política entrará en vigor de acuerdo con lo regulado en las legislaciones de Colombia frente a protección y reserva. Las bases de datos se mantendrán vigentes mientras el Titular sustente una relación con TRUFI S.A.S.</p>
+                            <p>La presente política entrará en vigor de acuerdo con lo regulado en las legislaciones de Colombia frente a protección y reserva. Las bases de datos se mantendrán vigentes mientras el Titular sustente una relación con TRUFI, una marca de Grupo CTL S.A.S.</p>
                         </section>
                     </div>
                 </div>

@@ -125,6 +125,11 @@
     padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
   }
 
+  /* Espacio para el aviso de fraude fijo debajo del menú (lo calcula FraudAlertBar) */
+  body {
+    padding-top: var(--alert-h, 0px);
+  }
+
   /* Smooth scroll global */
   html {
     scroll-behavior: smooth;

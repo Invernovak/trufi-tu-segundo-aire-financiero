@@ -31,7 +31,7 @@ const PagaduriasList = ({ items }: PagaduriasListProps) => (
 const PagaduriasPensionados = ({ data }: { data: { name: string }[] }) => {
     return (
         <AccordionItem value="pensionados" className="border-slate-100">
-            <AccordionTrigger className="hover:no-underline py-6 group">
+            <AccordionTrigger className="hover:no-underline py-3 group">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-data-[state=open]:bg-emerald-600 group-data-[state=open]:text-white transition-all">
                         <Shield className="w-5 h-5" />

@@ -74,7 +74,7 @@ const AudienceSegmentation = () => {
     const t = titulo.toLowerCase();
     if (t.includes("pensionado")) return "/lovable-uploads/pensionados_pie.jpg";
     if (t.includes("docente")) return "/lovable-uploads/docente.png";
-    if (t.includes("fuerza")) return "/lovable-uploads/policia1.jpg";
+    if (t.includes("fuerza")) return "/images/trufi/card-fuerza-publica.webp";
     return "/lovable-uploads/pensionados_pie.jpg"; // Fallback por defecto
   };
 
@@ -84,19 +84,19 @@ const AudienceSegmentation = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="container">
-        <div className="text-center max-w-2xl mx-auto mb-6 space-y-4">
+        <div className="text-center max-w-2xl mx-auto mb-5 space-y-2">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 text-primary font-bold text-sm tracking-wide uppercase">
             Elige tu perfil
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight text-center">
             ¿A qué grupo perteneces?
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed text-center">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed text-center">
             Hemos diseñado beneficios exclusivos pensando en las necesidades específicas de tu sector.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-3 md:gap-5 max-w-7xl mx-auto">
           {segmentos.map((item) => {
             const config = getSegmentConfig(item.enlace);
             const Icon = config.icon;
@@ -111,18 +111,20 @@ const AudienceSegmentation = () => {
               description = "Para quienes disfrutan su retiro, pero buscan estabilidad extra, con descuento directo de tu mesada pensional para mayor tranquilidad.";
               buttonText = "Descubre Tus Opciones";
             } else if (item.enlace.includes('docente')) {
-              description = "Diseñado para educadores del sector público que buscan flexibilidad financiera alineada a sus metas";
+              title = "Soy Servidor Público";
+              description = "Para docentes y empleados administrativos de entidades públicas con convenio, como secretarías de educación, alcaldías y gobernaciones, con descuento directo de tu nómina.";
               buttonText = "Descubre Tus Opciones";
             } else if (item.enlace.includes('fuerza')) {
-              description = "Opciones accesibles para héroes, reconociendo tu servicio con procesos simples y confiables.";
+              title = "Soy Retirado Fuerza Pública";
+              description = "Para pensionados y retirados de la Policía y las Fuerzas Militares (CASUR y CREMIL), con descuento directo de tu asignación de retiro.";
               buttonText = "Descubre Tus Opciones";
             }
 
             return (
               <Link key={item.id} to={item.enlace} className="block group h-full">
-                <Card className={`h-full border border-border/50 shadow-card hover:-translate-y-2 transition-all duration-500 bg-card overflow-hidden rounded-[2rem] flex flex-col ${config.shadowClass} transform-gpu isolation-isolate`}>
+                <Card className={`h-full border border-border/50 shadow-card hover:-translate-y-2 transition-all duration-500 bg-card overflow-hidden rounded-2xl md:rounded-[2rem] flex flex-row md:flex-col ${config.shadowClass} transform-gpu isolation-isolate`}>
                   {/* Image Container */}
-                  <div className="relative h-44 md:h-52 lg:h-60 overflow-hidden">
+                  <div className="relative w-28 sm:w-40 shrink-0 md:w-auto md:h-52 lg:h-60 overflow-hidden">
                     <img
                       src={getFallbackImage(item.titulo)}
                       alt={title}
@@ -131,8 +133,8 @@ const AudienceSegmentation = () => {
                     {/* Dynamic Gradient Overlay */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${config.gradientClass} via-transparent to-transparent opacity-90`} />
 
-                    {/* Icon & Title Overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
+                    {/* Icon & Title Overlay (en celular el título va junto al texto) */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6 hidden md:flex flex-col justify-end">
                       <div className={`mb-3 w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white`}>
                         <Icon className="w-6 h-6 stroke-[2.5]" />
                       </div>
@@ -143,17 +145,20 @@ const AudienceSegmentation = () => {
                   </div>
 
                   {/* Content */}
-                  <div className="p-4 lg:p-6 flex flex-col flex-grow">
-                    <p className="text-muted-foreground mb-4 leading-relaxed text-sm lg:text-base flex-grow text-left">
+                  <div className="p-3 md:p-4 lg:p-6 flex flex-col flex-grow min-w-0">
+                    <h3 className="md:hidden text-base font-bold text-foreground leading-tight mb-1">
+                      {title}
+                    </h3>
+                    <p className="text-muted-foreground mb-2 md:mb-4 leading-snug md:leading-relaxed text-xs sm:text-sm lg:text-base flex-grow text-left">
                       {description}
                     </p>
 
                     <Button
                       variant="ghost"
-                      className={`w-full justify-between font-bold text-sm lg:text-base py-5 lg:py-6 px-4 md:px-3 lg:px-4 rounded-xl transition-colors ${config.colorClass} bg-secondary/10 group-hover:bg-secondary/20`}
+                      className={`w-full justify-between font-bold text-xs sm:text-sm lg:text-base h-9 md:h-auto md:py-5 lg:py-6 px-3 lg:px-4 rounded-xl transition-colors ${config.colorClass} bg-secondary/10 group-hover:bg-secondary/20`}
                     >
                       {buttonText}
-                      <ChevronRight className="w-5 h-5 ml-2 shrink-0 md:hidden lg:block transition-transform group-hover:translate-x-1" />
+                      <ChevronRight className="w-4 h-4 md:w-5 md:h-5 ml-2 shrink-0 md:hidden lg:block transition-transform group-hover:translate-x-1" />
                     </Button>
                   </div>
                 </Card>

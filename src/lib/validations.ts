@@ -60,7 +60,16 @@ export type ContactFormDocente = z.infer<typeof contactFormDocenteSchema>;
 export type ContactFormFuerzaPublica = z.infer<typeof contactFormFuerzaPublicaSchema>;
 
 // Contact form validation schema for Footer (General)
-export const footerContactFormSchema = baseContactSchema;
+// El footer no pide cédula. Los nombres de los campos son los de GHL
+// (full_name, email, mensaje) porque el seguimiento externo los lee del atributo name.
+export const footerContactFormSchema = z.object({
+  full_name: baseContactSchema.shape.nombre,
+  email: baseContactSchema.shape.email,
+  telefono: baseContactSchema.shape.telefono,
+  mensaje: baseContactSchema.shape.mensaje,
+  aceptaTerminos: baseContactSchema.shape.aceptaTerminos,
+  aceptaTratamientoDatos: baseContactSchema.shape.aceptaTratamientoDatos,
+});
 
 export type FooterContactForm = z.infer<typeof footerContactFormSchema>;
 

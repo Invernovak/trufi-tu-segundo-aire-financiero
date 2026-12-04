@@ -12,7 +12,7 @@ import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import { useState } from "react";
 import { toast } from "sonner";
 import { contactFormDocenteSchema } from "@/lib/validations";
-import segmentImage from "@/assets/segment-docente.jpg";
+const segmentImage = "/images/trufi/hero-sector-publico.webp";
 import ProductShowcase from "@/components/ProductShowcase";
 import Pagadurias from "@/components/Pagadurias";
 import { useLeadsForm } from "@/hooks/useLeadsForm";
@@ -20,6 +20,8 @@ import { SEOHead } from "@/components/SEOHead";
 import TestimonioCard from "@/components/TestimonioCard";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
+import { GhlField } from "@/components/GhlField";
+import { GHL_FORMS, toE164 } from "@/lib/ghl";
 const benefits = [
   {
     icon: Laptop,
@@ -28,13 +30,13 @@ const benefits = [
   },
   {
     icon: Zap,
-    title: "Aprobación Flash",
-    description: "Sabemos que tu tiempo vale oro. Respuesta en tiempo récord.",
+    title: "Proceso ágil",
+    description: "Sabemos que tu tiempo vale oro: te acompañamos para que tu crédito avance rápido.",
   },
   {
     icon: BookOpen,
-    title: "Impulsa tu Carrera",
-    description: "Financiación especial para maestrías, doctorados o cursos de ascenso.",
+    title: "Compra de cartera",
+    description: "Unifica tus deudas en una sola cuota con descuento directo de tu nómina.",
   },
   {
     icon: Sparkles,
@@ -44,10 +46,11 @@ const benefits = [
 ];
 
 const requirements = [
-  "Ser docente o tener cargos administrativos del sector público",
+  "Ser docente o empleado administrativo de una entidad pública con convenio, con contrato a término indefinido, de carrera administrativa o en propiedad",
   "Cédula de ciudadanía vigente",
-  "Desprendibles de nómina de los últimos 3 meses",
-  "Antigüedad mínima de 1 año en la institución",
+  "Desprendibles de nómina de los últimos 2 meses",
+  "Antigüedad mínima de 6 meses (2 años si tu nombramiento es provisional)",
+  "Certificado laboral con vigencia no mayor a 25 días",
 ];
 
 const Docente = () => {
@@ -92,7 +95,7 @@ const Docente = () => {
           <div className="absolute inset-0 z-0">
             <img
               src={segmentImage}
-              alt="Docente en aula"
+              alt="Servidora pública revisando su crédito en el celular"
               className="w-full h-full object-cover"
             />
             {/* Dark Blue Gradient Overlay for Text Readability */}
@@ -127,7 +130,7 @@ const Docente = () => {
                 <div className={`inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/10 backdrop-blur-md border border-blue-500/20 rounded-full w-fit`}>
                   <GraduationCap className={`w-4 h-4 text-blue-300`} />
                   <span className={`text-blue-100 font-semibold text-sm tracking-wide`}>
-                    Sector Educativo
+                    Sector Público
                   </span>
                 </div>
 
@@ -174,7 +177,7 @@ const Docente = () => {
         {/* Benefits Section - Facilidades para ti */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
               Facilidades para ti
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
@@ -200,10 +203,10 @@ const Docente = () => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
           <div className="container px-4">
             <TestimonioCard 
-              quoteText="Mi meta era hacer la maestría, pero estaba reportado por ser fiador. TRUFI confió en mi estabilidad laboral y me aprobó el crédito en menos de 24 horas. Hoy soy Magíster gracias a esa segunda oportunidad."
+              quoteText="Mi meta era hacer la maestría, pero estaba reportado por ser fiador. TRUFI confió en mi estabilidad laboral y me aprobó el crédito. Hoy soy Magíster gracias a esa segunda oportunidad."
               clientName="Carlos M."
               clientRole="Docente Distrito Capital - 12 años de servicio"
-              imagePath="/assets/segment-docente.jpg"
+              imagePath="/images/trufi/testimonio-carlos.webp"
             />
           </div>
         </section>
@@ -211,12 +214,12 @@ const Docente = () => {
         {/* Requirements Section */}
         <section className="py-10 md:py-14">
           <div className="container">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-center mb-5">
-                Requisitos para Docentes
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
+                Requisitos para empleados del sector público
               </h2>
-              <div className={`bg-card border ${accentBorder} rounded-2xl p-6 md:p-8`}>
-                <ul className="space-y-4">
+              <div className={`bg-card border ${accentBorder} rounded-2xl p-5 md:p-6`}>
+                <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
                   {requirements.map((req, index) => (
                     <li key={index} className="flex items-start gap-3">
                       <div className={`w-6 h-6 ${accentBg} rounded-full flex items-center justify-center flex-shrink-0 mt-0.5`}>
@@ -303,15 +306,13 @@ const Docente = () => {
         {/* Formulario de Asistencia */}
         <section className="py-10 md:py-14 bg-gradient-to-b from-blue-50 via-blue-50/40 to-background">
           <div className="container">
-            <div className="max-w-xl mx-auto">
-              <div className="text-center mb-6">
-                <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-lg">
-                  <MessageCircle className="w-7 h-7" />
-                </div>
-                <span className="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-4">
+                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
+                  <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -319,14 +320,18 @@ const Docente = () => {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-blue-200 shadow-blue-600/10 rounded-2xl p-6 md:p-8 pt-9 md:pt-10 space-y-4 shadow-2xl">
+              <form id="form-ayuda-sector-publico" onSubmit={handleSubmit} className="relative overflow-hidden bg-card border-2 border-blue-200 shadow-blue-600/10 rounded-2xl p-5 md:p-6 pt-7 md:pt-8 space-y-3 shadow-2xl">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-blue-600" />
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Campos invisibles para el seguimiento de GHL */}
+                <GhlField name="formulario" value={GHL_FORMS.sectorPublico} />
+                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
                     <Input
                       placeholder="Tu nombre"
                       value={formData.nombre}
+                      name="full_name"
                       onChange={(e) => handleInputChange("nombre", e.target.value)}
                       className={`h-9 ${errors.nombre ? "border-destructive" : ""}`}
                       maxLength={100}
@@ -339,6 +344,7 @@ const Docente = () => {
                       placeholder="tu@email.com"
                       type="email"
                       value={formData.email}
+                      name="email"
                       onChange={(e) => handleInputChange("email", e.target.value)}
                       className={`h-9 ${errors.email ? "border-destructive" : ""}`}
                       maxLength={255}
@@ -347,7 +353,7 @@ const Docente = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Teléfono</label>
                     <Input
@@ -366,6 +372,7 @@ const Docente = () => {
                       placeholder="Número de cédula"
                       type="text"
                       value={formData.cedula}
+                      name="cedula"
                       onChange={(e) => handleInputChange("cedula", e.target.value)}
                       className={`h-9 ${errors.cedula ? "border-destructive" : ""}`}
                       maxLength={20}
@@ -379,6 +386,7 @@ const Docente = () => {
                   <Input
                     placeholder="Nombre de tu institución"
                     value={formData.institucion}
+                    name="institucion"
                     onChange={(e) => handleInputChange("institucion", e.target.value)}
                     className={`h-9 ${errors.institucion ? "border-destructive" : ""}`}
                     maxLength={200}
@@ -390,6 +398,7 @@ const Docente = () => {
                   <Textarea
                     placeholder="Cuéntanos cómo podemos ayudarte..."
                     value={formData.mensaje}
+                    name="mensaje"
                     onChange={(e) => handleInputChange("mensaje", e.target.value)}
                     className={errors.mensaje ? "border-destructive" : ""}
                     rows={2}
@@ -398,7 +407,7 @@ const Docente = () => {
                   {errors.mensaje && <p className="text-xs text-destructive">{errors.mensaje}</p>}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-start gap-2">
                     <Checkbox
                       id="terminos"

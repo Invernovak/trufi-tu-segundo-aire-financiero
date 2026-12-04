@@ -4,15 +4,14 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { SEOHead } from "@/components/SEOHead";
 import BeneficiosCredito from "@/components/BeneficiosCredito";
 import BeneficiosTrufi from "@/components/BeneficiosTrufi";
-import TrufiAdelantaYGana from "@/components/TrufiAdelantaYGana";
-import CTASection from "@/components/CTASection";
+import TasasYTarifas from "@/components/TasasYTarifas";
 
 const BeneficiosExclusivos = () => {
     return (
         <div className="min-h-screen bg-background">
             <SEOHead 
-                title="Beneficios Exclusivos | Club de Privilegios Trufi" 
-                description="Descubre los beneficios exclusivos de ser cliente TRUFI. Accede a un ecosistema de bienestar, protección y recompensas diseñado para mejorar tu calidad de vida." 
+                title="Beneficios" 
+                description="Conoce las condiciones de tu crédito de libranza TRUFI, el seguro de vida deudores que incluye y todas sus tasas y tarifas." 
             />
             <Header />
             <main>
@@ -21,34 +20,38 @@ const BeneficiosExclusivos = () => {
                     {/* Background Image - using a generic happy/lifestyle image */}
                     <div className="absolute inset-0 z-0">
                         <img
-                            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop"
-                            alt="Personas felices disfrutando beneficios"
-                            className="w-full h-full object-cover"
+                            src="/images/trufi/hero-beneficios.webp"
+                            alt="Pareja de pensionados revisando su crédito en casa"
+                            className="w-full h-full object-cover object-right"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/60 mix-blend-multiply" />
+                        {/* Degradado a la izquierda para leer el título; las personas quedan a la derecha */}
+                        <div className="absolute inset-0 bg-primary/70 md:bg-transparent md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-transparent" />
                     </div>
 
-                    <div className="container relative z-10 text-center max-w-4xl px-4">
-                        <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30 text-sm font-semibold mb-4 animate-fade-in">
-                            Club de Privilegios Trufi
-                        </span>
-                        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight animate-slide-up">
-                            Más que un crédito, <br />
-                            <span className="text-secondary">un estilo de vida</span>
-                        </h1>
-                        <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed animate-slide-up text-center" style={{ animationDelay: "100ms" }}>
-                            Accede a un ecosistema de bienestar, protección y recompensas diseñado exclusivamente para nuestros clientes.
-                        </p>
+                    <div className="container relative z-10 px-4">
+                        <div className="max-w-xl text-center md:text-left mx-auto md:mx-0">
+                            <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30 text-sm font-semibold mb-4 animate-fade-in">
+                                Tu crédito TRUFI
+                            </span>
+                            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight animate-slide-up">
+                                Claro, seguro <br />
+                                <span className="text-secondary">y a tu medida</span>
+                            </h1>
+                            <p className="text-lg md:text-xl text-white/90 leading-relaxed animate-slide-up text-center md:text-left" style={{ animationDelay: "100ms" }}>
+                                Conoce las condiciones de tu crédito de libranza y la protección que incluye.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
                 {/* Beneficios reales del crédito */}
                 <BeneficiosCredito />
 
-                {/* Reusing existing benefits components */}
+                {/* Seguro de vida deudores */}
                 <BeneficiosTrufi />
 
-                {/* <TrufiAdelantaYGana /> */}
+                {/* Tasas y tarifas: todos los cobros del crédito */}
+                <TasasYTarifas />
             </main>
             <Footer />
             <WhatsAppButton />

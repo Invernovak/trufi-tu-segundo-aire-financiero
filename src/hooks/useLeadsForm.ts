@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { leadService, LeadData } from "@/services/leadService";
 
 interface UseLeadsFormProps<T> {
   schema: any;
   initialValues: T;
+  /** Producto del formulario (el origen en GHL lo da el campo "formulario"). */
   segmento: string;
 }
 
-export const useLeadsForm = <T extends Record<string, any>>({ schema, initialValues, segmento }: UseLeadsFormProps<T>) => {
+export const useLeadsForm = <T extends Record<string, any>>({ schema, initialValues }: UseLeadsFormProps<T>) => {
   const [formData, setFormData] = useState<T>(initialValues);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof T, string>>>({});
@@ -39,21 +39,14 @@ export const useLeadsForm = <T extends Record<string, any>>({ schema, initialVal
     setIsSubmitting(true);
 
     try {
-      const leadData: LeadData = {
-        nombre: (formData as any).nombre,
-        email: (formData as any).email,
-        telefono: (formData as any).telefono,
-        cedula: (formData as any).cedula,
-        mensaje: (formData as any).mensaje,
-        acepta_terminos: (formData as any).aceptaTerminos,
-        segmento: segmento,
-      };
-
-      await leadService.createLead(leadData);
+      // Los datos llegan a GHL mediante el script de seguimiento externo (index.html),
+      // que lee los campos del formulario al enviarlo. Aquí solo se confirma al usuario.
+      await new Promise((resolve) => setTimeout(resolve, 600));
 
       setErrors({});
       toast.success("¡Gracias! Hemos recibido tus datos con éxito.");
-      setFormData(initialValues);
+      // Esperar antes de limpiar para que el seguimiento de GHL alcance a leer los campos
+      setTimeout(() => setFormData(initialValues), 1500);
       return true;
 
 

@@ -16,14 +16,14 @@ interface PagaduriasProps {
 
 // Sub-componente de Cabecera (Presentación)
 const PagaduriasHeader = ({ title, description }: { title: string; description: string }) => (
-    <div className="text-center max-w-3xl mx-auto mb-4 space-y-3">
+    <div className="text-center max-w-3xl mx-auto mb-4 space-y-2">
         <Badge variant="outline" className="px-4 py-1.5 border-emerald-500/20 text-emerald-600 text-sm font-bold tracking-wide uppercase bg-white">
             Convenios y Pagadurías
         </Badge>
-        <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 text-center">
+        <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-900 text-center">
             {title}
         </h2>
-        <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-medium text-center">
+        <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-medium text-center">
             {description}
         </p>
     </div>
@@ -38,7 +38,7 @@ const SearchBar = ({ searchTerm, setSearchTerm, placeholder }: { searchTerm: str
             <Input
                 type="text"
                 placeholder={placeholder}
-                className="pl-12 h-14 bg-white border-2 border-slate-100 rounded-2xl shadow-sm focus:border-emerald-500 focus:ring-emerald-500/20 text-lg font-medium transition-all"
+                className="pl-12 h-12 bg-white border-2 border-slate-100 rounded-2xl shadow-sm focus:border-emerald-500 focus:ring-emerald-500/20 text-base font-medium transition-all"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -81,7 +81,7 @@ const Pagadurias = ({ segment }: PagaduriasProps) => {
             case 'pensionado':
                 return { title: "¿Tu fondo está afiliado?", description: "Busca tu fondo de pensiones en nuestro listado oficial" };
             case 'docente':
-                return { title: "¿Tu secretaría está afiliada?", description: "Busca tu secretaría de educación en nuestro listado oficial" };
+                return { title: "¿Tu entidad tiene convenio?", description: "Busca tu secretaría o entidad en nuestro listado oficial" };
             case 'fuerza-publica':
                 return { title: "¿Tu entidad está afiliada?", description: "Busca tu caja de retiro en nuestro listado oficial" };
             default:
@@ -97,7 +97,7 @@ const Pagadurias = ({ segment }: PagaduriasProps) => {
                 
                 <PagaduriasHeader title={title} description={description} />
 
-                <div className="max-w-4xl mx-auto space-y-5">
+                <div className="max-w-4xl mx-auto space-y-4">
                     <SearchBar 
                         searchTerm={searchTerm} 
                         setSearchTerm={setSearchTerm} 
@@ -105,7 +105,7 @@ const Pagadurias = ({ segment }: PagaduriasProps) => {
                     />
 
                     {/* Orquestación de Secciones especializadas */}
-                    <div className="bg-white rounded-[2rem] p-4 md:p-8 shadow-2xl shadow-slate-200/50 border border-slate-100">
+                    <div className="bg-white rounded-[2rem] p-4 md:p-6 shadow-2xl shadow-slate-200/50 border border-slate-100">
                         <Accordion type="single" collapsible defaultValue={defaultAccordion} className="w-full">
                             {(segment === 'docente' || !segment) && (
                                 <PagaduriasDocentes data={filteredEducation} />
@@ -136,7 +136,7 @@ const Pagadurias = ({ segment }: PagaduriasProps) => {
                     </div>
 
                     <p className="text-center text-sm font-bold text-slate-400 uppercase tracking-widest pt-2">
-                        Respaldo garantizado por Trufi • Actualizado 2024
+                        Convenios vigentes • Actualizado 2026
                     </p>
                 </div>
             </div>
