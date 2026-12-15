@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
+import { Instagram, Facebook, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Custom TikTok Icon (since Lucide doesn't have it standard or it might differ)
@@ -19,19 +19,11 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 const socialPlatforms = [
     {
-        id: "linkedin",
-        name: "LinkedIn",
-        icon: Linkedin,
-        color: "bg-[#0077b5]",
-        link: "#",
-        description: "Noticias corporativas"
-    },
-    {
         id: "instagram",
         name: "Instagram",
         icon: Instagram,
         color: "bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888]",
-        link: "#",
+        link: "https://www.instagram.com/trufi_oficial/",
         description: "Tips diarios y vida TRUFI"
     },
     {
@@ -39,7 +31,7 @@ const socialPlatforms = [
         name: "Facebook",
         icon: Facebook,
         color: "bg-[#1877F2]",
-        link: "#",
+        link: "https://www.facebook.com/profile.php?id=61597232154511",
         description: "Comunidad y novedades"
     },
     {
@@ -47,7 +39,7 @@ const socialPlatforms = [
         name: "TikTok",
         icon: TikTokIcon,
         color: "bg-black",
-        link: "#",
+        link: "https://www.tiktok.com/@trufi.oficial",
         description: "Casos de éxito y educación"
     },
 ];
@@ -71,12 +63,13 @@ const SocialMediaFeed = () => {
                         </span>
                     </h2>
                     <p className="text-muted-foreground text-base md:text-lg text-center">
-                        Conocerás tips financieros, noticias y soporte directo para pensionados, docentes y fuerza pública.
+                        Conocerás tips financieros, noticias y soporte directo para pensionados, docentes del sector público y retirados de la Fuerza Pública.
                     </p>
                 </div>
 
                 {/* Social Icons Container */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+                {/* LinkedIn se agrega cuando exista la página de TRUFI */}
+                <div className="grid grid-cols-3 gap-2 md:gap-6 max-w-4xl mx-auto">
                     {socialPlatforms.map((platform) => (
                         <a
                             key={platform.id}
@@ -92,8 +85,8 @@ const SocialMediaFeed = () => {
                                 <h3 className="text-base md:text-lg font-bold text-foreground mb-0.5">{platform.name}</h3>
                                 <p className="text-xs md:text-sm text-muted-foreground mb-2 md:mb-3 text-center">{platform.description}</p>
                                 
-                                <div className="mt-auto flex items-center gap-2 text-primary font-bold text-sm group-hover:gap-3 transition-all">
-                                    Seguir ahora
+                                <div className="mt-auto flex items-center gap-1 md:gap-2 text-primary font-bold text-xs md:text-sm group-hover:gap-3 transition-all whitespace-nowrap">
+                                    Seguir<span className="hidden sm:inline">&nbsp;ahora</span>
                                     <ArrowUpRight className="w-4 h-4" />
                                 </div>
                             </div>

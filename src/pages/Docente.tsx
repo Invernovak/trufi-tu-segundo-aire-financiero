@@ -10,6 +10,8 @@ import { Check, Heart, GraduationCap, Laptop, Shield, MessageCircle, ArrowLeft, 
 import { Link } from "react-router-dom";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import { useState } from "react";
+import type { CountryCode } from "libphonenumber-js";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
 import { toast } from "sonner";
 import { contactFormDocenteSchema } from "@/lib/validations";
 const segmentImage = "/images/trufi/hero-sector-publico.webp";
@@ -54,6 +56,8 @@ const requirements = [
 ];
 
 const Docente = () => {
+  // País del teléfono (Colombia por defecto)
+  const [pais, setPais] = useState<CountryCode>("CO");
   const {
     formData,
     handleInputChange,
@@ -83,7 +87,7 @@ const Docente = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead 
-        title="Créditos para Docentes" 
+        title="Créditos para docentes del sector público" 
         description="Transformas vidas en el aula, nosotros transformamos tus finanzas. Créditos de libranza ágiles para docentes del sector público." 
       />
       <Header />
@@ -130,7 +134,7 @@ const Docente = () => {
                 <div className={`inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/10 backdrop-blur-md border border-blue-500/20 rounded-full w-fit`}>
                   <GraduationCap className={`w-4 h-4 text-blue-300`} />
                   <span className={`text-blue-100 font-semibold text-sm tracking-wide`}>
-                    Sector Público
+                    Docentes del sector público
                   </span>
                 </div>
 
@@ -205,7 +209,7 @@ const Docente = () => {
             <TestimonioCard 
               quoteText="Mi meta era hacer la maestría, pero estaba reportado por ser fiador. TRUFI confió en mi estabilidad laboral y me aprobó el crédito. Hoy soy Magíster gracias a esa segunda oportunidad."
               clientName="Carlos M."
-              clientRole="Docente Distrito Capital - 12 años de servicio"
+              clientRole="Docente distrital, 12 años de servicio"
               imagePath="/images/trufi/testimonio-carlos.webp"
             />
           </div>
@@ -216,7 +220,7 @@ const Docente = () => {
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
-                Requisitos para empleados del sector público
+                Requisitos para docentes y administrativos del sector público
               </h2>
               <div className={`bg-card border ${accentBorder} rounded-2xl p-5 md:p-6`}>
                 <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
@@ -243,7 +247,7 @@ const Docente = () => {
                 highlight: "Unifica y Respira",
                 description: "Unifica todas tus deudas en una sola cuota cómoda con descuento directo de tu nómina.",
                 features: ["Unificación de deudas en una sola cuota", "Compra de cartera al 100%", "Reduce tu carga financiera mensual", "Descuento directo de nómina"],
-                image: "/lovable-uploads/Tu-tranquilidad-docentes (2).png",
+                image: "/images/trufi/docentes-tranquilidad.webp",
                 badge: "SANEAMIENTO",
                 badgeColor: "bg-blue-50 text-blue-600",
                 badgeDotColor: "bg-blue-600",
@@ -256,7 +260,7 @@ const Docente = () => {
                 title: "Inversión en tu",
                 highlight: "Futuro",
                 description: "¿Una maestría, un curso de ascenso o un proyecto personal? Invierte en lo que te impulsa. Financiamos tus metas.",
-                features: ["Financia tu maestría", "Sin codeudor", "Descuento directo de tu salario", "Respuesta en tiempo récord"],
+                features: ["Financia tu maestría", "Sin codeudor", "Descuento directo de tu salario", "Proceso ágil"],
                 image: "/lovable-uploads/happy_client_credit.png",
                 badge: "Libre Inversión",
                 badgeColor: "bg-blue-50 text-blue-600",
@@ -284,7 +288,7 @@ const Docente = () => {
                 title: "Llega fácil a",
                 highlight: "Clase",
                 description: "Olvídate del transporte público. Adquiere tu vehículo y muévete con comodidad",
-                features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Sin intermediarios", "Cuota fija durante todo el plazo"],
+                features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Cuota fija durante todo el plazo"],
                 image: "/lovable-uploads/Puedes_hacer_a_este_docente_comprando_su_nuevo_car_delpmaspu.png",
                 badge: "Movilidad Docente",
                 badgeColor: "bg-violet-50 text-violet-600",
@@ -324,7 +328,7 @@ const Docente = () => {
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-blue-600" />
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.sectorPublico} />
-                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <GhlField name="phone" value={toE164(formData.telefono, pais)} />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
@@ -356,14 +360,16 @@ const Docente = () => {
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Teléfono</label>
-                    <Input
-                      placeholder="Tu teléfono"
-                      type="tel"
+                    <PhoneCountryInput
+                      variant="light"
+                      country={pais}
+                      onCountryChange={setPais}
+                      placeholder="300 123 4567"
                       value={formData.telefono}
                       onChange={(e) => handleInputChange("telefono", e.target.value)}
-                      className={`h-9 ${errors.telefono ? "border-destructive" : ""}`}
+                      hasError={!!errors.telefono}
                       maxLength={20}
-                    />
+                      />
                     {errors.telefono && <p className="text-xs text-destructive">{errors.telefono}</p>}
                   </div>
                   <div className="space-y-1.5">
@@ -373,7 +379,8 @@ const Docente = () => {
                       type="text"
                       value={formData.cedula}
                       name="cedula"
-                      onChange={(e) => handleInputChange("cedula", e.target.value)}
+                      inputMode="numeric"
+                      onChange={(e) => handleInputChange("cedula", e.target.value.replace(/\D/g, ""))}
                       className={`h-9 ${errors.cedula ? "border-destructive" : ""}`}
                       maxLength={20}
                     />
@@ -382,9 +389,9 @@ const Docente = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-foreground">Institución educativa</label>
+                  <label className="text-xs font-medium text-foreground">Entidad donde trabajas</label>
                   <Input
-                    placeholder="Nombre de tu institución"
+                    placeholder="Nombre de la entidad"
                     value={formData.institucion}
                     name="institucion"
                     onChange={(e) => handleInputChange("institucion", e.target.value)}
@@ -438,7 +445,7 @@ const Docente = () => {
                         htmlFor="tratamiento"
                         className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de tratamiento de datos personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>
@@ -476,7 +483,7 @@ const Docente = () => {
               Tu dedicación merece reconocimiento
             </h2>
             <p className="text-white/90 mb-4 max-w-lg mx-auto text-sm text-center">
-              Únete a miles de colegas que ya encontraron su solución financiera con TRUFI.
+              Habla con un asesor y conoce cuánto puedes obtener.
             </p>
             <Button
               size="lg"

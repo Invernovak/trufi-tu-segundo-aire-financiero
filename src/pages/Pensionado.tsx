@@ -10,6 +10,8 @@ import { Check, Heart, Home, Phone, Shield, Sun, Landmark, MessageCircle, Clock,
 import { Link } from "react-router-dom";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import { useState } from "react";
+import type { CountryCode } from "libphonenumber-js";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
 import { toast } from "sonner";
 import { contactFormPensionadoSchema } from "@/lib/validations";
 import segmentImage from "@/assets/PensionadosPagina.jpg";
@@ -31,7 +33,7 @@ const benefits = [
   {
     icon: Heart,
     title: "Segundo Aire Financiero",
-    description: "Tu historial no te define: estudiamos tu crédito con o sin reportes negativos en centrales de riesgo.*",
+    description: "Tu historial no te define: estudiamos tu crédito con o sin reportes negativos en centrales de riesgo.",
   },
   {
     icon: Shield,
@@ -53,6 +55,8 @@ const requirements = [
 ];
 
 const Pensionado = () => {
+  // País del teléfono (Colombia por defecto)
+  const [pais, setPais] = useState<CountryCode>("CO");
   const {
     formData,
     handleInputChange,
@@ -195,7 +199,6 @@ const Pensionado = () => {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted-foreground text-center">*Sujeto a políticas de crédito</p>
           </div>
         </section>
 
@@ -207,7 +210,7 @@ const Pensionado = () => {
             <TestimonioCard 
               quoteText="Pensé que por estar reportada ya nadie me prestaría atención. En TRUFI no solo me escucharon, me trataron con un respeto y cariño que no encontré en ningún banco. Pude reformar mi casa y ver felices a mis nietos."
               clientName="Cecilia R."
-              clientRole="Pensionada Colpensiones - 72 años"
+              clientRole="Pensionada de Colpensiones, 72 años"
               imagePath="/images/trufi/testimonio-cecilia.webp"
             />
           </div>
@@ -258,7 +261,7 @@ const Pensionado = () => {
                 title: "Crédito para",
                 highlight: "Pensionados",
                 description: "Ese viaje soñado, apoyar a tus nietos o simplemente tener un respaldo económico. En tu retiro, tú decides en qué invertir.",
-                features: ["Aprobación hasta los 84 años", "Sin codeudor", "Libera flujo de caja", "Respuesta en tiempo récord"],
+                features: ["Hasta 85 años al momento de solicitar", "Sin codeudor", "Libera flujo de caja", "Proceso ágil"],
                 image: "/lovable-uploads/pensionadolibreinver2.jpg.png",
                 badge: "DISFRUTA TU RETIRO",
                 badgeColor: "bg-orange-50 text-orange-600",
@@ -287,7 +290,7 @@ const Pensionado = () => {
                 highlight: "Libertad",
                 description: "Ya sea para tus diligencias personales o para impulsar un negocio.",
                 features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Cuota fija durante todo el plazo"],
-                image: "/lovable-uploads/vehiculo-pensionado-1.png",
+                image: "/images/trufi/pensionados-vehiculo.webp",
                 badge: "VIAJA CÓMODO",
                 badgeColor: "bg-violet-50 text-violet-600",
                 badgeDotColor: "bg-violet-600",
@@ -326,7 +329,7 @@ const Pensionado = () => {
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-orange-500" />
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.pensionados} />
-                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <GhlField name="phone" value={toE164(formData.telefono, pais)} />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Nombre completo</label>
@@ -358,14 +361,16 @@ const Pensionado = () => {
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Teléfono</label>
-                    <Input
-                      placeholder="Tu teléfono"
-                      type="tel"
+                    <PhoneCountryInput
+                      variant="light"
+                      country={pais}
+                      onCountryChange={setPais}
+                      placeholder="300 123 4567"
                       value={formData.telefono}
                       onChange={(e) => handleInputChange("telefono", e.target.value)}
-                      className={errors.telefono ? "border-destructive" : ""}
+                      hasError={!!errors.telefono}
                       maxLength={20}
-                    />
+                      />
                     {errors.telefono && <p className="text-xs text-destructive">{errors.telefono}</p>}
                   </div>
                   <div className="space-y-1">
@@ -375,7 +380,8 @@ const Pensionado = () => {
                       type="text"
                       value={formData.cedula}
                       name="cedula"
-                      onChange={(e) => handleInputChange("cedula", e.target.value)}
+                      inputMode="numeric"
+                      onChange={(e) => handleInputChange("cedula", e.target.value.replace(/\D/g, ""))}
                       className={errors.cedula ? "border-destructive" : ""}
                       maxLength={20}
                     />
@@ -427,7 +433,7 @@ const Pensionado = () => {
                         htmlFor="tratamiento"
                         className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de tratamiento de datos personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>

@@ -10,6 +10,8 @@ import { Check, Shield, Award, Clock, Star, ArrowLeft, Send, Heart, Phone, Sun, 
 import { Link } from "react-router-dom";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import { useState } from "react";
+import type { CountryCode } from "libphonenumber-js";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
 import { toast } from "sonner";
 import { contactFormFuerzaPublicaSchema } from "@/lib/validations";
 
@@ -55,6 +57,8 @@ const requirements = [
 ];
 
 const FuerzaPublica = () => {
+  // País del teléfono (Colombia por defecto)
+  const [pais, setPais] = useState<CountryCode>("CO");
   const {
     formData,
     handleInputChange,
@@ -206,8 +210,8 @@ const FuerzaPublica = () => {
           <div className="container px-4">
             <TestimonioCard 
               quoteText="Serví 25 años a mi patria y cuando necesité apoyo, la banca tradicional me cerró las puertas. En TRUFI valoraron mi hoja de vida y me apoyaron para iniciar mi negocio de seguridad. ¡Firmeza y cumplimiento!"
-              clientName="Sargento Mayor (r) Jorge R."
-              clientRole="Pensionado Ejército Nacional"
+              clientName="Sargento Mayor (R) Jorge R."
+              clientRole="Retirado del Ejército Nacional"
               imagePath="/images/trufi/testimonio-jorge.webp"
             />
           </div>
@@ -246,7 +250,7 @@ const FuerzaPublica = () => {
                 highlight: "Unifica y Respira",
                 description: "Unifica todas tus deudas en una sola cuota cómoda con descuento directo de tu asignación.",
                 features: ["Unificación de deudas en una sola cuota", "Compra de cartera al 100%", "Reduce tu carga financiera mensual", "Descuento directo de asignación"],
-                image: "/lovable-uploads/Tu-tranquilidad-fuerzap.png",
+                image: "/images/trufi/fuerza-publica-tranquilidad.webp",
                 badge: "SANEAMIENTO",
                 badgeColor: "bg-[#5D6532]/10 text-[#5D6532]",
                 badgeDotColor: "bg-[#5D6532]",
@@ -259,8 +263,8 @@ const FuerzaPublica = () => {
                 title: "Crédito para",
                 highlight: "Héroes",
                 description: "Tu legado merece seguir creciendo. Ya sea un negocio familiar, un proyecto propio o tus metas personales",
-                features: ["Sin codeudor", "Descuento directo de mesada", "Respuesta en tiempo récord"],
-                image: "/lovable-uploads/policia-libre-inversion.png",
+                features: ["Sin codeudor", "Descuento directo de tu asignación de retiro", "Proceso ágil"],
+                image: "/images/trufi/fuerza-publica-libre-inversion.webp",
                 imageClassName: "object-right-bottom",
                 badge: "Honor y Servicio",
                 badgeColor: "bg-[#5D6532]/10 text-[#5D6532]",
@@ -288,7 +292,7 @@ const FuerzaPublica = () => {
                 title: "Vehículo para tu",
                 highlight: "Movilidad",
                 description: "Adquiere el vehículo que necesitas. Ya sea para tus diligencias personales o para impulsar un negocio.",
-                features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Sin intermediarios", "Cuota fija durante todo el plazo"],
+                features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Cuota fija durante todo el plazo"],
                 image: "/lovable-uploads/vehiculo-fuerzap00.png",
                 imageClassName: "object-center",
                 badge: "Vehículo Propio",
@@ -329,7 +333,7 @@ const FuerzaPublica = () => {
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-[#5D6532]" />
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.fuerzaPublica} />
-                <GhlField name="phone" value={toE164(formData.telefono)} />
+                <GhlField name="phone" value={toE164(formData.telefono, pais)} />
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
@@ -361,14 +365,16 @@ const FuerzaPublica = () => {
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Teléfono</label>
-                    <Input
-                      placeholder="Tu teléfono"
-                      type="tel"
+                    <PhoneCountryInput
+                      variant="light"
+                      country={pais}
+                      onCountryChange={setPais}
+                      placeholder="300 123 4567"
                       value={formData.telefono}
                       onChange={(e) => handleInputChange("telefono", e.target.value)}
-                      className={`h-9 ${errors.telefono ? "border-destructive" : ""}`}
+                      hasError={!!errors.telefono}
                       maxLength={20}
-                    />
+                      />
                     {errors.telefono && <p className="text-xs text-destructive">{errors.telefono}</p>}
                   </div>
                   <div className="space-y-1.5">
@@ -378,7 +384,8 @@ const FuerzaPublica = () => {
                       type="text"
                       value={formData.cedula}
                       name="cedula"
-                      onChange={(e) => handleInputChange("cedula", e.target.value)}
+                      inputMode="numeric"
+                      onChange={(e) => handleInputChange("cedula", e.target.value.replace(/\D/g, ""))}
                       className={`h-9 ${errors.cedula ? "border-destructive" : ""}`}
                       maxLength={20}
                     />
@@ -387,15 +394,18 @@ const FuerzaPublica = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-foreground">Institución que representas</label>
-                  <Input
-                    placeholder="Ej: Ejército Nacional"
-                    value={formData.institucion}
+                  <label htmlFor="caja-retiro" className="text-xs font-medium text-foreground">Caja de retiro (CASUR o CREMIL)</label>
+                  <select
+                    id="caja-retiro"
                     name="institucion"
+                    value={formData.institucion}
                     onChange={(e) => handleInputChange("institucion", e.target.value)}
-                    className={`h-9 ${errors.institucion ? "border-destructive" : ""}`}
-                    maxLength={200}
-                  />
+                    className={`flex h-9 w-full rounded-md border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${errors.institucion ? "border-destructive" : "border-input"} ${formData.institucion ? "text-foreground" : "text-muted-foreground"}`}
+                  >
+                    <option value="" disabled>Selecciona tu caja de retiro</option>
+                    <option value="CASUR">CASUR – Policía Nacional</option>
+                    <option value="CREMIL">CREMIL – Fuerzas Militares</option>
+                  </select>
                   {errors.institucion && <p className="text-xs text-destructive">{errors.institucion}</p>}
                 </div>
                 <div className="space-y-1.5">
@@ -443,7 +453,7 @@ const FuerzaPublica = () => {
                         htmlFor="tratamiento"
                         className="text-sm font-normal leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
                       >
-                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de Tratamiento de Datos Personales</span></PrivacyDialog>
+                        Acepto la <PrivacyDialog><span className="text-primary font-semibold underline underline-offset-4 decoration-primary/40 hover:decoration-primary hover:text-primary/80 cursor-pointer transition-colors">Política de tratamiento de datos personales</span></PrivacyDialog>
                       </label>
                       {errors.aceptaTratamientoDatos && <p className="text-xs text-destructive">{errors.aceptaTratamientoDatos}</p>}
                     </div>

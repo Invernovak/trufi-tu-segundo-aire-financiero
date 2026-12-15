@@ -14,8 +14,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead 
-        title="Crédito de Libranza para Pensionados y Docentes en Colombia" 
-        description="Obtén tu crédito de libranza aunque estés reportado. En TRUFI ofrecemos soluciones financieras para pensionados, docentes y fuerza pública con respuesta en 24 horas y sin codeudor" 
+        title="Créditos de libranza para pensionados, docentes del sector público y retirados de la Fuerza Pública" 
+        description="Obtén tu crédito de libranza con o sin reportes negativos. TRUFI, una marca de Grupo CTL, ofrece créditos para pensionados, docentes del sector público y retirados de la Fuerza Pública, sin codeudor y con descuento directo." 
       />
       <Header />
 

@@ -109,8 +109,14 @@
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   }
 
+  /* Justificado solo en pantallas medianas en adelante: en celular deja espacios grandes */
   p {
-    text-align: justify;
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    p {
+      text-align: justify;
+    }
   }
 
   /* Reduce section padding globally to minimize excessive scrolling */
@@ -123,11 +129,6 @@
   main > section:first-child {
     padding-top: clamp(5.5rem, 8vw, 7rem) !important;
     padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
-  }
-
-  /* Espacio para el aviso de fraude fijo debajo del menú (lo calcula FraudAlertBar) */
-  body {
-    padding-top: var(--alert-h, 0px);
   }
 
   /* Smooth scroll global */

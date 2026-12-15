@@ -46,19 +46,27 @@ interface PhoneCountryInputProps extends React.InputHTMLAttributes<HTMLInputElem
   country: CountryCode;
   onCountryChange: (country: CountryCode) => void;
   hasError?: boolean;
+  /** "dark" para fondos oscuros (footer), "light" para formularios de fondo blanco */
+  variant?: "dark" | "light";
 }
 
 // Campo de teléfono con selector de país (bandera + indicativo)
 const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
-  ({ country, onCountryChange, hasError, className, ...inputProps }, ref) => {
+  ({ country, onCountryChange, hasError, variant = "dark", className, ...inputProps }, ref) => {
+    const light = variant === "light";
     const [open, setOpen] = useState(false);
     const dialCode = useMemo(() => getCountryCallingCode(country), [country]);
 
     return (
       <div
         className={cn(
-          "flex h-10 w-full items-center rounded-md border bg-white/10 text-sm text-white transition-colors focus-within:border-white/40 focus-within:bg-white/20",
-          hasError ? "border-red-400 focus-within:border-red-400" : "border-white/20",
+          "flex h-10 w-full items-center rounded-md border text-sm transition-colors",
+          light
+            ? "bg-background text-foreground focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1"
+            : "bg-white/10 text-white focus-within:border-white/40 focus-within:bg-white/20",
+          hasError
+            ? (light ? "border-destructive" : "border-red-400 focus-within:border-red-400")
+            : (light ? "border-input" : "border-white/20"),
           className,
         )}
       >
@@ -67,7 +75,7 @@ const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
             <button
               type="button"
               aria-label="Seleccionar país"
-              className="flex h-full shrink-0 items-center gap-1.5 border-r border-white/20 pl-3 pr-2.5 hover:bg-white/10 rounded-l-md"
+              className={cn("flex h-full shrink-0 items-center gap-1.5 border-r pl-3 pr-2.5 rounded-l-md", light ? "border-input hover:bg-muted" : "border-white/20 hover:bg-white/10")}
             >
               <Flag country={country} />
               <span>+{dialCode}</span>
@@ -107,7 +115,7 @@ const PhoneCountryInput = forwardRef<HTMLInputElement, PhoneCountryInputProps>(
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
-          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-white placeholder:text-white/50 outline-none"
+          className={cn("h-full min-w-0 flex-1 bg-transparent px-3 text-sm outline-none", light ? "text-foreground placeholder:text-muted-foreground" : "text-white placeholder:text-white/50")}
           {...inputProps}
         />
       </div>

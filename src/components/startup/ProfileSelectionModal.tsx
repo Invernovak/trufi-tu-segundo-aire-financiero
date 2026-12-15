@@ -13,7 +13,7 @@ const profiles = [
   },
   {
     id: "docente",
-    title: "Soy Servidor Público",
+    title: "Soy Docente del sector público",
     icon: GraduationCap,
     color: "bg-sky-500",
     path: "/docente",
@@ -34,7 +34,11 @@ const ProfileSelectionModal = () => {
   useEffect(() => {
     const hasSelected = sessionStorage.getItem("trurfi_profile_selected");
     if (!hasSelected) {
-      const timer = setTimeout(() => setIsOpen(true), 1500);
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+        // Una sola vez por visita, aunque se cierre sin elegir perfil
+        sessionStorage.setItem("trurfi_profile_selected", "true");
+      }, 1500);
       return () => clearTimeout(timer);
     }
   }, []);

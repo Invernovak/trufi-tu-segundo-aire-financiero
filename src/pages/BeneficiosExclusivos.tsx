@@ -22,13 +22,13 @@ const BeneficiosExclusivos = () => {
                         <img
                             src="/images/trufi/hero-beneficios.webp"
                             alt="Pareja de pensionados revisando su crédito en casa"
-                            className="w-full h-full object-cover object-right"
+                            className="w-full h-full object-cover object-[80%_20%]"
                         />
                         {/* Degradado a la izquierda para leer el título; las personas quedan a la derecha */}
                         <div className="absolute inset-0 bg-primary/70 md:bg-transparent md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-transparent" />
                     </div>
 
-                    <div className="container relative z-10 px-4">
+                    <div className="container relative z-10 w-full px-4 md:px-8">
                         <div className="max-w-xl text-center md:text-left mx-auto md:mx-0">
                             <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30 text-sm font-semibold mb-4 animate-fade-in">
                                 Tu crédito TRUFI

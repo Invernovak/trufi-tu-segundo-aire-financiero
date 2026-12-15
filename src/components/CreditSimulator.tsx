@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Eye, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Info } from "lucide-react";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
 const CreditSimulator = () => {
@@ -88,31 +88,24 @@ const CreditSimulator = () => {
                     </div>
                 </div>
 
-                {/* Monthly Payment Display */}
-                <div className="bg-primary/5 rounded-lg p-3 text-center border border-primary/10">
-                    <p className="text-xs text-muted-foreground mb-1">
-                        Cuota mensual aproximada
-                    </p>
-                    <p className="text-xl font-bold text-foreground">
-                        {formatCurrency(monthlyPayment)}
-                    </p>
-                    <div className="flex items-center justify-center gap-1 mt-1">
-                        <p className="text-[10px] text-muted-foreground">
-                            *Tasa referencial
-                        </p>
-                        <div className="group relative">
-                            <Shield className="w-3 h-3 text-muted-foreground cursor-help" />
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-popover text-popover-foreground text-[10px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 border border-border">
-                                Esta simulación usa una tasa de 1,80 % M.V. Es un valor aproximado, sujeto a estudio de crédito.
-                            </div>
-                        </div>
+                {/* Cuota, tasa y nota del seguro: todo alineado a la izquierda y del mismo tamaño */}
+                <div className="space-y-2 text-left">
+                    <div>
+                        <p className="text-xs text-muted-foreground text-left">Cuota mensual aproximada</p>
+                        <p className="text-2xl font-bold text-foreground text-left">{formatCurrency(monthlyPayment)}</p>
                     </div>
-                    <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground text-center">
-                        La cuota no incluye el seguro de vida, que se calcula según tu edad y se suma a tu cuota mensual.
+                    <p className="text-xs text-muted-foreground leading-snug text-left">
+                        Tasa referencial: 1,80 % M.V. Valor aproximado, sujeto a estudio de crédito.
                     </p>
+                    <div className="flex items-start gap-2 rounded-lg bg-muted/60 border border-border px-3 py-2">
+                        <Info className="w-4 h-4 mt-px shrink-0 text-muted-foreground" />
+                        <p className="text-xs text-muted-foreground leading-snug text-left">
+                            No incluye el seguro de vida, que se suma a tu cuota según tu edad.
+                        </p>
+                    </div>
                 </div>
 
-                {/* CTA Button */}
+                {/* Botón a todo el ancho */}
                 <Button
                     variant="cta"
                     size="lg"
@@ -126,18 +119,9 @@ const CreditSimulator = () => {
                     </a>
                 </Button>
 
-                {/* Trust Badges */}
-                <div className="flex items-center justify-center gap-4 pt-2 border-t border-border">
-                    <div className="flex items-center gap-1.5 text-muted-foreground">
-                        <Shield className="w-3 h-3" />
-                        <span className="text-[10px] font-medium">100% Seguro</span>
-                    </div>
-                    <div className="h-3 w-px bg-border" />
-                    <div className="flex items-center gap-1.5 text-muted-foreground">
-                        <Eye className="w-3 h-3" />
-                        <span className="text-[10px] font-medium">Vigilado</span>
-                    </div>
-                </div>
+                <p className="text-[11px] font-medium text-muted-foreground text-center">
+                    Sin cobros por adelantado · Vigilado por Supersociedades
+                </p>
             </CardContent>
         </Card>
     );

@@ -1,6 +1,6 @@
-// Número de WhatsApp de TRUFI (con código de país, sin "+" ni espacios).
-// TODO: es un número de ejemplo; reemplazarlo por el real cuando lo entreguen.
-export const WHATSAPP_NUMBER = "573001234567";
+// Número de WhatsApp de Grupo CTL para servicio al cliente y PQRS (350 803 1004),
+// con código de país, sin "+" ni espacios.
+export const WHATSAPP_NUMBER = "573508031004";
 
 const WHATSAPP_MESSAGE =
   "Hola, me interesa obtener información sobre los créditos de libranza de TRUFI.";

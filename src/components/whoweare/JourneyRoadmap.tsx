@@ -15,8 +15,8 @@ const steps = [
   },
   {
     icon: Sparkles,
-    title: "Nueva Identidad",
-    desc: "Limpias tu historial, recuperas tu flujo de caja y vuelves a ser dueño de tu futuro.",
+    title: "Un nuevo comienzo",
+    desc: "Te pones al día, ordenas tu flujo de caja y vuelves a ser dueño de tu futuro.",
     step: "03",
   },
 ];

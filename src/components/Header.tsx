@@ -3,7 +3,6 @@ import { Menu, X, ChevronDown, Briefcase, User, CreditCard } from "lucide-react"
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import FraudAlertBar from "@/components/FraudAlertBar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -95,7 +94,7 @@ const Header = () => {
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/docente" className="w-full cursor-pointer text-foreground hover:text-primary text-xs">
-                  Libranza Sector Público
+                  Libranza Docentes del sector público
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
@@ -162,9 +161,6 @@ const Header = () => {
       </div>
       </div>
 
-      {/* Aviso de prevención de fraude, fijo debajo del menú */}
-      <FraudAlertBar />
-
       {/* CONTENIDO MENÚ MÓVIL */}
       {isMenuOpen && (
         <div className="xl:hidden bg-primary/95 backdrop-blur-xl border-t border-white/10 animate-fade-in absolute top-full left-0 right-0 shadow-2xl max-h-[calc(100vh-80px)] overflow-y-auto">
@@ -201,7 +197,7 @@ const Header = () => {
                   className={mobileLink(isActive("/docente"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  📚 Libranza Sector Público
+                  📚 Libranza Docentes del sector público
                 </Link>
                 <Link
                   to="/fuerza-publica"

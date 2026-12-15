@@ -11,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { GhlField } from "@/components/GhlField";
+import PhoneCountryInput from "@/components/PhoneCountryInput";
+import type { CountryCode } from "libphonenumber-js";
 import { GHL_FORMS, toE164 } from "@/lib/ghl";
 import { 
     FileText, Send, Loader2, AlertCircle, HelpCircle, Frown, ShieldCheck, 
@@ -32,7 +34,7 @@ const generateRadicado = () => {
 const PQR_GROUPS = [
     {
         id: "solicitud",
-        label: "Solicitud",
+        label: "Petición",
         icon: FileText,
         subcategories: [
             {
@@ -181,6 +183,13 @@ const PQR_GROUPS = [
                 ]
             }
         ]
+    },
+    {
+        // Sin áreas ni temas: pasa directo a los datos personales
+        id: "sugerencia",
+        label: "Sugerencia",
+        icon: Lightbulb,
+        subcategories: [] as { id: string; label: string; icon: typeof Lightbulb; topics: string[] }[],
     }
 ];
 
@@ -201,6 +210,8 @@ const PQR = () => {
     const [isEmailValid, setIsEmailValid] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [radicadoNumber, setRadicadoNumber] = useState("");
+    // País del teléfono (Colombia por defecto)
+    const [pais, setPais] = useState<CountryCode>("CO");
     // Radicado listo desde antes de enviar, para que llegue a GHL y coincida con el que ve el usuario
     const [radicado, setRadicado] = useState(() => generateRadicado());
 
@@ -231,6 +242,12 @@ const PQR = () => {
             setIsEmailValid(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
         }
     };
+
+    // Pasos visibles: 1 siempre; 2 y 3 solo si el tipo elegido tiene áreas; el último se numera según los que se ven
+    const groupHasSubs = (PQR_GROUPS.find(g => g.id === formData.grupo)?.subcategories.length ?? 0) > 0;
+    const showStep2 = !!formData.grupo && groupHasSubs;
+    const showStep3 = !!formData.subgrupo && groupHasSubs;
+    const lastStepNumber = 2 + (showStep2 ? 1 : 0) + (showStep3 ? 1 : 0);
 
     // Referencias de cada paso para llevar al usuario al siguiente campo
     const step2Ref = useRef<HTMLDivElement>(null);
@@ -264,7 +281,10 @@ const PQR = () => {
     }, [formData.tipo]);
 
     const handleGroupSelect = (group: string) => {
-        setFormData({ ...formData, grupo: group, subgrupo: "", tipo: "" });
+        const hasSubs = (PQR_GROUPS.find(g => g.id === group)?.subcategories.length ?? 0) > 0;
+        // Si el tipo no tiene áreas ni temas (Sugerencia), se completa solo y se pasa a los datos
+        const label = PQR_GROUPS.find(g => g.id === group)?.label ?? "";
+        setFormData({ ...formData, grupo: group, subgrupo: hasSubs ? "" : label, tipo: hasSubs ? "" : label });
     };
 
     const handleSubgroupSelect = (subgroup: string) => {
@@ -361,7 +381,7 @@ const PQR = () => {
                                 <form id="form-pqrs" onSubmit={handleSubmit} className="space-y-4">
                                     {/* Campos invisibles para el seguimiento de GHL */}
                                     <GhlField name="formulario" value={GHL_FORMS.pqrs} />
-                                    <GhlField name="phone" value={toE164(formData.telefono)} />
+                                    <GhlField name="phone" value={toE164(formData.telefono, pais)} />
                                     <GhlField name="tipo_solicitud" value={PQR_GROUPS.find(g => g.id === formData.grupo)?.label ?? ""} />
                                     <GhlField name="area" value={formData.subgrupo} />
                                     <GhlField name="tema" value={formData.tipo} />
@@ -390,7 +410,7 @@ const PQR = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                                             {PQR_GROUPS.map((group) => (
                                                 <button
                                                     key={group.id}
@@ -413,7 +433,7 @@ const PQR = () => {
                                     </div>
 
                                     {/* Step 2: Sub-category Selection (Conditional) */}
-                                    {formData.grupo && (
+                                    {showStep2 && (
                                         <div ref={step2Ref} className="space-y-2.5 animate-in fade-in slide-in-from-top-4 duration-500">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">2</div>
@@ -445,7 +465,7 @@ const PQR = () => {
                                     )}
 
                                     {/* Step 3: Specific Topic Selection (Conditional) */}
-                                    {formData.subgrupo && (
+                                    {showStep3 && (
                                         <div ref={step3Ref} className="space-y-2.5 animate-in fade-in slide-in-from-top-4 duration-500">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">3</div>
@@ -481,7 +501,7 @@ const PQR = () => {
                                     {/* Step 4: Personal Data */}
                                     <div ref={step4Ref} className={`space-y-3 transition-opacity duration-300 ${formData.tipo ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
                                         <div className="flex items-center gap-3">
-                                            <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">4</div>
+                                            <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">{lastStepNumber}</div>
                                             <h3 className="text-base font-bold text-slate-800">Casi terminamos... tu información</h3>
                                         </div>
 
@@ -520,14 +540,16 @@ const PQR = () => {
 
                                             <div className="space-y-1.5">
                                                 <Label htmlFor="telefono" className="text-slate-500 text-xs font-medium ml-1 italic">¿Un número de teléfono?</Label>
-                                                <Input
+                                                <PhoneCountryInput
                                                     id="telefono"
-                                                    type="tel"
+                                                    variant="light"
+                                                    country={pais}
+                                                    onCountryChange={setPais}
                                                     placeholder="300 123 4567"
                                                     required
                                                     value={formData.telefono}
                                                     onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
+                                                    className="rounded-lg"
                                                 />
                                             </div>
 
@@ -537,10 +559,11 @@ const PQR = () => {
                                                     id="cedula"
                                                     name="cedula"
                                                     type="text"
-                                                    placeholder="1.234.567.890"
+                                                    inputMode="numeric"
+                                                    placeholder="1234567890"
                                                     required
                                                     value={formData.cedula}
-                                                    onChange={handleChange}
+                                                    onChange={(e) => setFormData({ ...formData, cedula: e.target.value.replace(/\D/g, "") })}
                                                     className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
                                                 />
                                             </div>

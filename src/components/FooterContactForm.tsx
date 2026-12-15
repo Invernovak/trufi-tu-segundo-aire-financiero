@@ -170,7 +170,7 @@ const FooterContactForm = () => {
                                 htmlFor="tratamiento-f"
                                 className="text-xs text-white/70 font-light cursor-pointer hover:text-white/90 transition-colors leading-tight"
                             >
-                                Acepto la <PrivacyDialog><span className="text-white font-medium underline underline-offset-2 decoration-white/40 hover:decoration-white cursor-pointer">Política de Cuidado de Datos</span></PrivacyDialog>
+                                Acepto la <PrivacyDialog><span className="text-white font-medium underline underline-offset-2 decoration-white/40 hover:decoration-white cursor-pointer">Política de tratamiento de datos personales</span></PrivacyDialog>
                             </label>
                             {errors.aceptaTratamientoDatos && (
                                 <p className="text-xs text-red-300">{errors.aceptaTratamientoDatos.message}</p>

@@ -111,7 +111,7 @@ const AudienceSegmentation = () => {
               description = "Para quienes disfrutan su retiro, pero buscan estabilidad extra, con descuento directo de tu mesada pensional para mayor tranquilidad.";
               buttonText = "Descubre Tus Opciones";
             } else if (item.enlace.includes('docente')) {
-              title = "Soy Servidor Público";
+              title = "Soy Docente del sector público";
               description = "Para docentes y empleados administrativos de entidades públicas con convenio, como secretarías de educación, alcaldías y gobernaciones, con descuento directo de tu nómina.";
               buttonText = "Descubre Tus Opciones";
             } else if (item.enlace.includes('fuerza')) {

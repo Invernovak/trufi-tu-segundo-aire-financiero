@@ -19,7 +19,7 @@ const CTASection = () => {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 shadow-sm whitespace-nowrap">
               <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
               <span className="text-xs md:text-sm font-medium text-white/90 tracking-wide">
-                Respuesta en menos de 24 horas
+                Te acompañamos en todo el proceso
               </span>
             </div>
 

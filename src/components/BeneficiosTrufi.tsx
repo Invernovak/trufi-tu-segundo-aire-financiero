@@ -46,10 +46,11 @@ const BeneficiosTrufi = () => {
           </p>
         </div>
 
-        {/* Tres tarjetas del mismo tamaño, una al lado de la otra */}
-        <div className="grid md:grid-cols-3 gap-4 items-stretch max-w-6xl mx-auto">
+        {/* Coberturas a la izquierda (una encima de otra) y valor del seguro a la derecha */}
+        <div className="grid md:grid-cols-2 gap-4 items-stretch max-w-5xl mx-auto">
+          <div className="flex flex-col gap-4">
           {amparos.map((item) => (
-            <Card key={item.title} className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-2xl p-5 lg:p-6 overflow-hidden relative">
+            <Card key={item.title} className="group flex-1 border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-2xl p-5 lg:p-6 overflow-hidden relative">
               <div className="absolute top-0 right-0 p-4 opacity-50">
                 <item.icon className="w-20 h-20 text-secondary/5 -rotate-12" />
               </div>
@@ -73,6 +74,7 @@ const BeneficiosTrufi = () => {
               </div>
             </Card>
           ))}
+          </div>
 
           {/* Tarjeta Valor del Seguro */}
           <Card className="group h-full border-0 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1 bg-white rounded-2xl p-5 lg:p-6 overflow-hidden relative">

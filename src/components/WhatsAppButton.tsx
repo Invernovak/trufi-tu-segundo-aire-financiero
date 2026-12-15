@@ -9,7 +9,7 @@ const WhatsAppButton = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 group"
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 group"
       aria-label="Contactar por WhatsApp"
     >
       <div className="relative">
@@ -17,8 +17,8 @@ const WhatsAppButton = () => {
         <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-25" />
         
         {/* Main button */}
-        <div className="relative w-14 h-14 md:w-16 md:h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
-          <MessageCircle className="w-7 h-7 md:w-8 md:h-8 text-white" />
+        <div className="relative w-12 h-12 md:w-16 md:h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
+          <MessageCircle className="w-6 h-6 md:w-8 md:h-8 text-white" />
         </div>
 
         {/* Tooltip */}

@@ -31,8 +31,8 @@ const beneficiosCredito = [
   },
   {
     icon: Users,
-    title: "Para pensionados y empleados",
-    description: "Pensionados por vejez, jubilación, sustitución, invalidez y sobrevivencia, y empleados.",
+    title: "Para pensionados, docentes y retirados",
+    description: "Pensionados por vejez, jubilación, sustitución, invalidez y sobrevivencia; docentes y administrativos del sector público; y retirados de la Policía y las Fuerzas Militares.",
   },
 ];
 

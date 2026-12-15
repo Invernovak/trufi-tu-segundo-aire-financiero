@@ -2,7 +2,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { SEOHead } from "@/components/SEOHead";
-import { Shield, Heart, Zap, Play, UserCheck, Target, Eye, Users, FileText, BarChart3, ChevronRight, Quote, CheckCircle2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { Target, Eye, Users, Quote, CheckCircle2, AlertTriangle, Compass, Handshake, Laptop, Scale, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TrustSealSection from "@/components/TrustSealSection";
@@ -12,6 +13,17 @@ import JourneyRoadmap from "@/components/whoweare/JourneyRoadmap";
 import DocumentCostsTable from "@/components/whoweare/DocumentCostsTable";
 
 const QuienesSomos = () => {
+  // El video tiene sonido: arranca silenciado (los navegadores lo exigen) y se puede activar
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    if (!v.muted) v.play().catch(() => undefined);
+    setMuted(v.muted);
+  };
+
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden">
       <SEOHead 
@@ -21,28 +33,44 @@ const QuienesSomos = () => {
       <Header />
       <main>
         {/* --- Hero Section: El Impacto --- */}
-        <section className="relative h-[80vh] md:h-screen overflow-hidden">
-          {/* Background Image with Overlay */}
-          <div className="absolute inset-0 z-0">
+        <div className="relative md:h-screen overflow-hidden bg-primary pt-[72px] md:pt-0">
+          {/* Video de Quiénes Somos */}
+          <div className="relative aspect-video md:absolute md:inset-0 md:aspect-auto z-0">
             <video
-              src="/lovable-uploads/corporate-video.mp4"
-              className="w-full h-full object-cover object-center animate-in fade-in duration-1000"
+              ref={videoRef}
+              src="/videos/quienes-somos.mp4"
+              poster="/videos/quienes-somos-poster.webp"
+              className="w-full h-full object-cover object-center"
               autoPlay
               loop
               muted
               playsInline
+              preload="metadata"
             />
-            {/* Gradient Overlay for "Nexo Dinámico" feel: Blue to Transparent to Warm */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/60 via-primary/30 to-transparent mix-blend-multiply"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-primary/60 to-transparent pointer-events-none hidden md:block"></div>
+
+            {/* Activar / silenciar el sonido */}
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={muted ? "Activar sonido del video" : "Silenciar video"}
+              className="absolute right-4 bottom-4 md:bottom-24 z-30 flex items-center gap-2 rounded-full bg-black/50 hover:bg-black/70 text-white text-sm font-medium px-4 py-2 backdrop-blur-sm transition-colors"
+            >
+              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              {muted ? "Activar sonido" : "Silenciar"}
+            </button>
           </div>
 
-
           {/* Marquee Footer */}
-          <div className="absolute bottom-0 left-0 right-0 bg-primary/90 backdrop-blur-md py-4 z-20 overflow-hidden border-t border-white/10">
+          <div className="relative md:absolute md:bottom-0 md:left-0 md:right-0 bg-primary/95 backdrop-blur-md py-3 md:py-4 z-20 overflow-hidden border-t border-white/10">
             <div className="animate-marquee whitespace-nowrap flex gap-5 items-center">
               <span className="text-lg md:text-xl text-white font-bold px-4">
                 Bienvenido a <span className="text-secondary">TRUFI</span>, una marca de Grupo CTL
+              </span>
+              <span className="text-white/30">•</span>
+              <span className="inline-flex items-center gap-2 text-lg md:text-xl text-white font-bold px-4">
+                <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 shrink-0 fill-[#FDD42B] text-slate-900" />
+                TRUFI, una marca de Grupo CTL, no solicita dinero para tramitar tu crédito. Si alguien te lo pide, repórtalo a nuestros canales de atención.
               </span>
               <span className="text-white/30">•</span>
               <span className="text-lg md:text-xl text-white font-medium px-4">
@@ -58,7 +86,7 @@ const QuienesSomos = () => {
               </span>
             </div>
           </div>
-        </section>
+        </div>
 
         {/* --- Nuestra Tesis: Reincorporación Humana --- */}
         <section className="py-24 bg-background relative overflow-hidden border-y border-gray-100">
@@ -70,15 +98,20 @@ const QuienesSomos = () => {
               <h2 className="text-2xl md:text-3xl font-black font-archive text-primary mb-3 tracking-tight">
                 La Tesis de la <span className="text-secondary">Reincorporación Financiera</span>
               </h2>
-              <div className="relative group cursor-default">
-                {/* Accent line replacing the old Quote watermark */}
-                <div className="absolute -left-6 top-0 bottom-0 w-1.5 bg-gradient-to-b from-primary via-secondary to-transparent rounded-full shadow-sm" />
-                <p className="text-lg md:text-xl text-gray-700 leading-relaxed font-archive italic pl-4">
-                  "Si la banca tradicional te cerró la puerta, nosotros te damos la mano.
-                  Nacimos para combatir la exclusión, no solo para hacer negocios."
-                </p>
-                <div className="mt-3 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto text-center">
-                  Queremos llegar a ayudar a más colombianos a limpiar su historial crediticio y recuperar su lugar en el sistema.
+              <div className="grid md:grid-cols-2 gap-4 mt-5 text-left items-stretch">
+                {/* Frase destacada */}
+                <div className="relative rounded-2xl bg-primary text-white p-6 shadow-lg overflow-hidden">
+                  <Quote className="absolute -top-2 -right-2 w-20 h-20 text-white/10" />
+                  <p className="relative text-lg md:text-xl leading-relaxed font-archive italic text-left">
+                    "Si la banca tradicional te cerró la puerta, nosotros te damos la mano.
+                    Nacimos para combatir la exclusión, no solo para hacer negocios."
+                  </p>
+                </div>
+                {/* Texto */}
+                <div className="rounded-2xl bg-white border border-primary/10 shadow-card p-6 flex items-center">
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed text-left">
+                    Queremos ayudar a más colombianos a recuperar su lugar en el sistema financiero.
+                  </p>
                 </div>
               </div>
             </div>
@@ -163,13 +196,13 @@ const QuienesSomos = () => {
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       {[
-                        { area: "Dirección", icon: "🧠" },
-                        { area: "Servicio", icon: "🤝" },
-                        { area: "Tecnología", icon: "💻" },
-                        { area: "Legal", icon: "⚖️" },
+                        { area: "Dirección", icon: Compass },
+                        { area: "Servicio", icon: Handshake },
+                        { area: "Tecnología", icon: Laptop },
+                        { area: "Legal", icon: Scale },
                       ].map((item, idx) => (
                         <div key={idx} className="bg-gray-50 rounded-2xl p-4 text-center hover:bg-primary hover:text-white transition-all duration-300 group">
-                          <div className="text-3xl mb-2 transform group-hover:scale-110 transition-transform">{item.icon}</div>
+                          <item.icon className="w-7 h-7 mx-auto mb-2 text-primary group-hover:text-white transform group-hover:scale-110 transition-all" strokeWidth={1.75} />
                           <h4 className="font-bold text-sm tracking-widest uppercase">{item.area}</h4>
                         </div>
                       ))}
