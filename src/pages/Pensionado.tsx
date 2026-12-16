@@ -28,12 +28,12 @@ const benefits = [
   {
     icon: MessageCircle,
     title: "Atención por WhatsApp",
-    description: "Te acompañamos durante todo el proceso, con un asesor que te explica cada paso.",
+    description: "Te acompañamos durante todo el proceso, con un asesor que te explica cada paso",
   },
   {
     icon: Heart,
     title: "Segundo Aire Financiero",
-    description: "Tu historial no te define: estudiamos tu crédito con o sin reportes negativos en centrales de riesgo.",
+    description: "Tu historial no te define: estudiamos tu crédito con o sin reportes negativos en centrales de riesgo",
   },
   {
     icon: Shield,
@@ -43,7 +43,7 @@ const benefits = [
   {
     icon: Sun,
     title: "Disfruta tu Retiro",
-    description: "Capital de libre inversión para viajar, remodelar o lo que sueñes.",
+    description: "Capital de libre inversión para viajar, remodelar o lo que sueñes",
   },
 ];
 
@@ -93,16 +93,18 @@ const Pensionado = () => {
       <main className="pt-0"> {/* Removed pt-20 to allow hero to touch top */}
 
         {/* Hero Section - Pensionados */}
-        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-neutral-950 md:bg-transparent">
           {/* Background con imagen del segmento covering everything */}
-          <div className="absolute inset-0 z-0">
+          {/* En celular la foto va arriba, completa, y el texto debajo (sin taparle la cara) */}
+          <div className="relative aspect-video -mt-4 mb-5 md:mt-0 md:mb-0 md:aspect-auto md:absolute md:inset-0 z-0">
             <img
               src={segmentImage}
               alt="Pensionados felices"
               className="w-full h-full object-cover"
             />
             {/* Gradient Overlay: Darker on left for text legibility, transparent on right for image clarity */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
+            <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 md:hidden bg-gradient-to-b from-transparent to-neutral-950" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">
@@ -248,7 +250,7 @@ const Pensionado = () => {
                 highlight: "Unifica y Respira",
                 description: "Unifica todas tus deudas en una sola cuota cómoda con descuento directo de tu mesada.",
                 features: ["Unificación de deudas en una sola cuota", "Compra de cartera al 100%", "Reduce tu carga financiera mensual", "Descuento directo de mesada"],
-                image: "/lovable-uploads/tu-tranquilidad-pensionadas.png",
+                image: "/images/trufi/tu-tranquilidad-pensionadas.webp",
                 badge: "SANEAMIENTO",
                 badgeColor: "bg-orange-50 text-orange-600",
                 badgeDotColor: "bg-orange-600",
@@ -262,7 +264,7 @@ const Pensionado = () => {
                 highlight: "Pensionados",
                 description: "Ese viaje soñado, apoyar a tus nietos o simplemente tener un respaldo económico. En tu retiro, tú decides en qué invertir.",
                 features: ["Hasta 85 años al momento de solicitar", "Sin codeudor", "Libera flujo de caja", "Proceso ágil"],
-                image: "/lovable-uploads/pensionadolibreinver2.jpg.png",
+                image: "/images/trufi/pensionados-libre-inversion.webp",
                 badge: "DISFRUTA TU RETIRO",
                 badgeColor: "bg-orange-50 text-orange-600",
                 badgeDotColor: "bg-orange-600",
@@ -276,7 +278,7 @@ const Pensionado = () => {
                 highlight: "Hogar",
                 description: "Dale un nuevo aire a tu hogar. Remodela tu vivienda, tu estabilidad y trayectoria son tu mejor garantía.",
                 features: ["Remodelación de vivienda", "Asesoría personalizada", "Trámites simplificados"],
-                image: "/lovable-uploads/happy_client_house.png",
+                image: "/images/trufi/happy-client-house.webp",
                 badge: "Tu patrimonio",
                 badgeColor: "bg-emerald-50 text-emerald-600",
                 badgeDotColor: "bg-emerald-600",
@@ -312,12 +314,12 @@ const Pensionado = () => {
         <section className="py-10 md:py-14 bg-gradient-to-b from-orange-50 via-orange-50/40 to-background">
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="text-center mb-4">
-                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700">
+              <div className="section-head">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700">
                   <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -471,7 +473,7 @@ const Pensionado = () => {
               ¿Listo para tu segundo aire financiero?
             </h2>
             <p className="text-white/90 mb-5 max-w-xl mx-auto text-center">
-              Nuestros asesores están disponibles para ayudarte en cada paso del proceso con paciencia y calidez.
+              Nuestros asesores están disponibles para ayudarte en cada paso del proceso con paciencia y calidez
             </p>
             <Button
               size="xl"

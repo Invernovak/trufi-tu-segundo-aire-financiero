@@ -49,7 +49,7 @@ const CTASection = () => {
 
               {/* Subtitle */}
               <p className="text-sm md:text-base text-white/80 font-light max-w-xl text-center">
-                Somos el camino a tu reincorporación Financiera.
+                Somos el camino a tu reincorporación financiera
               </p>
 
               {/* Contact options */}

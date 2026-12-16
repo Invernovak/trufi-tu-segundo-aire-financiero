@@ -33,17 +33,17 @@ const benefits = [
   {
     icon: Zap,
     title: "Proceso ágil",
-    description: "Sabemos que tu tiempo vale oro: te acompañamos para que tu crédito avance rápido.",
+    description: "Sabemos que tu tiempo vale oro: te acompañamos para que tu crédito avance rápido",
   },
   {
     icon: BookOpen,
     title: "Compra de cartera",
-    description: "Unifica tus deudas en una sola cuota con descuento directo de tu nómina.",
+    description: "Unifica tus deudas en una sola cuota con descuento directo de tu nómina",
   },
   {
     icon: Sparkles,
     title: "Libre Inversión",
-    description: "Para tus proyectos personales.",
+    description: "Para tus proyectos personales",
   },
 ];
 
@@ -88,22 +88,24 @@ const Docente = () => {
     <div className="min-h-screen bg-background">
       <SEOHead 
         title="Créditos para docentes del sector público" 
-        description="Transformas vidas en el aula, nosotros transformamos tus finanzas. Créditos de libranza ágiles para docentes del sector público." 
+        description="Tu trabajo en el sector público transforma vidas; nosotros te ayudamos con tus finanzas. Créditos de libranza ágiles para docentes y administrativos del sector público." 
       />
       <Header />
       <main className="pt-0">
 
         {/* Hero Section - Docentes */}
-        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-blue-950 md:bg-transparent">
           {/* Background con imagen del segmento */}
-          <div className="absolute inset-0 z-0">
+          {/* En celular la foto va arriba, completa, y el texto debajo (sin taparle la cara) */}
+          <div className="relative aspect-video -mt-4 mb-5 md:mt-0 md:mb-0 md:aspect-auto md:absolute md:inset-0 z-0">
             <img
               src={segmentImage}
               alt="Servidora pública revisando su crédito en el celular"
               className="w-full h-full object-cover"
             />
             {/* Dark Blue Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/60 to-transparent" />
+            <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-blue-950/90 via-blue-900/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 md:hidden bg-gradient-to-b from-transparent to-blue-950" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">
@@ -143,7 +145,7 @@ const Docente = () => {
                     Progreso y Bienestar para ti
                   </h1>
                   <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
-                    Transformas vidas en el aula, nosotros transformamos tus finanzas. Accede a crédito ágil sin descuidar ni un minuto de tu clase.
+                    Tu trabajo en el sector público transforma vidas; nosotros te ayudamos con tus finanzas. Accede a un crédito ágil sin descuidar tu jornada.
                   </p>
                 </div>
 
@@ -153,8 +155,8 @@ const Docente = () => {
                     <Laptop className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-white text-sm">Sin salir del salón de clase</h4>
-                    <p className="text-xs text-white/70">Proceso 100% digital desde tu celular.</p>
+                    <h4 className="font-bold text-white text-sm">Sin salir de tu lugar de trabajo</h4>
+                    <p className="text-xs text-white/70">Proceso 100 % digital desde tu celular</p>
                   </div>
                 </div>
 
@@ -245,7 +247,7 @@ const Docente = () => {
               tranquilidad: {
                 title: "Tu Tranquilidad:",
                 highlight: "Unifica y Respira",
-                description: "Unifica todas tus deudas en una sola cuota cómoda con descuento directo de tu nómina.",
+                description: "Unifica todas tus deudas en una sola cuota cómoda con descuento directo de tu nómina",
                 features: ["Unificación de deudas en una sola cuota", "Compra de cartera al 100%", "Reduce tu carga financiera mensual", "Descuento directo de nómina"],
                 image: "/images/trufi/docentes-tranquilidad.webp",
                 badge: "SANEAMIENTO",
@@ -259,9 +261,9 @@ const Docente = () => {
               credito: {
                 title: "Inversión en tu",
                 highlight: "Futuro",
-                description: "¿Una maestría, un curso de ascenso o un proyecto personal? Invierte en lo que te impulsa. Financiamos tus metas.",
-                features: ["Financia tu maestría", "Sin codeudor", "Descuento directo de tu salario", "Proceso ágil"],
-                image: "/lovable-uploads/happy_client_credit.png",
+                description: "¿Un estudio, un curso de ascenso o un proyecto personal? Invierte en lo que te impulsa. Financiamos tus metas.",
+                features: ["Financia tus estudios", "Sin codeudor", "Descuento directo de tu salario", "Proceso ágil"],
+                image: "/images/trufi/happy-client-credit.webp",
                 badge: "Libre Inversión",
                 badgeColor: "bg-blue-50 text-blue-600",
                 badgeDotColor: "bg-blue-600",
@@ -273,9 +275,9 @@ const Docente = () => {
               vivienda: {
                 title: "Mejora tu",
                 highlight: "Hogar",
-                description: "El espacio ideal para preparar tus clases y disfrutar en familia.",
+                description: "El espacio ideal para descansar y disfrutar en familia.",
                 features: ["Remodelación y adecuación", "Cocinas, baños y zonas sociales", "Instalaciones eléctricas y sanitarias", "Pintura, pisos y fachadas"],
-                image: "/lovable-uploads/docentemujer1.jpg",
+                image: "/images/trufi/docentes-vivienda.webp",
                 badge: "Tu Espacio Ideal",
                 badgeColor: "bg-emerald-50 text-emerald-600",
                 badgeDotColor: "bg-emerald-600",
@@ -286,11 +288,11 @@ const Docente = () => {
               },
               vehiculo: {
                 title: "Llega fácil a",
-                highlight: "Clase",
+                highlight: "tu trabajo",
                 description: "Olvídate del transporte público. Adquiere tu vehículo y muévete con comodidad",
                 features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Cuota fija durante todo el plazo"],
-                image: "/lovable-uploads/Puedes_hacer_a_este_docente_comprando_su_nuevo_car_delpmaspu.png",
-                badge: "Movilidad Docente",
+                image: "/images/trufi/docentes-vehiculo.webp",
+                badge: "Movilidad",
                 badgeColor: "bg-violet-50 text-violet-600",
                 badgeDotColor: "bg-violet-600",
                 titleColor: "text-violet-600",
@@ -311,12 +313,12 @@ const Docente = () => {
         <section className="py-10 md:py-14 bg-gradient-to-b from-blue-50 via-blue-50/40 to-background">
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="text-center mb-4">
-                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
+              <div className="section-head">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-700">
                   <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -483,7 +485,7 @@ const Docente = () => {
               Tu dedicación merece reconocimiento
             </h2>
             <p className="text-white/90 mb-4 max-w-lg mx-auto text-sm text-center">
-              Habla con un asesor y conoce cuánto puedes obtener.
+              Habla con un asesor y conoce cuánto puedes obtener
             </p>
             <Button
               size="lg"

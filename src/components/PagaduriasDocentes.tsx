@@ -15,7 +15,7 @@ const PagaduriasDocentes = ({ data }: { data: Convenio[] }) => {
                         < GraduationCap className="w-5 h-5" />
                     </div>
                     <div className="text-left">
-                        <h3 className="text-lg font-black text-slate-800 tracking-tight">Sector público</h3>
+                        <h3 className="text-lg font-black text-slate-800 tracking-tight">Docentes del sector público</h3>
                         <p className="text-sm font-medium text-slate-400">Entidades con convenio activo</p>
                     </div>
                 </div>

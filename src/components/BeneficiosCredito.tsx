@@ -7,27 +7,27 @@ const beneficiosCredito = [
   {
     icon: Smartphone,
     title: "100 % digital",
-    description: "Todo el proceso es en línea, desde la simulación hasta el desembolso.",
+    description: "Todo el proceso es en línea, desde la simulación hasta el desembolso",
   },
   {
     icon: Percent,
     title: "Tasa desde 1,80 % M.V.",
-    description: "Tasa mes vencido desde 1,80 % hasta 1,85 %.",
+    description: "Tasa mes vencido desde 1,80 % hasta 1,85 %",
   },
   {
     icon: Banknote,
     title: "Desde $1 hasta $150 millones",
-    description: "Montos desde $1.000.000 hasta $150.000.000.",
+    description: "Montos desde $1.000.000 hasta $150.000.000",
   },
   {
     icon: CalendarClock,
     title: "Plazos de 6 a 144 meses",
-    description: "Elige el plazo que mejor se ajuste a tu presupuesto.",
+    description: "Elige el plazo que mejor se ajuste a tu presupuesto",
   },
   {
     icon: Layers,
     title: "Tres modalidades",
-    description: "Libre inversión, compra de cartera y retanqueo.",
+    description: "Libre inversión, compra de cartera y retanqueo",
   },
   {
     icon: Users,
@@ -40,8 +40,8 @@ const BeneficiosCredito = () => {
   return (
     <section className="py-16 md:py-24 bg-background" id="beneficios-credito">
       <div className="container">
-        <div className="text-center max-w-3xl mx-auto mb-5">
-          <Badge variant="outline" className="mb-3 px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
+        <div className="section-head max-w-3xl">
+          <Badge variant="outline" className="px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
             Tu crédito TRUFI
           </Badge>
           <h2 className="text-2xl md:text-3xl font-extrabold text-foreground leading-tight">
@@ -67,7 +67,7 @@ const BeneficiosCredito = () => {
         </div>
 
         <p className="text-sm text-muted-foreground text-center mt-4">
-          Tasas y condiciones sujetas a estudio de crédito.
+          Tasas y condiciones sujetas a estudio de crédito
         </p>
       </div>
     </section>

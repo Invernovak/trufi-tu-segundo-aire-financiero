@@ -499,7 +499,7 @@ const PQR = () => {
                                     )}
 
                                     {/* Step 4: Personal Data */}
-                                    <div ref={step4Ref} className={`space-y-3 transition-opacity duration-300 ${formData.tipo ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
+                                    <div ref={step4Ref} className={`space-y-3 transition-opacity duration-300 ${formData.tipo ? 'opacity-100' : 'opacity-60 pointer-events-none'}`}>
                                         <div className="flex items-center gap-3">
                                             <div className="w-6 h-6 shrink-0 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">{lastStepNumber}</div>
                                             <h3 className="text-base font-bold text-slate-800">Casi terminamos... tu información</h3>
@@ -507,7 +507,7 @@ const PQR = () => {
 
                                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="nombre" className="text-slate-500 text-xs font-medium ml-1 italic">¿Cómo te llamas?</Label>
+                                                <Label htmlFor="nombre" className="text-slate-700 text-sm font-semibold ml-1">¿Cómo te llamas?</Label>
                                                 <Input
                                                     id="nombre"
                                                     name="full_name"
@@ -515,12 +515,12 @@ const PQR = () => {
                                                     required
                                                     value={formData.full_name}
                                                     onChange={handleChange}
-                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
+                                                    className="h-10 rounded-lg border-slate-300 bg-white focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-400"
                                                 />
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="email" className="text-slate-500 text-xs font-medium ml-1 italic flex justify-between items-center">
+                                                <Label htmlFor="email" className="text-slate-700 text-sm font-semibold ml-1 flex justify-between items-center">
                                                     ¿A qué email podemos escribirte?
                                                     {isEmailValid && <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-in zoom-in duration-300" />}
                                                 </Label>
@@ -533,13 +533,13 @@ const PQR = () => {
                                                         required
                                                         value={formData.email}
                                                         onChange={handleChange}
-                                                        className={`h-10 rounded-lg border-slate-200 transition-all text-sm font-medium px-3 placeholder:text-slate-300 pr-12 ${isEmailValid ? 'bg-emerald-50/30 border-emerald-200 ring-4 ring-emerald-50/50' : 'bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100'}`}
+                                                        className={`h-10 rounded-lg border-slate-300 bg-white transition-all text-sm font-medium px-3 placeholder:text-slate-400 pr-12 ${isEmailValid ? 'bg-emerald-50/30 border-emerald-200 ring-4 ring-emerald-50/50' : 'bg-white focus:ring-4 focus:ring-emerald-100'}`}
                                                     />
                                                 </div>
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="telefono" className="text-slate-500 text-xs font-medium ml-1 italic">¿Un número de teléfono?</Label>
+                                                <Label htmlFor="telefono" className="text-slate-700 text-sm font-semibold ml-1">¿Un número de teléfono?</Label>
                                                 <PhoneCountryInput
                                                     id="telefono"
                                                     variant="light"
@@ -549,12 +549,12 @@ const PQR = () => {
                                                     required
                                                     value={formData.telefono}
                                                     onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                                                    className="rounded-lg"
+                                                    className="rounded-lg border-slate-300"
                                                 />
                                             </div>
 
                                             <div className="space-y-1.5">
-                                                <Label htmlFor="cedula" className="text-slate-500 text-xs font-medium ml-1 italic">¿Número de cédula?</Label>
+                                                <Label htmlFor="cedula" className="text-slate-700 text-sm font-semibold ml-1">¿Número de cédula?</Label>
                                                 <Input
                                                     id="cedula"
                                                     name="cedula"
@@ -564,18 +564,18 @@ const PQR = () => {
                                                     required
                                                     value={formData.cedula}
                                                     onChange={(e) => setFormData({ ...formData, cedula: e.target.value.replace(/\D/g, "") })}
-                                                    className="h-10 rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-300"
+                                                    className="h-10 rounded-lg border-slate-300 bg-white focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 placeholder:text-slate-400"
                                                 />
                                             </div>
                                         </div>
 
                                         <div className="space-y-1.5">
-                                            <Label htmlFor="mensaje" className="text-slate-500 text-xs font-medium ml-1 italic">Cuéntanos tu caso con confianza, estamos listos para ayudarte...</Label>
+                                            <Label htmlFor="mensaje" className="text-slate-700 text-sm font-semibold ml-1">Cuéntanos tu caso con confianza, estamos listos para ayudarte...</Label>
                                             <Textarea
                                                 id="mensaje"
                                                 name="mensaje"
                                                 placeholder="Describe detalladamente tu situación..."
-                                                className="min-h-[84px] rounded-lg border-slate-200 bg-slate-50/30 focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 py-2 placeholder:text-slate-300 resize-none shadow-inner"
+                                                className="min-h-[84px] rounded-lg border-slate-300 bg-white focus:bg-white focus:ring-4 focus:ring-emerald-100 transition-all text-sm font-medium px-3 py-2 placeholder:text-slate-400 resize-none shadow-inner"
                                                 required
                                                 value={formData.mensaje}
                                                 onChange={handleChange}
@@ -595,7 +595,7 @@ const PQR = () => {
                                             />
                                             <Label
                                                 htmlFor="aceptaTerminos"
-                                                className="text-sm text-slate-500 leading-relaxed cursor-pointer font-normal"
+                                                className="text-sm text-slate-700 leading-relaxed cursor-pointer font-normal"
                                             >
                                                 Acepto los{" "}
                                                 <TermsDialog>
@@ -617,7 +617,7 @@ const PQR = () => {
                                             />
                                             <Label
                                                 htmlFor="aceptaTratamientoDatos"
-                                                className="text-sm text-slate-500 leading-relaxed cursor-pointer font-normal"
+                                                className="text-sm text-slate-700 leading-relaxed cursor-pointer font-normal"
                                             >
                                                 Acepto la{" "}
                                                 <PrivacyDialog>

@@ -4,12 +4,12 @@ const ComparisonSection = () => {
   return (
     <section className="py-24 bg-gray-50/50 relative">
       <div className="container px-4">
-        <div className="max-w-3xl mx-auto text-center mb-6">
-          <h2 className="text-2xl md:text-3xl font-black text-primary mb-2 tracking-tight">
+        <div className="section-head max-w-3xl">
+          <h2 className="text-2xl md:text-3xl font-black text-primary tracking-tight">
             ¿Por qué elegir <span className="text-secondary">TRUFI</span>?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground text-center">
-            No somos un banco, somos la alternativa humana para quienes el sistema olvidó.
+            No somos un banco, somos la alternativa humana para quienes el sistema olvidó
           </p>
         </div>
 
@@ -21,10 +21,10 @@ const ComparisonSection = () => {
             </h3>
             <ul className="space-y-2.5">
               {[
-                "Análisis automático por algoritmos fríos.",
-                "Rechazo inmediato por reportes negativos.",
-                "Enfoque exclusivo en números y deudas.",
-                "Sin acompañamiento humano ni asesoría.",
+                "Análisis automático por algoritmos fríos",
+                "Rechazo inmediato por reportes negativos",
+                "Enfoque exclusivo en números y deudas",
+                "Sin acompañamiento humano ni asesoría",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <XCircle className="w-6 h-6 text-red-300 shrink-0 mt-0.5" />
@@ -43,10 +43,10 @@ const ComparisonSection = () => {
             </h3>
             <ul className="space-y-2.5">
               {[
-                "Análisis humano de tu capacidad real.",
-                "Te damos la mano pese a reportes negativos.",
-                "Enfoque en tu bienestar e historias.",
-                "Acompañamiento experto y personalizado.",
+                "Análisis humano de tu capacidad real",
+                "Te damos la mano pese a reportes negativos",
+                "Enfoque en tu bienestar e historias",
+                "Acompañamiento experto y personalizado",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-4">
                   <CheckCircle2 className="w-6 h-6 text-secondary shrink-0 mt-0.5" />

@@ -72,10 +72,10 @@ const AudienceSegmentation = () => {
   // Función mejorada para obtener imagen basada en el título
   const getFallbackImage = (titulo: string) => {
     const t = titulo.toLowerCase();
-    if (t.includes("pensionado")) return "/lovable-uploads/pensionados_pie.jpg";
-    if (t.includes("docente")) return "/lovable-uploads/docente.png";
+    if (t.includes("pensionado")) return "/images/trufi/pensionados-pie.webp";
+    if (t.includes("docente")) return "/images/trufi/docente.webp";
     if (t.includes("fuerza")) return "/images/trufi/card-fuerza-publica.webp";
-    return "/lovable-uploads/pensionados_pie.jpg"; // Fallback por defecto
+    return "/images/trufi/pensionados-pie.webp"; // Fallback por defecto
   };
 
   return (
@@ -84,7 +84,7 @@ const AudienceSegmentation = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="container">
-        <div className="text-center max-w-2xl mx-auto mb-5 space-y-2">
+        <div className="section-head max-w-2xl">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 text-primary font-bold text-sm tracking-wide uppercase">
             Elige tu perfil
           </span>
@@ -92,7 +92,7 @@ const AudienceSegmentation = () => {
             ¿A qué grupo perteneces?
           </h2>
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed text-center">
-            Hemos diseñado beneficios exclusivos pensando en las necesidades específicas de tu sector.
+            Hemos diseñado beneficios exclusivos pensando en las necesidades específicas de tu sector
           </p>
         </div>
 
@@ -132,13 +132,15 @@ const AudienceSegmentation = () => {
                     />
                     {/* Dynamic Gradient Overlay */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${config.gradientClass} via-transparent to-transparent opacity-90`} />
+                    {/* Degradado oscuro abajo para que el título blanco se lea sobre cualquier foto */}
+                    <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/80 via-black/40 to-transparent hidden md:block" />
 
                     {/* Icon & Title Overlay (en celular el título va junto al texto) */}
                     <div className="absolute bottom-0 left-0 right-0 p-6 hidden md:flex flex-col justify-end">
                       <div className={`mb-3 w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white`}>
                         <Icon className="w-6 h-6 stroke-[2.5]" />
                       </div>
-                      <h3 className="text-2xl lg:text-3xl font-bold text-white leading-none">
+                      <h3 className="text-2xl lg:text-3xl font-bold text-white leading-tight drop-shadow-md">
                         {title}
                       </h3>
                     </div>

@@ -1,40 +1,57 @@
+import type { CSSProperties } from "react";
 import { Building2 } from "lucide-react";
 
 export interface Convenio {
+  /** Nombre principal de la entidad */
   name: string;
+  /** Texto pequeño debajo: entidades que comparten el logo o nombre completo */
+  detail?: string;
   logo?: string;
 }
 
-/** Tarjetas de pagadurías con convenio: logo de la entidad y su nombre completo debajo. */
-const ConveniosGrid = ({ items }: { items: Convenio[] }) => (
-  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
-    {items.length > 0 ? (
-      items.map((item) => (
-        <div
+/** Lista de convenios: logo a la izquierda (todos del mismo alto) y el nombre al lado, en dos columnas. */
+const ConveniosGrid = ({ items }: { items: Convenio[] }) => {
+  if (items.length === 0) {
+    return (
+      <div className="py-8 text-center text-slate-500 italic">
+        No se encontraron resultados en esta categoría
+      </div>
+    );
+  }
+
+  return (
+    // En computador: dos columnas que se llenan de arriba hacia abajo (la izquierda primero)
+    <ul
+      className={items.length > 2 ? "grid md:grid-cols-2 md:grid-flow-col md:[grid-template-rows:repeat(var(--rows),auto)] md:gap-x-8" : "md:max-w-xl"}
+      style={{ "--rows": Math.ceil(items.length / 2) } as CSSProperties}
+    >
+      {items.map((item) => (
+        <li
           key={item.name}
-          className="flex flex-col items-center justify-start gap-2 rounded-xl border border-slate-100 bg-white p-3 text-center shadow-sm hover:shadow-md hover:border-emerald-200 transition-all"
+          className="flex items-center gap-4 py-3 border-b border-slate-100"
         >
-          <div className="flex h-12 w-full items-center justify-center">
+          <div className="flex h-10 w-24 md:w-28 shrink-0 items-center justify-center">
             {item.logo ? (
               <img
                 src={item.logo}
                 alt={`Logo ${item.name}`}
                 loading="lazy"
-                className="max-h-12 max-w-full object-contain"
+                className="max-h-10 max-w-full object-contain"
               />
             ) : (
-              <Building2 className="h-8 w-8 text-slate-300" />
+              <Building2 className="h-7 w-7 text-slate-300" />
             )}
           </div>
-          <span className="text-xs font-medium leading-snug text-slate-600 text-center">{item.name}</span>
-        </div>
-      ))
-    ) : (
-      <div className="col-span-full py-8 text-center text-slate-400 italic">
-        No se encontraron resultados en esta categoría
-      </div>
-    )}
-  </div>
-);
+          <div className="min-w-0">
+            <p className="text-sm md:text-base font-semibold leading-snug text-slate-800">{item.name}</p>
+            {item.detail && (
+              <p className="text-xs md:text-sm leading-snug text-slate-500">{item.detail}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 export default ConveniosGrid;

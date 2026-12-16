@@ -16,16 +16,18 @@ const BeneficiosExclusivos = () => {
             <Header />
             <main>
                 {/* Custom Hero Section for Benefits */}
-                <section className="relative min-h-[320px] md:min-h-[380px] flex items-center justify-center overflow-hidden">
+                <section className="relative md:min-h-[380px] flex flex-col md:flex-row md:items-center md:justify-center overflow-hidden bg-primary md:bg-transparent">
                     {/* Background Image - using a generic happy/lifestyle image */}
-                    <div className="absolute inset-0 z-0">
+                    {/* En celular la foto va arriba, completa, y el texto debajo (sin taparle la cara) */}
+                    <div className="relative aspect-video -mt-4 mb-5 md:mt-0 md:mb-0 md:aspect-auto md:absolute md:inset-0 z-0">
                         <img
                             src="/images/trufi/hero-beneficios.webp"
                             alt="Pareja de pensionados revisando su crédito en casa"
-                            className="w-full h-full object-cover object-[80%_20%]"
+                            className="w-full h-full object-cover md:object-[80%_20%]"
                         />
                         {/* Degradado a la izquierda para leer el título; las personas quedan a la derecha */}
-                        <div className="absolute inset-0 bg-primary/70 md:bg-transparent md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-transparent" />
+                        <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-primary/95 via-primary/70 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/3 md:hidden bg-gradient-to-b from-transparent to-primary" />
                     </div>
 
                     <div className="container relative z-10 w-full px-4 md:px-8">
@@ -38,7 +40,7 @@ const BeneficiosExclusivos = () => {
                                 <span className="text-secondary">y a tu medida</span>
                             </h1>
                             <p className="text-lg md:text-xl text-white/90 leading-relaxed animate-slide-up text-center md:text-left" style={{ animationDelay: "100ms" }}>
-                                Conoce las condiciones de tu crédito de libranza y la protección que incluye.
+                                Conoce las condiciones de tu crédito de libranza y la protección que incluye
                             </p>
                         </div>
                     </div>

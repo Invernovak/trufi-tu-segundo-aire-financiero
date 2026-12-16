@@ -31,7 +31,7 @@ const TrustSealSection = () => {
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-secondary/10 blur-3xl rounded-full pointer-events-none" />
 
       <div className="container relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-5 space-y-2">
+        <div className="section-head max-w-5xl">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-primary text-sm font-bold tracking-widest uppercase">
             Sello TRUFI
           </span>
@@ -39,7 +39,7 @@ const TrustSealSection = () => {
             Nuestro Sello de <span className="text-secondary">Confianza</span>
           </h2>
           <p className="text-muted-foreground text-base md:text-lg text-center">
-            Construimos relaciones duraderas basadas en nuestros tres pilares principales que garantizan tu tranquilidad.
+            Construimos relaciones duraderas basadas en nuestros tres pilares principales que garantizan tu tranquilidad
           </p>
         </div>
 

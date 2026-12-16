@@ -109,14 +109,9 @@
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   }
 
-  /* Justificado solo en pantallas medianas en adelante: en celular deja espacios grandes */
+  /* Párrafos alineados a la izquierda: el justificado deja espacios grandes entre palabras */
   p {
     text-align: left;
-  }
-  @media (min-width: 768px) {
-    p {
-      text-align: justify;
-    }
   }
 
   /* Reduce section padding globally to minimize excessive scrolling */
@@ -289,6 +284,26 @@
   white-space: nowrap;
 }
 
+/* Cinta continua: el contenido está duplicado y se desplaza la mitad del ancho */
+@keyframes marquee-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-loop {
+  animation: marquee-loop 70s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-loop {
+    animation-duration: 140s;
+  }
+}
+
 
 
 /* Accessibility: Large Text Mode */
@@ -324,4 +339,26 @@ html.large-text .text-sm {
 
 html.large-text .text-xs {
   font-size: 0.9rem !important;
+}
+/* Encabezado de sección (etiqueta, título y texto): mismo espacio en todas las secciones */
+.section-head {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.75rem;
+}
+@media (min-width: 768px) {
+  .section-head {
+    margin-bottom: 2.25rem;
+  }
+}
+.section-head > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.section-head > * + * {
+  margin-top: 0.875rem;
+}
+.section-head > h2 + p {
+  margin-top: 0.75rem;
 }

@@ -29,7 +29,7 @@ const benefits = [
   {
     icon: Award,
     title: "Cuota y tasa fija",
-    description: "Tu cuota no cambia durante todo el crédito y se descuenta de tu asignación de retiro.",
+    description: "Tu cuota no cambia durante todo el crédito y se descuenta de tu asignación de retiro",
   },
   {
     icon: Clock,
@@ -39,12 +39,12 @@ const benefits = [
   {
     icon: Shield,
     title: "Sin codeudor",
-    description: "Tu asignación de retiro es tu mejor respaldo, sin papeleos innecesarios.",
+    description: "Tu asignación de retiro es tu mejor respaldo, sin papeleos innecesarios",
   },
   {
     icon: Star,
     title: "Protección para tu familia",
-    description: "Tu crédito incluye seguro de vida: si falleces, el seguro cubre el saldo de tu crédito.",
+    description: "Tu crédito incluye seguro de vida: si falleces, el seguro cubre el saldo de tu crédito",
   },
 ];
 
@@ -95,16 +95,18 @@ const FuerzaPublica = () => {
       <main className="pt-0">
 
         {/* Hero Section - Fuerza Pública */}
-        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-center">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-[#2f3418] md:bg-transparent">
           {/* Background con imagen del segmento */}
-          <div className="absolute inset-0 z-0">
+          {/* En celular la foto va arriba, completa, y el texto debajo (sin taparle la cara) */}
+          <div className="relative aspect-video -mt-4 mb-5 md:mt-0 md:mb-0 md:aspect-auto md:absolute md:inset-0 z-0">
             <img
               src="/images/trufi/hero-fuerza-publica.webp"
               alt="Pareja de pensionados de la Fuerza Pública"
               className="w-full h-full object-cover"
             />
             {/* Military Green Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2f3418]/90 via-[#4A5128]/70 to-[#5D6532]/10" />
+            <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#2f3418]/90 via-[#4A5128]/70 to-[#5D6532]/10" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 md:hidden bg-gradient-to-b from-transparent to-[#2f3418]" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">
@@ -279,7 +281,7 @@ const FuerzaPublica = () => {
                 highlight: "Hogar",
                 description: "Dale un nuevo aire a tu hogar. Remodela tu vivienda, tu estabilidad y trayectoria son tu mejor garantía.",
                 features: ["Remodelación y adecuación", "Cocinas, baños y zonas sociales", "Instalaciones eléctricas y sanitarias", "Pintura, pisos y fachadas"],
-                image: "/lovable-uploads/vivienda-fuerzp.png",
+                image: "/images/trufi/vivienda-fuerzp.webp",
                 badge: "Tu Hogar Seguro",
                 badgeColor: "bg-[#5D6532]/10 text-[#5D6532]",
                 badgeDotColor: "bg-[#5D6532]",
@@ -293,7 +295,7 @@ const FuerzaPublica = () => {
                 highlight: "Movilidad",
                 description: "Adquiere el vehículo que necesitas. Ya sea para tus diligencias personales o para impulsar un negocio.",
                 features: ["Sin codeudor", "Plazos cómodos", "Aprobación rápida", "Cuota fija durante todo el plazo"],
-                image: "/lovable-uploads/vehiculo-fuerzap00.png",
+                image: "/images/trufi/vehiculo-fuerzap00.webp",
                 imageClassName: "object-center",
                 badge: "Vehículo Propio",
                 badgeColor: "bg-[#5D6532]/10 text-[#5D6532]",
@@ -316,12 +318,12 @@ const FuerzaPublica = () => {
         <section className="py-10 md:py-14 bg-gradient-to-b from-[#5D6532]/10 via-[#5D6532]/5 to-background">
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="text-center mb-4">
-                <span className="inline-flex items-center gap-1.5 mb-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5D6532]/15 text-[#4A5128]">
+              <div className="section-head">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5D6532]/15 text-[#4A5128]">
                   <MessageCircle className="w-3.5 h-3.5" />
                   Atención personalizada
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center">
                   ¿Necesitas ayuda personalizada?
                 </h2>
                 <p className="text-muted-foreground text-base text-center">
@@ -491,7 +493,7 @@ const FuerzaPublica = () => {
               Tu servicio a Colombia tiene recompensa
             </h2>
             <p className="text-white/90 mb-4 max-w-lg mx-auto text-sm text-center">
-              Habla con un asesor y conoce cuánto puedes obtener.
+              Habla con un asesor y conoce cuánto puedes obtener
             </p>
             <Button
               size="lg"

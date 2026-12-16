@@ -8,7 +8,7 @@ const cobros = [
     icon: Percent,
     title: "Tasa de interés",
     value: "Desde 1,80 % hasta 1,85 % M.V.",
-    detail: "Según el perfil de riesgo del cliente.",
+    detail: "Según el perfil de riesgo del cliente",
   },
   {
     icon: ShieldCheck,
@@ -20,19 +20,19 @@ const cobros = [
     icon: Handshake,
     title: "Fianza",
     value: "Según perfil de riesgo",
-    detail: "Respalda el crédito, así no necesitas codeudor.",
+    detail: "Respalda el crédito, así no necesitas codeudor",
   },
   {
     icon: UserCheck,
     title: "Comisión de corretaje",
     value: "Acompañamiento del asesor",
-    detail: "Pago al asesor comercial por acompañar el trámite de tu crédito.",
+    detail: "Pago al asesor comercial por acompañar el trámite de tu crédito",
   },
   {
     icon: FileCheck,
     title: "Certificaciones",
     value: "Sin costo",
-    detail: "Certificado de deuda, plan de pagos, certificado tributario, paz y salvo y copias documentales.",
+    detail: "Certificado de deuda, plan de pagos, certificado tributario, paz y salvo y copias documentales",
   },
 ];
 
@@ -40,15 +40,15 @@ const TasasYTarifas = () => {
   return (
     <section className="py-16 bg-background" id="tasas-y-tarifas">
       <div className="container">
-        <div className="text-center max-w-3xl mx-auto mb-6">
-          <Badge variant="outline" className="mb-3 px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
+        <div className="section-head max-w-3xl">
+          <Badge variant="outline" className="px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
             Transparencia
           </Badge>
           <h2 className="text-3xl md:text-4xl font-extrabold text-foreground leading-tight">
             Tasas y tarifas
           </h2>
-          <p className="text-muted-foreground mt-2 text-center">
-            Conoce todos los cobros asociados a tu crédito.
+          <p className="text-muted-foreground text-center">
+            Conoce todos los cobros asociados a tu crédito
           </p>
         </div>
 

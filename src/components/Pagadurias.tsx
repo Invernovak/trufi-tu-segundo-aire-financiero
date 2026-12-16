@@ -3,7 +3,7 @@ import { Search, X } from "lucide-react";
 import { useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
 import { Accordion } from "@/components/ui/accordion";
-import { educationLogos, pensionLogos, fuerzaPublicaLogos } from "./PagaduriasData";
+import { educationLogos, pensionLogos, fuerzaPublicaLogos, convenioSearchText } from "./PagaduriasData";
 
 // Importación de componentes especializados (Presentación)
 import PagaduriasPensionados from "./PagaduriasPensionados";
@@ -16,7 +16,7 @@ interface PagaduriasProps {
 
 // Sub-componente de Cabecera (Presentación)
 const PagaduriasHeader = ({ title, description }: { title: string; description: string }) => (
-    <div className="text-center max-w-3xl mx-auto mb-4 space-y-2">
+    <div className="section-head max-w-3xl">
         <Badge variant="outline" className="px-4 py-1.5 border-emerald-500/20 text-emerald-600 text-sm font-bold tracking-wide uppercase bg-white">
             Convenios y Pagadurías
         </Badge>
@@ -59,15 +59,15 @@ const Pagadurias = ({ segment }: PagaduriasProps) => {
 
     // Lógica de filtrado centralizada en el Orquestador
     const filteredEducation = useMemo(() =>
-        educationLogos.filter(item => item.name.toLowerCase().includes(searchTerm.toLowerCase())),
+        educationLogos.filter(item => convenioSearchText(item).includes(searchTerm.toLowerCase())),
         [searchTerm]);
 
     const filteredPension = useMemo(() =>
-        pensionLogos.filter(item => item.name.toLowerCase().includes(searchTerm.toLowerCase())),
+        pensionLogos.filter(item => convenioSearchText(item).includes(searchTerm.toLowerCase())),
         [searchTerm]);
 
     const filteredFuerza = useMemo(() =>
-        fuerzaPublicaLogos.filter(item => item.name.toLowerCase().includes(searchTerm.toLowerCase())),
+        fuerzaPublicaLogos.filter(item => convenioSearchText(item).includes(searchTerm.toLowerCase())),
         [searchTerm]);
 
     const defaultAccordion =

@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { Clock, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { TermsDialog } from "./LegalDialogs";
 
 // El formulario (con el selector de país) se carga aparte para no pesar en la carga inicial
 const FooterContactForm = lazy(() => import("./FooterContactForm"));
@@ -65,7 +66,7 @@ const Footer = () => {
               <h4 className="font-semibold text-white text-base md:text-lg mb-3">Contacto</h4>
               <div className="space-y-3">
                 <InfoItem icon={Phone} label="Teléfono">
-                  <a href="tel:+573138130907" className="hover:text-trufi-cyan transition-colors">+57 313 813 0907</a>
+                  <a href="tel:+573508031004" className="hover:text-trufi-cyan transition-colors">+57 350 803 1004</a>
                 </InfoItem>
                 <InfoItem icon={Mail} label="Correo">
                   <a href="mailto:servicioalcliente@trufi.com.co" className="hover:text-trufi-cyan transition-colors">servicioalcliente@trufi.com.co</a>
@@ -93,14 +94,15 @@ const Footer = () => {
 
         {/* Franja inferior: legal y copyright */}
         <div className="mt-8 border-t border-white/10 pt-5 pb-16 md:pb-0 space-y-2 text-xs md:text-sm text-primary-foreground/55 text-center leading-relaxed">
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-primary-foreground/75">
+          <nav className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-primary-foreground/75">
+            <TermsDialog>
+              <button type="button" className="hover:text-trufi-cyan transition-colors">Términos y condiciones</button>
+            </TermsDialog>
+            <span aria-hidden="true" className="hidden sm:inline text-primary-foreground/30">·</span>
             <Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Política de tratamiento de datos personales</Link>
           </nav>
-          <p className="text-center">
-            TRUFI, una marca de Grupo CTL S.A.S., cumple con la Ley 1527 de 2012. Tasas y condiciones sujetas a estudio.
-            Nunca solicitamos dinero por adelantado.
-          </p>
-          <p className="text-center">© 2026 TRUFI · Grupo CTL S.A.S. | Vigilado por la Supersociedades</p>
+          <p className="text-center">TRUFI, una marca de Grupo CTL S.A.S., cumple con la Ley 1527 de 2012</p>
+          <p className="text-center">© 2026 · Vigilado por la Superintendencia de Sociedades</p>
         </div>
       </div>
     </footer>

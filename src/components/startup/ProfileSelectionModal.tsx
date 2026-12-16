@@ -58,14 +58,14 @@ const ProfileSelectionModal = () => {
             <X className="w-5 h-5 text-white/60 hover:text-white" />
           </DialogClose>
 
-          <DialogHeader className="relative z-10 text-center space-y-4 mb-5">
+          <DialogHeader className="relative z-10 text-center sm:text-center items-center space-y-4 mb-5">
             <img
-              src="/logos/trufi-marca-negativo.svg"
+              src="/logos/trufi-confianza-negativo.svg"
               alt="TRUFI"
               className="h-12 w-auto object-contain mx-auto"
             />
             <div className="space-y-1">
-              <DialogTitle className="text-3xl font-black text-white tracking-tight leading-tight">
+              <DialogTitle className="text-3xl font-black text-white tracking-tight leading-tight text-center">
                 Bienvenido a TRUFI
               </DialogTitle>
               <p className="text-xl font-bold text-secondary tracking-tight text-center">
@@ -92,7 +92,7 @@ const ProfileSelectionModal = () => {
           </div>
 
           <p className="mt-5 text-center text-white/30 text-xs font-medium tracking-tight">
-            TRUFI, una marca de Grupo CTL S.A.S. | Tu segundo aire financiero
+            TRUFI | Tu segundo aire financiero
           </p>
         </div>
       </DialogContent>

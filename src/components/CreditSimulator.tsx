@@ -88,19 +88,24 @@ const CreditSimulator = () => {
                     </div>
                 </div>
 
-                {/* Cuota, tasa y nota del seguro: todo alineado a la izquierda y del mismo tamaño */}
-                <div className="space-y-2 text-left">
+                {/* Cuota, tasa y nota del seguro: todo centrado */}
+                <div className="space-y-2 text-center">
                     <div>
-                        <p className="text-xs text-muted-foreground text-left">Cuota mensual aproximada</p>
-                        <p className="text-2xl font-bold text-foreground text-left">{formatCurrency(monthlyPayment)}</p>
+                        <p className="text-sm text-muted-foreground text-center">Cuota mensual aproximada</p>
+                        <p className="text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-snug text-left">
-                        Tasa referencial: 1,80 % M.V. Valor aproximado, sujeto a estudio de crédito.
-                    </p>
-                    <div className="flex items-start gap-2 rounded-lg bg-muted/60 border border-border px-3 py-2">
+                    <div>
+                        <p className="text-sm font-semibold text-foreground text-center">
+                            Tasa referencial: 1,80 % M.V.
+                        </p>
+                        <p className="text-[11px] text-muted-foreground leading-snug text-center">
+                            – Valor aproximado, sujeto a estudio de crédito.
+                        </p>
+                    </div>
+                    <div className="flex items-start justify-center gap-2 rounded-lg bg-muted/60 border border-border px-3 py-2">
                         <Info className="w-4 h-4 mt-px shrink-0 text-muted-foreground" />
                         <p className="text-xs text-muted-foreground leading-snug text-left">
-                            No incluye el seguro de vida, que se suma a tu cuota según tu edad.
+                            Esta cuota no incluye el seguro de vida, que se suma según tu edad.
                         </p>
                     </div>
                 </div>

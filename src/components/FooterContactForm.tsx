@@ -77,7 +77,7 @@ const FooterContactForm = () => {
             <div className="mb-3">
                 <h3 className="text-lg font-bold text-white mb-0.5">Contáctanos</h3>
                 <p className="text-white/70 text-sm leading-snug text-left">
-                    Déjanos tus datos y un asesor te contactará pronto.
+                    Déjanos tus datos y un asesor te contactará pronto
                 </p>
             </div>
 

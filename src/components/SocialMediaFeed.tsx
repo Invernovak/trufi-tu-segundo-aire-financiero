@@ -52,18 +52,18 @@ const SocialMediaFeed = () => {
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
             <div className="container relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-5">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-3">
+                <div className="section-head max-w-3xl">
+                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm">
                         Comunidad Digital
                     </span>
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                    <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                         Conectamos contigo en <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">
                             cada plataforma
                         </span>
                     </h2>
                     <p className="text-muted-foreground text-base md:text-lg text-center">
-                        Conocerás tips financieros, noticias y soporte directo para pensionados, docentes del sector público y retirados de la Fuerza Pública.
+                        Conocerás tips financieros, noticias y soporte directo para pensionados, docentes del sector público y retirados de la Fuerza Pública
                     </p>
                 </div>
 
@@ -86,7 +86,7 @@ const SocialMediaFeed = () => {
                                 <p className="text-xs md:text-sm text-muted-foreground mb-2 md:mb-3 text-center">{platform.description}</p>
                                 
                                 <div className="mt-auto flex items-center gap-1 md:gap-2 text-primary font-bold text-xs md:text-sm group-hover:gap-3 transition-all whitespace-nowrap">
-                                    Seguir<span className="hidden sm:inline">&nbsp;ahora</span>
+                                    <span>Seguir<span className="hidden sm:inline"> ahora</span></span>
                                     <ArrowUpRight className="w-4 h-4" />
                                 </div>
                             </div>

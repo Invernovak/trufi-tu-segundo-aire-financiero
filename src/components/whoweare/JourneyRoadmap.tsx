@@ -4,19 +4,19 @@ const steps = [
   {
     icon: UserPlus,
     title: "Conoce tu Realidad",
-    desc: "Hablamos contigo, entendemos tu historia más allá de las centrales de riesgo.",
+    desc: "Hablamos contigo, entendemos tu historia más allá de las centrales de riesgo",
     step: "01",
   },
   {
     icon: FileSearch,
     title: "Análisis Especializado",
-    desc: "Evaluamos tu capacidad de pago real y diseñamos una solución a tu medida.",
+    desc: "Evaluamos tu capacidad de pago real y diseñamos una solución a tu medida",
     step: "02",
   },
   {
     icon: Sparkles,
     title: "Un nuevo comienzo",
-    desc: "Te pones al día, ordenas tu flujo de caja y vuelves a ser dueño de tu futuro.",
+    desc: "Te pones al día, ordenas tu flujo de caja y vuelves a ser dueño de tu futuro",
     step: "03",
   },
 ];
@@ -25,12 +25,12 @@ const JourneyRoadmap = () => {
   return (
     <section className="py-24 bg-white relative">
       <div className="container px-4">
-        <div className="text-center mb-6">
-          <h2 className="text-2xl md:text-3xl font-black text-primary mb-2">
+        <div className="section-head">
+          <h2 className="text-2xl md:text-3xl font-black text-primary">
             Tu Camino a la <span className="text-secondary">Libertad</span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto text-center">
-            Un proceso diseñado para ser simple, transparente y sobre todo humano.
+            Un proceso diseñado para ser simple, transparente y sobre todo humano
           </p>
         </div>
 

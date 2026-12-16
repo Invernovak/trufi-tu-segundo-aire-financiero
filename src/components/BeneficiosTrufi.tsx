@@ -8,13 +8,13 @@ const amparos = [
   {
     icon: Heart,
     title: "Seguro de Vida",
-    description: "En caso de fallecimiento, el seguro cubre el saldo de tu crédito para que tu familia no herede la deuda.",
+    description: "En caso de fallecimiento, el seguro cubre el saldo de tu crédito para que tu familia no herede la deuda",
     highlight: "Seguro de vida deudores"
   },
   {
     icon: Shield,
     title: "Incapacidad Total y Permanente",
-    description: "Si sufres una incapacidad total y permanente, el seguro cubre el saldo de tu crédito.",
+    description: "Si sufres una incapacidad total y permanente, el seguro cubre el saldo de tu crédito",
     highlight: "Seguro de vida deudores"
   },
 ];
@@ -33,16 +33,16 @@ const BeneficiosTrufi = () => {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none translate-x-1/2 -translate-y-1/2" />
 
       <div className="container relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-5">
-          <Badge variant="outline" className="mb-3 px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
+        <div className="section-head max-w-3xl">
+          <Badge variant="outline" className="px-4 py-1 border-primary/20 text-primary bg-primary/5 text-sm font-semibold uppercase tracking-wider">
             Beneficios Exclusivos
           </Badge>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-2 leading-tight">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-foreground leading-tight">
             Más que un crédito, <br />
             <span className="text-primary">una protección completa</span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed text-center">
-            Al adquirir un crédito con TRUFI, accedes automáticamente a un paquete de asegurabilidad.
+            Al adquirir un crédito con TRUFI, accedes automáticamente a un paquete de asegurabilidad
           </p>
         </div>
 
