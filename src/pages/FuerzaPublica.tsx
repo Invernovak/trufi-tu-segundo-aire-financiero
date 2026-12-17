@@ -97,15 +97,16 @@ const FuerzaPublica = () => {
         {/* Hero Section - Fuerza Pública */}
         <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-primary">
           {/* Background con imagen del segmento */}
-          {/* Foto de fondo con el degradado morado de TRUFI (igual en celular y computador) */}
-          <div className="absolute inset-0 z-0">
+          {/* Foto de fondo con el degradado morado de TRUFI. En celular cubre solo la parte de arriba
+              (título y texto) para que no se vea tan ampliada, y abajo se funde con el morado */}
+          <div className="absolute inset-x-0 top-0 h-[520px] md:inset-0 md:h-auto z-0">
             <img
               src="/images/trufi/hero-fuerza-publica.webp"
               alt="Pareja de pensionados de la Fuerza Pública"
               className="w-full h-full object-cover object-[70%_center] md:object-center"
             />
             {/* Military Green Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/80 to-primary/95 md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-primary/10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/75 to-primary md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-primary/10" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">

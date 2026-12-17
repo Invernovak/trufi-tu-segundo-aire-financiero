@@ -97,6 +97,19 @@ const defaultData: {
     },
 };
 
+// En celular la foto se encuadra hacia arriba (donde están las caras); el encuadre
+// especial de cada foto (imageClassName) se aplica solo en computador
+const DESKTOP_IMAGE_CLASSES: Record<string, string> = {
+    "object-right-bottom": "md:object-right-bottom",
+    "object-center": "md:object-center",
+    "object-top": "md:object-top",
+    "object-bottom": "md:object-bottom",
+    "object-left": "md:object-left",
+    "object-right": "md:object-right",
+};
+const desktopImageClass = (classes?: string) =>
+    classes?.split(" ").map((c) => DESKTOP_IMAGE_CLASSES[c] ?? c).join(" ");
+
 type ShowcaseKey = "tranquilidad" | "credito" | "vivienda" | "vehiculo";
 
 const SLIDES: { key: ShowcaseKey; label: string; icon: typeof Wallet }[] = [
@@ -239,12 +252,12 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: Pr
                                     >
                                         <div className="w-full bg-white rounded-3xl md:rounded-[2.5rem] shadow-lg border border-gray-100 overflow-hidden flex flex-col md:grid md:grid-cols-2">
                                             {/* Foto: llena su espacio (arriba en celular, a la derecha en computador) */}
-                                            <div className="relative h-44 sm:h-56 md:h-auto md:min-h-[26rem] md:order-last overflow-hidden bg-gray-100 shrink-0">
+                                            <div className="relative aspect-[5/4] sm:aspect-[16/10] md:aspect-auto md:h-auto md:min-h-[26rem] md:order-last overflow-hidden bg-gray-100 shrink-0">
                                                 <img
                                                     src={item.image}
                                                     alt={`${item.highlight} - TRUFI`}
                                                     loading="lazy"
-                                                    className={cn("absolute inset-0 w-full h-full object-cover", item.imageClassName)}
+                                                    className={cn("absolute inset-0 w-full h-full object-cover object-[50%_20%] md:object-center", desktopImageClass(item.imageClassName))}
                                                 />
                                             </div>
 

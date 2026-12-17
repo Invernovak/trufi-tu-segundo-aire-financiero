@@ -34,7 +34,7 @@ const CuotaInfo = () => {
                 >
                     <button
                         type="button"
-                        aria-label="Más información sobre la cuota"
+                        aria-label="Más información sobre la cuota: sujeta a estudio de crédito, no incluye el seguro de vida"
                         aria-expanded={open}
                         onClick={() => setOpen(true)}
                         onBlur={() => setOpen(false)}
@@ -50,9 +50,12 @@ const CuotaInfo = () => {
             <span
                 role="tooltip"
                 aria-hidden={!open}
-                className={`absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-lg transition-opacity duration-150 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                className={`absolute bottom-full left-1/2 z-20 mb-1.5 w-64 max-w-[calc(100vw-4rem)] -translate-x-1/2 rounded-lg bg-primary px-3 py-2 text-center text-xs leading-snug text-primary-foreground shadow-lg transition-opacity duration-150 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
             >
-                Sujeto a estudio de crédito
+                <span className="block font-semibold">Sujeto a estudio de crédito</span>
+                <span className="mt-0.5 block text-primary-foreground/85">
+                    Esta cuota no incluye el seguro de vida, que se suma según tu edad
+                </span>
                 <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-primary" />
             </span>
         </div>
@@ -149,12 +152,6 @@ const CreditSimulator = () => {
                         <p className="mt-2 text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
                         <p className="mt-1 text-sm font-semibold text-foreground text-center">
                             Tasa referencial: 1,80 % M.V.
-                        </p>
-                    </div>
-                    <div className="flex items-start justify-center gap-2 rounded-lg bg-muted/60 border border-border px-3 py-2">
-                        <Info className="w-4 h-4 mt-px shrink-0 text-muted-foreground" />
-                        <p className="text-xs text-muted-foreground leading-snug text-left">
-                            Esta cuota no incluye el seguro de vida, que se suma según tu edad
                         </p>
                     </div>
                 </div>

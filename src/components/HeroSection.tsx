@@ -5,15 +5,16 @@ import CreditSimulator from "@/components/CreditSimulator";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-start md:items-center pt-32 pb-20 overflow-hidden bg-gradient-hero">
+    <section className="relative min-h-screen flex items-start md:items-center pt-32 pb-20 overflow-hidden bg-primary md:bg-gradient-hero">
       {/* Abstract Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-secondary/10 rounded-full blur-3xl animate-pulse-soft" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary/40 rounded-full blur-3xl" />
       </div>
 
-      {/* Video de fondo con el degradado morado encima (igual en celular y computador) */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      {/* Video de fondo con el degradado morado encima. En celular cubre solo la parte de arriba
+          (título y texto) para que no se vea tan ampliado, y abajo se funde con el morado */}
+      <div className="absolute inset-x-0 top-0 h-[560px] md:inset-0 md:h-auto z-0 overflow-hidden">
         <video
           autoPlay
           loop
@@ -28,7 +29,7 @@ const HeroSection = () => {
 
         {/* Gradient Overlay for Text Readability - Stronger on left */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/80 to-primary/50 md:from-primary/95 md:via-primary/90 md:to-primary/60 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-transparent to-primary/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40 md:from-primary/95" />
       </div>
 
       <div className="container relative z-10">
