@@ -31,20 +31,17 @@ const ProfileSelectionModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
+  // Aparece cada vez que alguien entra (o recarga) directamente en la página de inicio,
+  // pero no al navegar entre páginas dentro del sitio. Se abre al terminar la pantalla de carga.
   useEffect(() => {
-    const hasSelected = sessionStorage.getItem("trurfi_profile_selected");
-    if (!hasSelected) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-        // Una sola vez por visita, aunque se cierre sin elegir perfil
-        sessionStorage.setItem("trurfi_profile_selected", "true");
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
+    if (window.location.pathname !== "/") return;
+    const timer = setTimeout(() => {
+      if (window.location.pathname === "/") setIsOpen(true);
+    }, 3100);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleSelect = (path: string) => {
-    sessionStorage.setItem("trurfi_profile_selected", "true");
     setIsOpen(false);
     navigate(path);
   };

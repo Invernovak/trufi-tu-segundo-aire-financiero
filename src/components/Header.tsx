@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, Briefcase, User, CreditCard } from "lucide-react";
+import { Menu, X, ChevronDown, Briefcase, User, CreditCard, Heart, GraduationCap, Shield } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -190,21 +190,21 @@ const Header = () => {
                   className={mobileLink(isActive("/pensionado"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  🧓 Libranza Pensionados
+                  <span className="inline-flex items-center gap-2"><Heart className="w-4 h-4 shrink-0" />Libranza Pensionados</span>
                 </Link>
                 <Link
                   to="/docente"
                   className={mobileLink(isActive("/docente"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  📚 Libranza Docentes del sector público
+                  <span className="inline-flex items-center gap-2"><GraduationCap className="w-4 h-4 shrink-0" />Libranza Docentes del sector público</span>
                 </Link>
                 <Link
                   to="/fuerza-publica"
                   className={mobileLink(isActive("/fuerza-publica"), "hover:text-white/80 py-2 text-sm")}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  🛡️ Fuerza Pública
+                  <span className="inline-flex items-center gap-2"><Shield className="w-4 h-4 shrink-0" />Fuerza Pública</span>
                 </Link>
               </div>
             </div>

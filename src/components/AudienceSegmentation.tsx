@@ -70,6 +70,14 @@ const AudienceSegmentation = () => {
   };
 
   // Función mejorada para obtener imagen basada en el título
+  // Encuadre de cada foto en celular, para que se vean las caras y las personas completas
+  const getImageFocus = (titulo: string) => {
+    const t = titulo.toLowerCase();
+    if (t.includes("docente")) return "object-[50%_30%]";
+    if (t.includes("fuerza")) return "object-center";
+    return "object-[50%_40%]";
+  };
+
   const getFallbackImage = (titulo: string) => {
     const t = titulo.toLowerCase();
     if (t.includes("pensionado")) return "/images/trufi/pensionados-pie.webp";
@@ -96,7 +104,7 @@ const AudienceSegmentation = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-3 md:gap-5 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-5 max-w-7xl mx-auto">
           {segmentos.map((item) => {
             const config = getSegmentConfig(item.enlace);
             const Icon = config.icon;
@@ -122,13 +130,13 @@ const AudienceSegmentation = () => {
 
             return (
               <Link key={item.id} to={item.enlace} className="block group h-full">
-                <Card className={`h-full border border-border/50 shadow-card hover:-translate-y-2 transition-all duration-500 bg-card overflow-hidden rounded-2xl md:rounded-[2rem] flex flex-row md:flex-col ${config.shadowClass} transform-gpu isolation-isolate`}>
+                <Card className={`h-full border border-border/50 shadow-card hover:-translate-y-2 transition-all duration-500 bg-card overflow-hidden rounded-2xl md:rounded-[2rem] flex flex-col ${config.shadowClass} transform-gpu isolation-isolate`}>
                   {/* Image Container */}
-                  <div className="relative w-28 sm:w-40 shrink-0 md:w-auto md:h-52 lg:h-60 overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] md:aspect-auto md:h-52 lg:h-60 shrink-0 overflow-hidden">
                     <img
                       src={getFallbackImage(item.titulo)}
                       alt={title}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                      className={`w-full h-full object-cover ${getImageFocus(item.titulo)} md:object-top transition-transform duration-700 group-hover:scale-110`}
                     />
                     {/* Dynamic Gradient Overlay */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${config.gradientClass} via-transparent to-transparent opacity-90`} />
@@ -147,17 +155,17 @@ const AudienceSegmentation = () => {
                   </div>
 
                   {/* Content */}
-                  <div className="p-3 md:p-4 lg:p-6 flex flex-col flex-grow min-w-0">
-                    <h3 className="md:hidden text-base font-bold text-foreground leading-tight mb-1">
+                  <div className="p-4 lg:p-6 flex flex-col flex-grow min-w-0">
+                    <h3 className="md:hidden text-xl font-bold text-foreground leading-tight mb-2">
                       {title}
                     </h3>
-                    <p className="text-muted-foreground mb-2 md:mb-4 leading-snug md:leading-relaxed text-xs sm:text-sm lg:text-base flex-grow text-left">
+                    <p className="text-muted-foreground mb-4 leading-relaxed text-base md:text-sm lg:text-base flex-grow text-left">
                       {description}
                     </p>
 
                     <Button
                       variant="ghost"
-                      className={`w-full justify-between font-bold text-xs sm:text-sm lg:text-base h-9 md:h-auto md:py-5 lg:py-6 px-3 lg:px-4 rounded-xl transition-colors ${config.colorClass} bg-secondary/10 group-hover:bg-secondary/20`}
+                      className={`w-full justify-between font-bold text-base md:text-sm lg:text-base h-12 md:h-auto md:py-5 lg:py-6 px-3 lg:px-4 rounded-xl transition-colors ${config.colorClass} bg-secondary/10 group-hover:bg-secondary/20`}
                     >
                       {buttonText}
                       <ChevronRight className="w-4 h-4 md:w-5 md:h-5 ml-2 shrink-0 md:hidden lg:block transition-transform group-hover:translate-x-1" />

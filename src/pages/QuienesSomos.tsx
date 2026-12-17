@@ -33,9 +33,9 @@ const QuienesSomos = () => {
       <Header />
       <main>
         {/* --- Hero Section: El Impacto --- */}
-        {/* El video empieza debajo del menú y se ve completo (16:9, sin recortes); la cinta va debajo */}
+        {/* El video empieza debajo del menú, a todo el ancho y completo (16:9, sin recortes); la cinta va justo debajo */}
         <div className="relative bg-primary pt-[72px] md:pt-20">
-          <div className="relative w-full mx-auto aspect-video md:max-w-[calc((100svh-80px-60px)*16/9)]">
+          <div className="relative w-full aspect-video">
             <video
               ref={videoRef}
               src="/videos/quienes-somos.mp4"

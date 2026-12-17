@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 
 const PageLoader = ({ onFinished }: { onFinished: () => void }) => {
-    const [stage, setStage] = useState<"initial" | "snap" | "approve" | "exit">("initial");
+    const [stage, setStage] = useState<"initial" | "snap" | "approve" | "exit" | "hide">("initial");
 
     useEffect(() => {
         // Stage 1: Initial Pulse -> Snap (after 1s)
@@ -15,20 +15,26 @@ const PageLoader = ({ onFinished }: { onFinished: () => void }) => {
             setStage("approve");
         }, 1500);
 
-        // Stage 3: Approve -> Exit (stay approved for 1s, then exit)
+        // Stage 3: el logo y el check desaparecen primero (el fondo sigue tapando la página)
         const exitTimer = setTimeout(() => {
             setStage("exit");
-        }, 2500);
+        }, 2300);
 
-        // Cleanup -> Main App (after exit animation)
+        // Stage 4: ya sin logo, se desvanece el fondo
+        const hideTimer = setTimeout(() => {
+            setStage("hide");
+        }, 2600);
+
+        // Cleanup -> Main App
         const finishTimer = setTimeout(() => {
             onFinished();
-        }, 3000);
+        }, 2900);
 
         return () => {
             clearTimeout(snapTimer);
             clearTimeout(approveTimer);
             clearTimeout(exitTimer);
+            clearTimeout(hideTimer);
             clearTimeout(finishTimer);
         };
     }, [onFinished]);
@@ -41,10 +47,10 @@ const PageLoader = ({ onFinished }: { onFinished: () => void }) => {
 
     return (
         <div
-            className={`fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#1A0B3B] to-[#2D1B69] transition-opacity duration-500 ${stage === "exit" ? "opacity-0 pointer-events-none" : "opacity-100"
+            className={`fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#1A0B3B] to-[#2D1B69] transition-opacity duration-300 ${stage === "hide" ? "opacity-0 pointer-events-none" : "opacity-100"
                 }`}
         >
-            <div className="relative flex flex-col items-center px-6">
+            <div className={`relative flex flex-col items-center px-6 transition-opacity duration-300 ${stage === "exit" || stage === "hide" ? "opacity-0" : "opacity-100"}`}>
                 <img
                     src="/logos/trufi-confianza-negativo.svg"
                     alt="TRUFI"
@@ -54,12 +60,12 @@ const PageLoader = ({ onFinished }: { onFinished: () => void }) => {
                 {/* "Cargando..." y, al terminar, el check en el mismo lugar */}
                 <div className="relative mt-6 h-12 w-40 flex items-center justify-center">
                     <span
-                        className={`absolute text-white/70 font-medium text-lg transition-opacity duration-300 ${stage === "approve" || stage === "exit" ? "opacity-0" : "opacity-100"}`}
+                        className={`absolute text-white/70 font-medium text-lg transition-opacity duration-300 ${stage === "approve" || stage === "exit" || stage === "hide" ? "opacity-0" : "opacity-100"}`}
                     >
                         Cargando...
                     </span>
                     <span
-                        className={`absolute bg-secondary rounded-full p-2 shadow-lg transform transition-all duration-500 ${stage === "approve" || stage === "exit"
+                        className={`absolute bg-secondary rounded-full p-2 shadow-lg transform transition-all duration-500 ${stage === "approve" || stage === "exit" || stage === "hide"
                                 ? "scale-100 opacity-100 rotate-0"
                                 : "scale-0 opacity-0 -rotate-180"
                             }`}

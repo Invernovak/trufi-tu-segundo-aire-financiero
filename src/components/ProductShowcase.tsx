@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Car, Home, Wallet, CheckCircle2, ArrowRight, ShieldCheck, Pause, Play } from "lucide-react";
+import { Car, Home, Wallet, CheckCircle2, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
@@ -107,7 +107,7 @@ const SLIDES: { key: ShowcaseKey; label: string; icon: typeof Wallet }[] = [
 ];
 
 // Tiempo que se muestra cada tarjeta antes de pasar a la siguiente
-const AUTOPLAY_MS = 7000;
+const AUTOPLAY_MS = 6000;
 
 const scrollToSimulator = () => {
     const simulator = document.getElementById("credit-simulator");
@@ -123,16 +123,17 @@ const scrollToSimulator = () => {
 };
 
 /**
- * Carrusel "Un crédito, múltiples destinos": las tarjetas pasan solas, se pueden deslizar en celular,
- * se detienen al tocar, deslizar o pasar el mouse, y arriba quedan los nombres para ir directo a cada una.
+ * Carrusel "Un crédito, múltiples destinos": las tarjetas pasan solas cada 6 segundos, de la primera
+ * a la última (sin volver a empezar). Se detiene al tocar, deslizar o usar las flechas, y se pausa
+ * mientras el mouse está encima. Arriba quedan los nombres para ir directo a cada una.
  */
 const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: ProductShowcaseProps) => {
     const slides = SLIDES.filter((slide) => data[slide.key]);
     const startIndex = Math.max(0, slides.findIndex((slide) => slide.key === defaultTab));
 
-    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center", startIndex });
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: "start", startIndex });
     const [selected, setSelected] = useState(startIndex);
-    // playing: la persona no lo ha pausado; hovering: el mouse está encima (pausa temporal)
+    // playing: sigue pasando solo (se apaga al interactuar o al llegar a la última); hovering: mouse encima
     const [playing, setPlaying] = useState(
         () => typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
@@ -156,8 +157,11 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: Pr
 
     useEffect(() => {
         if (!emblaApi || !playing || hovering) return;
-        const timer = window.setInterval(() => emblaApi.scrollNext(), AUTOPLAY_MS);
-        return () => window.clearInterval(timer);
+        const timer = window.setTimeout(() => {
+            if (emblaApi.canScrollNext()) emblaApi.scrollNext();
+            else setPlaying(false);
+        }, AUTOPLAY_MS);
+        return () => window.clearTimeout(timer);
     }, [emblaApi, playing, hovering, selected]);
 
     const goTo = useCallback((index: number) => {
@@ -215,20 +219,20 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: Pr
 
                     {/* Tarjetas */}
                     <div
-                        className="overflow-hidden -mx-4 px-4 md:mx-0 md:px-0"
+                        className="overflow-hidden"
                         ref={emblaRef}
                         onMouseEnter={() => setHovering(true)}
                         onMouseLeave={() => setHovering(false)}
                         onFocusCapture={() => setHovering(true)}
                         onBlurCapture={() => setHovering(false)}
                     >
-                        <div className="flex touch-pan-y">
+                        <div className="flex touch-pan-y -ml-4">
                             {slides.map((slide, index) => {
                                 const item = data[slide.key] as ShowcaseItem;
                                 return (
                                     <div
                                         key={slide.key}
-                                        className="min-w-0 shrink-0 grow-0 basis-[88%] md:basis-full pr-3 md:pr-0 md:px-1 flex"
+                                        className="min-w-0 shrink-0 grow-0 basis-full pl-4 flex"
                                         role="group"
                                         aria-roledescription="tarjeta"
                                         aria-label={`${index + 1} de ${slides.length}: ${slide.label}`}
@@ -294,9 +298,18 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: Pr
                         </div>
                     </div>
 
-                    {/* Puntos de navegación (el actual más largo) y botón para pausar */}
+                    {/* Flechas, puntos de navegación (el actual más largo) y número de la tarjeta */}
                     <div className="mt-5 flex items-center justify-center gap-3">
-                        <div className="flex items-center gap-2 rounded-full bg-gray-100 border border-gray-200 px-3 py-2">
+                        <button
+                            type="button"
+                            onClick={() => { setPlaying(false); emblaApi?.scrollPrev(); }}
+                            disabled={selected === 0}
+                            aria-label="Tarjeta anterior"
+                            className="w-10 h-10 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-default"
+                        >
+                            <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <div className="flex items-center gap-2">
                             {slides.map((slide, index) => (
                                 <button
                                     key={slide.key}
@@ -311,13 +324,17 @@ const ProductShowcase = ({ defaultTab = "tranquilidad", data = defaultData }: Pr
                                 />
                             ))}
                         </div>
+                        <span className="text-sm font-semibold text-gray-700 tabular-nums" aria-live="polite">
+                            {selected + 1} de {slides.length}
+                        </span>
                         <button
                             type="button"
-                            onClick={() => setPlaying((p) => !p)}
-                            aria-label={playing ? "Pausar carrusel" : "Reanudar carrusel"}
-                            className="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-200 transition-colors"
+                            onClick={() => { setPlaying(false); emblaApi?.scrollNext(); }}
+                            disabled={selected === slides.length - 1}
+                            aria-label="Tarjeta siguiente"
+                            className="w-10 h-10 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-default"
                         >
-                            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                            <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>
                 </div>

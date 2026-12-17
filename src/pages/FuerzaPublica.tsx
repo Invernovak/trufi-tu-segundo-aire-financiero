@@ -95,18 +95,17 @@ const FuerzaPublica = () => {
       <main className="pt-0">
 
         {/* Hero Section - Fuerza Pública */}
-        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-[#2f3418] md:bg-transparent">
+        <section className="relative min-h-screen pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden flex flex-col justify-start md:justify-center bg-primary">
           {/* Background con imagen del segmento */}
-          {/* En celular la foto va arriba, completa, y el texto debajo (sin taparle la cara) */}
-          <div className="relative aspect-video -mt-4 mb-5 md:mt-0 md:mb-0 md:aspect-auto md:absolute md:inset-0 z-0">
+          {/* Foto de fondo con el degradado morado de TRUFI (igual en celular y computador) */}
+          <div className="absolute inset-0 z-0">
             <img
               src="/images/trufi/hero-fuerza-publica.webp"
               alt="Pareja de pensionados de la Fuerza Pública"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-[70%_center] md:object-center"
             />
             {/* Military Green Gradient Overlay */}
-            <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-[#2f3418]/90 via-[#4A5128]/70 to-[#5D6532]/10" />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 md:hidden bg-gradient-to-b from-transparent to-[#2f3418]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/80 to-primary/95 md:bg-gradient-to-r md:from-primary/95 md:via-primary/70 md:to-primary/10" />
           </div>
 
           <div className="container relative z-10 h-full flex flex-col">
@@ -132,7 +131,7 @@ const FuerzaPublica = () => {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-5 lg:gap-6 items-center flex-1">
-              <div className="space-y-4 max-w-xl text-center lg:text-left flex flex-col items-center lg:items-start">
+              <div className="space-y-4 max-w-xl text-left flex flex-col items-start">
                 {/* Badge con color distintivo */}
                 <div className={`inline-flex items-center gap-2 px-4 py-1.5 bg-[#5D6532]/20 backdrop-blur-md border border-[#5D6532]/30 rounded-full w-fit`}>
                   <Shield className={`w-4 h-4 text-white`} />
@@ -146,7 +145,7 @@ const FuerzaPublica = () => {
                     Honor y Tranquilidad <br />
                     en tu Retiro
                   </h1>
-                  <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                  <p className="text-base md:text-lg text-white/80 leading-relaxed max-w-lg">
                     Serviste a la patria con honor, ahora es nuestro turno de servirte a ti. Créditos de libranza para pensionados y retirados de la Policía y las Fuerzas Militares.
                   </p>
                 </div>

@@ -1,10 +1,63 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Sparkles, Info } from "lucide-react";
 
 import { WHATSAPP_URL } from "@/lib/whatsapp";
+/**
+ * Ícono ⓘ junto a "Cuota mensual aproximada": muestra "Sujeto a estudio de crédito"
+ * al pasar el mouse (computador) o al tocarlo (celular). No queda fijo en la página.
+ */
+const CuotaInfo = () => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!open) return;
+        // Al tocar fuera del ícono se cierra
+        const close = (e: PointerEvent) => {
+            if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+        };
+        document.addEventListener("pointerdown", close);
+        return () => document.removeEventListener("pointerdown", close);
+    }, [open]);
+
+    return (
+        <div ref={ref} className="flex flex-col items-center">
+            <div className="flex items-center justify-center gap-1.5">
+                <p className="text-sm text-muted-foreground text-center">Cuota mensual aproximada</p>
+                <span
+                    className="inline-flex"
+                    onMouseEnter={() => setOpen(true)}
+                    onMouseLeave={() => setOpen(false)}
+                >
+                    <button
+                        type="button"
+                        aria-label="Más información sobre la cuota"
+                        aria-expanded={open}
+                        onClick={() => setOpen(true)}
+                        onBlur={() => setOpen(false)}
+                        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+                        className="inline-flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    >
+                        <Info className="w-4 h-4" />
+                    </button>
+                </span>
+            </div>
+            {/* El espacio del mensajito queda siempre reservado: al abrirlo no se mueve nada
+                (si se moviera, el ícono saldría de debajo del mouse y el mensajito parpadearía) */}
+            <span
+                role="tooltip"
+                aria-hidden={!open}
+                className={`mt-1.5 whitespace-nowrap rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow transition-opacity duration-150 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+            >
+                Sujeto a estudio de crédito
+            </span>
+        </div>
+    );
+};
+
 const CreditSimulator = () => {
     const [amount, setAmount] = useState([30000000]);
     const [term, setTerm] = useState([60]);
@@ -88,24 +141,19 @@ const CreditSimulator = () => {
                     </div>
                 </div>
 
-                {/* Cuota, tasa y nota del seguro: todo centrado */}
-                <div className="space-y-2 text-center">
-                    <div>
-                        <p className="text-sm text-muted-foreground text-center">Cuota mensual aproximada</p>
-                        <p className="text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
-                    </div>
-                    <div>
-                        <p className="text-sm font-semibold text-foreground text-center">
+                {/* Bloque de la cuota: fondo suave para que resalte */}
+                <div className="space-y-2">
+                    <div className="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-emerald-50 px-4 py-4 text-center">
+                        <CuotaInfo />
+                        <p className="mt-1 text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
+                        <p className="mt-1 text-sm font-semibold text-foreground text-center">
                             Tasa referencial: 1,80 % M.V.
-                        </p>
-                        <p className="text-[11px] text-muted-foreground leading-snug text-center">
-                            – Valor aproximado, sujeto a estudio de crédito.
                         </p>
                     </div>
                     <div className="flex items-start justify-center gap-2 rounded-lg bg-muted/60 border border-border px-3 py-2">
                         <Info className="w-4 h-4 mt-px shrink-0 text-muted-foreground" />
                         <p className="text-xs text-muted-foreground leading-snug text-left">
-                            Esta cuota no incluye el seguro de vida, que se suma según tu edad.
+                            Esta cuota no incluye el seguro de vida, que se suma según tu edad
                         </p>
                     </div>
                 </div>
