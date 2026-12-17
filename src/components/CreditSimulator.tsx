@@ -24,7 +24,7 @@ const CuotaInfo = () => {
     }, [open]);
 
     return (
-        <div ref={ref} className="flex flex-col items-center">
+        <div ref={ref} className="relative flex flex-col items-center">
             <div className="flex items-center justify-center gap-1.5">
                 <p className="text-sm text-muted-foreground text-center">Cuota mensual aproximada</p>
                 <span
@@ -45,14 +45,15 @@ const CuotaInfo = () => {
                     </button>
                 </span>
             </div>
-            {/* El espacio del mensajito queda siempre reservado: al abrirlo no se mueve nada
-                (si se moviera, el ícono saldría de debajo del mouse y el mensajito parpadearía) */}
+            {/* El mensajito flota encima del título: no ocupa espacio ni mueve nada al abrirse
+                (si moviera algo, el ícono saldría de debajo del mouse y parpadearía) */}
             <span
                 role="tooltip"
                 aria-hidden={!open}
-                className={`mt-1.5 whitespace-nowrap rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow transition-opacity duration-150 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                className={`absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-lg transition-opacity duration-150 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
             >
                 Sujeto a estudio de crédito
+                <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-primary" />
             </span>
         </div>
     );
@@ -145,7 +146,7 @@ const CreditSimulator = () => {
                 <div className="space-y-2">
                     <div className="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-emerald-50 px-4 py-4 text-center">
                         <CuotaInfo />
-                        <p className="mt-1 text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
+                        <p className="mt-2 text-3xl md:text-4xl font-bold text-foreground text-center leading-tight">{formatCurrency(monthlyPayment)}</p>
                         <p className="mt-1 text-sm font-semibold text-foreground text-center">
                             Tasa referencial: 1,80 % M.V.
                         </p>
