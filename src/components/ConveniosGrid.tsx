@@ -9,7 +9,7 @@ export interface Convenio {
   logo?: string;
 }
 
-/** Lista de convenios: logo a la izquierda (todos del mismo alto) y el nombre al lado, en dos columnas. */
+/** Lista de convenios: logo a la izquierda (todos del mismo alto) y el nombre al lado en una "pastilla", en dos columnas. */
 const ConveniosGrid = ({ items }: { items: Convenio[] }) => {
   if (items.length === 0) {
     return (
@@ -28,9 +28,9 @@ const ConveniosGrid = ({ items }: { items: Convenio[] }) => {
       {items.map((item) => (
         <li
           key={item.name}
-          className="flex items-center gap-4 py-3 border-b border-slate-100"
+          className="flex items-center gap-3 sm:gap-4 py-2.5"
         >
-          <div className="flex h-10 w-24 md:w-28 shrink-0 items-center justify-center">
+          <div className="flex h-10 w-[4.5rem] sm:w-24 md:w-28 shrink-0 items-center justify-center">
             {item.logo ? (
               <img
                 src={item.logo}
@@ -43,9 +43,12 @@ const ConveniosGrid = ({ items }: { items: Convenio[] }) => {
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-sm md:text-base font-semibold leading-snug text-slate-800">{item.name}</p>
+            {/* Nombre en una pastilla (no es clicable, solo resalta el nombre) */}
+            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-sm md:text-base font-semibold leading-snug text-emerald-900 shadow-sm">
+              {item.name}
+            </span>
             {item.detail && (
-              <p className="text-xs md:text-sm leading-snug text-slate-500">{item.detail}</p>
+              <p className="mt-1 pl-1 text-xs md:text-sm leading-snug text-slate-500">{item.detail}</p>
             )}
           </div>
         </li>
