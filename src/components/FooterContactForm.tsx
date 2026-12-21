@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Send, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase"; // RUTA CORREGIDA
 import { Link } from "react-router-dom";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 
 const FooterContactForm = () => {
@@ -54,6 +55,8 @@ const FooterContactForm = () => {
                 ]);
 
             if (error) throw error;
+
+            trackMetaEvent("Lead");
 
             toast.success("¡Gracias! Hemos recibido tus datos con éxito.", {
                 description: "Uno de nuestros asesores comerciales te contactará muy pronto.",
