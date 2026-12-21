@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Send, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { TermsDialog, PrivacyDialog } from "@/components/LegalDialogs";
 import PhoneCountryInput from "@/components/PhoneCountryInput";
 import { GhlField } from "@/components/GhlField";
@@ -52,6 +53,8 @@ const FooterContactForm = () => {
             // Los datos llegan a GHL mediante el script de seguimiento externo (index.html),
             // que lee los campos del formulario al enviarlo (incluido "phone" con indicativo).
             await new Promise((resolve) => setTimeout(resolve, 600));
+
+            trackMetaEvent("Lead");
 
             toast.success("¡Gracias! Hemos recibido tus datos con éxito.", {
                 description: "Uno de nuestros asesores comerciales te contactará muy pronto.",
