@@ -6,7 +6,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import PageLoader from "@/components/PageLoader";
-import { useState, useEffect } from "react";
+import { markPageLoaderDone } from "@/lib/pageLoader";
+import { useState, useEffect, useCallback } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Pensionado from "./pages/Pensionado";
@@ -39,6 +40,11 @@ import ProfileSelectionModal from "./components/startup/ProfileSelectionModal";
 
 const App = () => {
   const [loading, setLoading] = useState(true);
+  // Estable para que la pantalla de carga no reinicie sus tiempos si App se vuelve a pintar
+  const handleLoaderFinished = useCallback(() => {
+    setLoading(false);
+    markPageLoaderDone();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -46,7 +52,7 @@ const App = () => {
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          {loading && <PageLoader onFinished={() => setLoading(false)} />}
+          {loading && <PageLoader onFinished={handleLoaderFinished} />}
           <BrowserRouter>
             <ProfileSelectionModal />
             <ScrollToTop />

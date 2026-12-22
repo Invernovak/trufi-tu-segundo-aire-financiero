@@ -7,7 +7,7 @@ import { Target, Eye, Users, Quote, CheckCircle2, AlertTriangle, Compass, Handsh
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TrustSealSection from "@/components/TrustSealSection";
-import StatsImpact from "@/components/whoweare/StatsImpact";
+import OurHistory from "@/components/whoweare/OurHistory";
 import ComparisonSection from "@/components/whoweare/ComparisonSection";
 import JourneyRoadmap from "@/components/whoweare/JourneyRoadmap";
 import DocumentCostsTable from "@/components/whoweare/DocumentCostsTable";
@@ -113,6 +113,9 @@ const QuienesSomos = () => {
           </div>
         </div>
 
+        {/* --- Nuestra historia: Grupo CTL y el nacimiento de TRUFI, con cifras animadas --- */}
+        <OurHistory />
+
         {/* --- Nuestra Tesis: Reincorporación Humana --- */}
         <section className="py-24 bg-background relative overflow-hidden border-y border-gray-100">
           <div className="container px-4">
@@ -144,9 +147,6 @@ const QuienesSomos = () => {
             </div>
           </div>
         </section>
-
-        {/* New: Stats Section for quick trust building */}
-        <StatsImpact />
 
         {/* New: Comparison Section to highlight the "Why Choose Us" */}
         <ComparisonSection />

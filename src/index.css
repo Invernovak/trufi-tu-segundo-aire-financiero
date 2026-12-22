@@ -362,3 +362,39 @@ html.large-text .text-xs {
 .section-head > h2 + p {
   margin-top: 0.75rem;
 }
+
+/* --- Quiénes somos > Nuestra historia: logo de Grupo CTL + TRUFI que gira y deja el logo oficial --- */
+/* Ciclo de 6,5 s que se repite: entran los dos logos (0–0,6 s), se juntan girando (1,75–2,1 s),
+   aparece el logo oficial (2,1–2,5 s), se queda (hasta 5,9 s), gira para salir y vuelve a empezar */
+@keyframes brand-intro-ctl {
+  0% { opacity: 0; transform: translateX(-10px); }
+  5.4% { opacity: 1; transform: none; }
+  26.9% { opacity: 1; transform: none; }
+  32.3%, 100% { opacity: 0; transform: translateX(28px) rotateY(90deg); }
+}
+@keyframes brand-intro-trufi {
+  0%, 3.8% { opacity: 0; transform: translateX(10px); }
+  9.2% { opacity: 1; transform: none; }
+  26.9% { opacity: 1; transform: none; }
+  32.3%, 100% { opacity: 0; transform: translateX(-54px) rotateY(-90deg); }
+}
+@keyframes brand-intro-final {
+  0%, 32% { opacity: 0; transform: rotateY(-90deg) scale(0.85); }
+  32.3% { opacity: 1; transform: rotateY(-90deg) scale(0.85); }
+  38%, 90.8% { opacity: 1; transform: none; }
+  96.9%, 100% { opacity: 0; transform: rotateY(90deg) scale(0.85); }
+}
+.brand-intro-ctl,
+.brand-intro-trufi,
+.brand-intro-final {
+  opacity: 0;
+}
+.brand-intro.is-playing .brand-intro-ctl { animation: brand-intro-ctl 6.5s ease-in-out infinite both; }
+.brand-intro.is-playing .brand-intro-trufi { animation: brand-intro-trufi 6.5s ease-in-out infinite both; }
+.brand-intro.is-playing .brand-intro-final { animation: brand-intro-final 6.5s ease-out infinite both; }
+/* Sin animaciones: se muestra directamente el logo oficial */
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro .brand-intro-ctl,
+  .brand-intro .brand-intro-trufi { animation: none; opacity: 0; }
+  .brand-intro .brand-intro-final { animation: none; opacity: 1; transform: none; }
+}
