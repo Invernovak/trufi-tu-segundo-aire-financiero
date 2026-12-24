@@ -61,7 +61,7 @@ const HeroSection = () => {
               {[
                 "Créditos por libranza",
                 "Sin codeudor",
-                "Descuento de nómina",
+                "Descuento directo de nómina o pensión",
                 "Desembolso rápido",
                 "100 % digital",
                 "Con o sin reportes negativos"

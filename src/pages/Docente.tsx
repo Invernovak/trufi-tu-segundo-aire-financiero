@@ -27,7 +27,7 @@ import { GHL_FORMS, toE164 } from "@/lib/ghl";
 const benefits = [
   {
     icon: Laptop,
-    title: "100% Digital",
+    title: "100\u00a0% Digital",
     description: "Sin filas ni papeleos físicos. Realiza tu solicitud desde tu celular en el descanso.",
   },
   {

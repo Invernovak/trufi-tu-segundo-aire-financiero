@@ -263,7 +263,7 @@ const FuerzaPublica = () => {
               },
               credito: {
                 title: "Crédito para",
-                highlight: "Héroes",
+                highlight: "tu nueva etapa",
                 description: "Tu legado merece seguir creciendo. Ya sea un negocio familiar, un proyecto propio o tus metas personales",
                 features: ["Sin codeudor", "Descuento directo de tu asignación de retiro", "Proceso ágil"],
                 image: "/images/trufi/fuerza-publica-libre-inversion.webp",

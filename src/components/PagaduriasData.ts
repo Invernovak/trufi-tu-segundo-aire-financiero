@@ -1,8 +1,9 @@
 import type { Convenio } from "./ConveniosGrid";
 
-// Cuando varias entidades comparten logo, se muestra una sola vez con los nombres debajo
+// Cada pagaduría va en su propia tarjeta; algunas comparten logo (por ejemplo, las de la Gobernación de Antioquia)
 export const educationLogos: Convenio[] = [
-    { name: "Gobernación de Antioquia", detail: "Seduca · Seccional de Salud", logo: "/images/convenios/gobernacion-antioquia.webp" },
+    { name: "SEDUCA", detail: "Gobernación de Antioquia", logo: "/images/convenios/gobernacion-antioquia.webp" },
+    { name: "Seccional de Salud de Antioquia", detail: "Gobernación de Antioquia", logo: "/images/convenios/gobernacion-antioquia.webp" },
     { name: "Municipio de Medellín", detail: "Educame", logo: "/images/convenios/alcaldia-medellin.webp" },
     { name: "Secretaría Distrital de Bogotá", logo: "/images/convenios/bogota.webp" },
     { name: "Secretaría de Itagüí", logo: "/images/convenios/alcaldia-itagui.webp" },

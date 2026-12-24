@@ -16,7 +16,7 @@ const beneficiosCredito = [
   },
   {
     icon: Banknote,
-    title: "Desde $1 hasta $150 millones",
+    title: "Desde $1 millón hasta $150 millones",
     description: "Montos desde $1.000.000 hasta $150.000.000",
   },
   {

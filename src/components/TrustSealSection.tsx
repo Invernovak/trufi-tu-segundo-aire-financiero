@@ -10,7 +10,7 @@ const pillars = [
   },
   {
     title: "Conexión Vital",
-    description: "Cada persona que llega a TRUFI trae una historia que merece ser escuchada. Aunque nuestro proceso es 100% digital, siempre tendrás un canal directo y ágil a través de nuestro chat de WhatsApp.",
+    description: "Cada persona que llega a TRUFI trae una historia que merece ser escuchada. Aunque nuestro proceso es 100\u00a0% digital, siempre tendrás un canal directo y ágil a través de nuestro chat de WhatsApp.",
     icon: MessageCircle,
     color: "text-green-600",
     iconBg: "bg-green-100",

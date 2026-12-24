@@ -456,7 +456,7 @@ const Pensionado = () => {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      Solicitar Asistencia Humana
+                      Solicitar Asistencia
                     </>
                   )}
                 </Button>

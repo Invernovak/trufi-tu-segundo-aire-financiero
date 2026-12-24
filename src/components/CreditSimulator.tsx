@@ -171,7 +171,7 @@ const CreditSimulator = () => {
                 </Button>
 
                 <p className="text-[11px] font-medium text-muted-foreground text-center">
-                    Sin cobros por adelantado · Vigilado por Supersociedades
+                    Sin cobros por adelantado · Inspeccionados por la Superintendencia de Sociedades
                 </p>
             </CardContent>
         </Card>

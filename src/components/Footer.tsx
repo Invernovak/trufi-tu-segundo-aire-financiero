@@ -102,7 +102,8 @@ const Footer = () => {
             <Link to="/politica-privacidad" className="hover:text-trufi-cyan transition-colors">Política de tratamiento de datos personales</Link>
           </nav>
           <p className="text-center">TRUFI, una marca de Grupo CTL S.A.S., cumple con la Ley 1527 de 2012</p>
-          <p className="text-center">© 2026 · Vigilado por la Superintendencia de Sociedades</p>
+          <p className="text-center">Grupo CTL S.A.S. – NIT 901.089.414-7</p>
+          <p className="text-center">© 2026 · Inspeccionados por la Superintendencia de Sociedades</p>
         </div>
       </div>
     </footer>
