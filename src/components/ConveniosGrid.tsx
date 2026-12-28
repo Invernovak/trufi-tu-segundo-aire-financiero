@@ -4,9 +4,11 @@ import { Building2 } from "lucide-react";
 export interface Convenio {
   /** Nombre principal de la entidad */
   name: string;
-  /** Texto pequeño debajo: entidades que comparten el logo o nombre completo */
+  /** Texto pequeño debajo (nombre completo), solo donde aporta: CASUR y CREMIL */
   detail?: string;
   logo?: string;
+  /** Palabras extra para el buscador; no se muestran (p. ej. "Medellín" para encontrar Educame) */
+  keywords?: string;
 }
 
 /** Lista de convenios: logo a la izquierda (todos del mismo alto) y el nombre al lado en una "pastilla", en dos columnas. */
