@@ -332,6 +332,8 @@ const Pensionado = () => {
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.pensionados} />
                 <GhlField name="phone" value={toE164(formData.telefono, pais)} />
+                {/* Campo "Autorizacion tratamiento de datos" en GHL (opciones Sí / No): "Sí" cuando acepta la política */}
+                {formData.aceptaTratamientoDatos && <GhlField name="autorizacion_tratamiento_de_datos" value="Sí" />}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-sm font-medium text-foreground">Nombre completo</label>

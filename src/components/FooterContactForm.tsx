@@ -88,6 +88,8 @@ const FooterContactForm = () => {
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.footer} />
                 <GhlField name="phone" value={toE164(watch("telefono"), pais)} />
+                {/* Campo "Autorizacion tratamiento de datos" en GHL (opciones Sí / No): "Sí" cuando acepta la política */}
+                {watch("aceptaTratamientoDatos") && <GhlField name="autorizacion_tratamiento_de_datos" value="Sí" />}
                 <div className="space-y-0.5">
                     <Input
                         {...register("full_name")}

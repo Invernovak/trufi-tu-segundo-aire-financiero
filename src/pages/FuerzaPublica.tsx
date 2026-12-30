@@ -336,6 +336,8 @@ const FuerzaPublica = () => {
                 {/* Campos invisibles para el seguimiento de GHL */}
                 <GhlField name="formulario" value={GHL_FORMS.fuerzaPublica} />
                 <GhlField name="phone" value={toE164(formData.telefono, pais)} />
+                {/* Campo "Autorizacion tratamiento de datos" en GHL (opciones Sí / No): "Sí" cuando acepta la política */}
+                {formData.aceptaTratamientoDatos && <GhlField name="autorizacion_tratamiento_de_datos" value="Sí" />}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Nombre completo</label>
@@ -399,7 +401,7 @@ const FuerzaPublica = () => {
                   <label htmlFor="caja-retiro" className="text-xs font-medium text-foreground">Caja de retiro (CASUR o CREMIL)</label>
                   <select
                     id="caja-retiro"
-                    name="institucion"
+                    name="pagaduria_o_fondo"
                     value={formData.institucion}
                     onChange={(e) => handleInputChange("institucion", e.target.value)}
                     className={`flex h-9 w-full rounded-md border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${errors.institucion ? "border-destructive" : "border-input"} ${formData.institucion ? "text-foreground" : "text-muted-foreground"}`}

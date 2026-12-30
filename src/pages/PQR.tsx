@@ -382,6 +382,8 @@ const PQR = () => {
                                     {/* Campos invisibles para el seguimiento de GHL */}
                                     <GhlField name="formulario" value={GHL_FORMS.pqrs} />
                                     <GhlField name="phone" value={toE164(formData.telefono, pais)} />
+                                    {/* Campo "Autorizacion tratamiento de datos" en GHL (opciones Sí / No): "Sí" cuando acepta la política */}
+                                    {formData.aceptaTratamientoDatos && <GhlField name="autorizacion_tratamiento_de_datos" value="Sí" />}
                                     <GhlField name="tipo_solicitud" value={PQR_GROUPS.find(g => g.id === formData.grupo)?.label ?? ""} />
                                     <GhlField name="area" value={formData.subgrupo} />
                                     <GhlField name="tema" value={formData.tipo} />
